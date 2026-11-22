@@ -1,0 +1,1772 @@
+{
+  "captured_at": "2026-11-22T11:24:48.253771+00:00",
+  "pages": {
+    "/": {
+      "status": 200,
+      "ttfb_s": 0.442927,
+      "bytes": 62461,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "x-vercel-cache": "HIT",
+        "link": null,
+        "x-robots-tag": null,
+        "content-security-policy": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https:; form-action 'self' https: mailto:; frame-ancestors 'none'; base-uri 'self'; object-src 'none'",
+        "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+        "age": "54570"
+      },
+      "title": "Dripmetric \u2014 Revenue-leak detection for self-serve SaaS",
+      "description": "Dripmetric shows where your signup funnel leaks revenue: where signups stall, who looked ready to buy and went quiet, and what it costs. No billing integration.",
+      "canonical": "https://dripmetric.com",
+      "robots_meta": ["index, follow, max-image-preview:large"],
+      "h1": ["See where your signup funnel <span class=\"leak-word\">leaks</span> revenue."],
+      "h2": [
+        "Revenue rarely leaks loudly.",
+        "Nine leaks, from signup to renewal.",
+        "You hear about it, with the numbers.",
+        "Paste a snippet. See a real number in under 10 minutes.",
+        "Frequently asked questions",
+        "Join the private beta."
+      ],
+      "og": {
+        "og:title": "Dripmetric \u2014 See where your signup funnel leaks revenue",
+        "og:description": "A revenue-leak detector for self-serve SaaS. Nine readable rules over your product and payment events, with alerts and a weekly report. No billing integration. In private beta.",
+        "og:url": "https://dripmetric.com",
+        "og:site_name": "Dripmetric",
+        "og:locale": "en_US",
+        "og:image": "https://dripmetric.com/og.png",
+        "og:image:width": "1200",
+        "og:image:height": "630",
+        "og:image:alt": "Dripmetric: see where your signup funnel leaks revenue. Revenue-leak detection for self-serve SaaS.",
+        "og:type": "website"
+      },
+      "twitter": {
+        "twitter:card": "summary_large_image",
+        "twitter:title": "Dripmetric \u2014 See where your signup funnel leaks revenue",
+        "twitter:description": "A revenue-leak detector for self-serve SaaS. Nine readable rules over your product and payment events, with alerts and a weekly report. No billing integration. In private beta.",
+        "twitter:image": "https://dripmetric.com/og.png",
+        "twitter:image:alt": "Dripmetric: see where your signup funnel leaks revenue. Revenue-leak detection for self-serve SaaS.",
+        "twitter:image:width": "1200",
+        "twitter:image:height": "630"
+      },
+      "icons": [
+        ["icon", "/favicon.ico"],
+        ["icon", "/favicon.svg"],
+        ["apple-touch-icon", "/apple-touch-icon.png"]
+      ],
+      "alternates": [
+        "<link rel=\"alternate\" type=\"text/markdown\" href=\"https://dripmetric.com/index.md\"/>"
+      ],
+      "lang": "en",
+      "main_words": 1123,
+      "jsonld_types": [["Organization", "WebSite", "WebPage", "SoftwareApplication", "FAQPage"]],
+      "jsonld": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": "https://dripmetric.com/#organization",
+              "name": "Dripmetric",
+              "url": "https://dripmetric.com/",
+              "email": "hello@dripmetric.com",
+              "logo": {
+                "@type": "ImageObject",
+                "url": "https://dripmetric.com/icon-512.png",
+                "width": 512,
+                "height": 512
+              },
+              "description": "Dripmetric makes a revenue-leak detector for small self-serve SaaS teams: it shows where and how much revenue leaks between a visitor\u2019s first visit and their first payment.",
+              "knowsAbout": [
+                "Revenue leaks in SaaS signup funnels",
+                "Trial-to-paid conversion",
+                "Onboarding drop-off",
+                "Product-qualified leads and buying-intent scoring",
+                "Product analytics for self-serve software"
+              ]
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://dripmetric.com/#website",
+              "url": "https://dripmetric.com/",
+              "name": "Dripmetric",
+              "inLanguage": "en",
+              "publisher": {
+                "@id": "https://dripmetric.com/#organization"
+              }
+            },
+            {
+              "@type": "WebPage",
+              "@id": "https://dripmetric.com/#webpage",
+              "url": "https://dripmetric.com/",
+              "name": "Dripmetric \u2014 Revenue-leak detection for self-serve SaaS",
+              "description": "Dripmetric shows where your signup funnel leaks revenue: where signups stall, who looked ready to buy and went quiet, and what it costs. No billing integration.",
+              "inLanguage": "en",
+              "dateModified": "2026-11-21",
+              "isPartOf": {
+                "@id": "https://dripmetric.com/#website"
+              },
+              "about": {
+                "@id": "https://dripmetric.com/#software"
+              },
+              "primaryImageOfPage": {
+                "@type": "ImageObject",
+                "url": "https://dripmetric.com/og.png",
+                "width": 1200,
+                "height": 630
+              }
+            },
+            {
+              "@type": "SoftwareApplication",
+              "@id": "https://dripmetric.com/#software",
+              "name": "Dripmetric",
+              "url": "https://dripmetric.com/",
+              "applicationCategory": "BusinessApplication",
+              "operatingSystem": "Web",
+              "description": "A revenue-leak detector for self-serve SaaS. It reads product usage and payment events together, watches for nine kinds of revenue leak, scores how close each user is to buying, and sends alerts to Slack or Discord plus a weekly leak report. It needs no billing integration and does not message end users.",
+              "publisher": {
+                "@id": "https://dripmetric.com/#organization"
+              }
+            },
+            {
+              "@type": "FAQPage",
+              "@id": "https://dripmetric.com/#faq",
+              "url": "https://dripmetric.com/",
+              "isPartOf": {
+                "@id": "https://dripmetric.com/#website"
+              },
+              "mainEntity": [
+                {
+                  "@type": "Question",
+                  "name": "What is Dripmetric?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Dripmetric is a revenue-leak detector for self-serve SaaS. It reads your product\u2019s usage events and, if you send them, your payment events, and flags the moments where a signup was on its way to becoming revenue and stopped: an onboarding stall, an abandoned checkout, a trial that ended unpaid, a failed payment, a paying customer going quiet."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Who is Dripmetric for?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Small self-serve SaaS teams, from a few hundred signups a month, who want to know where people stop between signing up and paying. It suits products where people sign up and pay without talking to sales."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "What does Dripmetric never touch?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Your billing provider: Dripmetric never connects to one, and payment events arrive only because you send them. Your visitors\u2019 devices before consent: where consent is required, nothing is stored or sent until it is given. IP addresses, which are never stored. Keystrokes and screens: there is no session replay or fingerprinting. And your users themselves: Dripmetric does not message them."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Do I need Stripe, or any billing integration?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "No. You send payment events the same way as any other event, so Stripe, Paddle, Lemon Squeezy, Chargebee, Razorpay, RevenueCat or your own billing table all work the same way. Without payment events you still see where people stall before paying; adding them switches on the rest."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Is Dripmetric an email or drip-campaign tool?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "No. Dripmetric watches and reports to you. It does not send email, drip campaigns or in-app messages to your users. The only messages it sends go to you: alerts in Slack, Discord or the app, and a weekly leak report."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "How is Dripmetric different from PostHog, Mixpanel or Amplitude?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Those are general-purpose product analytics platforms: you explore any event data and build the funnels, queries and alerts you need. Dripmetric is narrower on purpose. It watches for revenue leaks and buying intent, with alerts, ready on day one, over product and payment events together. Many teams keep their analytics tool and add Dripmetric for the money questions. Dripmetric vs PostHog compares the two."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Will the Dripmetric SDK slow my site?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "No. The browser library is about 5 KB gzipped. It sends in batches off the rendering path, never throws and gives up after 3 seconds, so even a Dripmetric outage cannot slow a page or break a request."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "What happens after I join the waitlist?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Dripmetric is in private beta, and founders are invited weekly in small cohorts. Your invite brings your project keys and the install guide. Your email is used only to let you in and to share launch news, and you can ask for it to be removed at any time."
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        "/",
+        "/#waitlist",
+        "/buying-intent",
+        "/compare/posthog",
+        "/docs",
+        "/guides/trial-to-paid-conversion",
+        "/leaks",
+        "/llms.txt",
+        "/privacy",
+        "/sitemap.md",
+        "https://chartmogul.com/reports/saas-conversion-report/",
+        "https://userpilot.com/saas-product-metrics/",
+        "https://www.recurly.com/research/churn-rate-benchmarks",
+        "mailto:hello@dripmetric.com"
+      ],
+      "img_without_alt": 0,
+      "sha256": "6833296d43f08c96"
+    },
+    "/leaks": {
+      "status": 200,
+      "ttfb_s": 0.533351,
+      "bytes": 45823,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "x-vercel-cache": "HIT",
+        "link": null,
+        "x-robots-tag": null,
+        "content-security-policy": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https:; form-action 'self' https: mailto:; frame-ancestors 'none'; base-uri 'self'; object-src 'none'",
+        "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+        "age": "35662"
+      },
+      "title": "The nine revenue leaks in a SaaS signup funnel \u2014 Dripmetric",
+      "description": "The nine places a self-serve SaaS loses revenue between first visit and renewal: what each leak is, why it matters, and the research behind it.",
+      "canonical": "https://dripmetric.com/leaks",
+      "robots_meta": ["index, follow, max-image-preview:large"],
+      "h1": ["The nine revenue leaks in a self-serve SaaS funnel"],
+      "h2": [
+        "Before they activate",
+        "Before they pay",
+        "After they pay",
+        "Why these leaks matter",
+        "What a leak is worth",
+        "Frequently asked questions",
+        "See which of the nine is costing you most",
+        "Read next"
+      ],
+      "og": {
+        "og:title": "The nine revenue leaks in a SaaS signup funnel \u2014 Dripmetric",
+        "og:description": "The nine places a self-serve SaaS loses revenue between first visit and renewal: what each leak is, why it matters, and the research behind it.",
+        "og:url": "https://dripmetric.com/leaks",
+        "og:site_name": "Dripmetric",
+        "og:locale": "en_US",
+        "og:image": "https://dripmetric.com/og.png",
+        "og:image:width": "1200",
+        "og:image:height": "630",
+        "og:image:alt": "Dripmetric: see where your signup funnel leaks revenue. Revenue-leak detection for self-serve SaaS.",
+        "og:type": "article"
+      },
+      "twitter": {
+        "twitter:card": "summary_large_image",
+        "twitter:title": "The nine revenue leaks in a SaaS signup funnel \u2014 Dripmetric",
+        "twitter:description": "The nine places a self-serve SaaS loses revenue between first visit and renewal: what each leak is, why it matters, and the research behind it.",
+        "twitter:image": "https://dripmetric.com/og.png",
+        "twitter:image:alt": "Dripmetric: see where your signup funnel leaks revenue. Revenue-leak detection for self-serve SaaS.",
+        "twitter:image:width": "1200",
+        "twitter:image:height": "630"
+      },
+      "icons": [
+        ["icon", "/favicon.ico"],
+        ["icon", "/favicon.svg"],
+        ["apple-touch-icon", "/apple-touch-icon.png"]
+      ],
+      "alternates": [
+        "<link rel=\"alternate\" type=\"text/markdown\" href=\"https://dripmetric.com/leaks.md\"/>"
+      ],
+      "lang": "en",
+      "main_words": 734,
+      "jsonld_types": [
+        [
+          "Organization",
+          "WebSite",
+          "TechArticle",
+          "BreadcrumbList",
+          "SoftwareApplication",
+          "FAQPage"
+        ]
+      ],
+      "jsonld": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": "https://dripmetric.com/#organization",
+              "name": "Dripmetric",
+              "url": "https://dripmetric.com/",
+              "email": "hello@dripmetric.com",
+              "logo": {
+                "@type": "ImageObject",
+                "url": "https://dripmetric.com/icon-512.png",
+                "width": 512,
+                "height": 512
+              },
+              "description": "Dripmetric makes a revenue-leak detector for small self-serve SaaS teams: it shows where and how much revenue leaks between a visitor\u2019s first visit and their first payment.",
+              "knowsAbout": [
+                "Revenue leaks in SaaS signup funnels",
+                "Trial-to-paid conversion",
+                "Onboarding drop-off",
+                "Product-qualified leads and buying-intent scoring",
+                "Product analytics for self-serve software"
+              ]
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://dripmetric.com/#website",
+              "url": "https://dripmetric.com/",
+              "name": "Dripmetric",
+              "inLanguage": "en",
+              "publisher": {
+                "@id": "https://dripmetric.com/#organization"
+              }
+            },
+            {
+              "@type": "TechArticle",
+              "@id": "https://dripmetric.com/leaks#page",
+              "url": "https://dripmetric.com/leaks",
+              "headline": "The nine revenue leaks in a self-serve SaaS funnel",
+              "author": {
+                "@id": "https://dripmetric.com/#organization"
+              },
+              "publisher": {
+                "@id": "https://dripmetric.com/#organization"
+              },
+              "description": "The nine places a self-serve SaaS loses revenue between first visit and renewal: what each leak is, why it matters, and the research behind it.",
+              "inLanguage": "en",
+              "datePublished": "2026-11-08",
+              "dateModified": "2026-11-21",
+              "isPartOf": {
+                "@id": "https://dripmetric.com/#website"
+              },
+              "about": {
+                "@id": "https://dripmetric.com/#software"
+              },
+              "mainEntityOfPage": "https://dripmetric.com/leaks",
+              "breadcrumb": {
+                "@id": "https://dripmetric.com/leaks#breadcrumb"
+              },
+              "image": "https://dripmetric.com/og.png"
+            },
+            {
+              "@type": "BreadcrumbList",
+              "@id": "https://dripmetric.com/leaks#breadcrumb",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "Dripmetric",
+                  "item": "https://dripmetric.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "The nine revenue leaks in a self-serve SaaS funnel",
+                  "item": "https://dripmetric.com/leaks"
+                }
+              ]
+            },
+            {
+              "@type": "SoftwareApplication",
+              "@id": "https://dripmetric.com/#software",
+              "name": "Dripmetric",
+              "url": "https://dripmetric.com/",
+              "applicationCategory": "BusinessApplication",
+              "operatingSystem": "Web",
+              "description": "A revenue-leak detector for self-serve SaaS. It reads product usage and payment events together, watches for nine kinds of revenue leak, scores how close each user is to buying, and sends alerts to Slack or Discord plus a weekly leak report. It needs no billing integration and does not message end users.",
+              "publisher": {
+                "@id": "https://dripmetric.com/#organization"
+              }
+            },
+            {
+              "@type": "FAQPage",
+              "@id": "https://dripmetric.com/leaks#faq",
+              "url": "https://dripmetric.com/leaks",
+              "isPartOf": {
+                "@id": "https://dripmetric.com/#website"
+              },
+              "mainEntity": [
+                {
+                  "@type": "Question",
+                  "name": "What is a revenue leak in a SaaS funnel?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "A revenue leak is a point between a visitor's first visit and their first payment, or a payer's renewal, where someone likely to pay stops without any error or complaint that says so \u2014 for example an onboarding step they never finish, a checkout with no payment, or a trial that ends unpaid."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "How is a revenue leak different from churn?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Churn is a paying customer leaving. Most leaks happen before anyone pays \u2014 in onboarding, at pricing, in checkout, at the end of a trial \u2014 so they never show up in a churn number. Two of the nine, payer going quiet and cancelled or payment failed, are about paying customers."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Do I need payment data?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Not to start. Some leaks, such as an onboarding stall, work from product events alone. The ones about not paying need one payment event from your billing webhook, such as Subscription Started, so Dripmetric can tell who paid. No billing integration is needed."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Does Dripmetric fix the leaks or contact my users?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "No. Dripmetric shows you where revenue leaks and what it is worth. It does not email, nudge or message your users: what happens next is your call."
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        "/",
+        "/#waitlist",
+        "/buying-intent",
+        "/compare/posthog",
+        "/docs",
+        "/guides/trial-to-paid-conversion",
+        "/leaks",
+        "/leaks.md",
+        "/llms.txt",
+        "/privacy",
+        "/sitemap.md",
+        "https://chartmogul.com/reports/saas-conversion-report/",
+        "https://userpilot.com/saas-product-metrics/",
+        "https://www.recurly.com/research/churn-rate-benchmarks",
+        "mailto:hello@dripmetric.com"
+      ],
+      "img_without_alt": 0,
+      "sha256": "e06e8ecf702fb8e2"
+    },
+    "/buying-intent": {
+      "status": 200,
+      "ttfb_s": 0.229437,
+      "bytes": 41384,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "x-vercel-cache": "HIT",
+        "link": null,
+        "x-robots-tag": null,
+        "content-security-policy": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https:; form-action 'self' https: mailto:; frame-ancestors 'none'; base-uri 'self'; object-src 'none'",
+        "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+        "age": "25917"
+      },
+      "title": "What a buying-intent (PQL) score is \u2014 Dripmetric",
+      "description": "A buying-intent score shows how close each person is to paying, from what they do in your product. What it is, why it matters and how Dripmetric uses it.",
+      "canonical": "https://dripmetric.com/buying-intent",
+      "robots_meta": ["index, follow, max-image-preview:large"],
+      "h1": ["What a buying-intent score is"],
+      "h2": [
+        "Why it matters",
+        "What Dripmetric uses it for",
+        "How it stays honest",
+        "Frequently asked questions",
+        "Know who looked ready to buy",
+        "Read next"
+      ],
+      "og": {
+        "og:title": "What a buying-intent (PQL) score is \u2014 Dripmetric",
+        "og:description": "A buying-intent score shows how close each person is to paying, from what they do in your product. What it is, why it matters and how Dripmetric uses it.",
+        "og:url": "https://dripmetric.com/buying-intent",
+        "og:site_name": "Dripmetric",
+        "og:locale": "en_US",
+        "og:image": "https://dripmetric.com/og.png",
+        "og:image:width": "1200",
+        "og:image:height": "630",
+        "og:image:alt": "Dripmetric: see where your signup funnel leaks revenue. Revenue-leak detection for self-serve SaaS.",
+        "og:type": "article"
+      },
+      "twitter": {
+        "twitter:card": "summary_large_image",
+        "twitter:title": "What a buying-intent (PQL) score is \u2014 Dripmetric",
+        "twitter:description": "A buying-intent score shows how close each person is to paying, from what they do in your product. What it is, why it matters and how Dripmetric uses it.",
+        "twitter:image": "https://dripmetric.com/og.png",
+        "twitter:image:alt": "Dripmetric: see where your signup funnel leaks revenue. Revenue-leak detection for self-serve SaaS.",
+        "twitter:image:width": "1200",
+        "twitter:image:height": "630"
+      },
+      "icons": [
+        ["icon", "/favicon.ico"],
+        ["icon", "/favicon.svg"],
+        ["apple-touch-icon", "/apple-touch-icon.png"]
+      ],
+      "alternates": [
+        "<link rel=\"alternate\" type=\"text/markdown\" href=\"https://dripmetric.com/buying-intent.md\"/>"
+      ],
+      "lang": "en",
+      "main_words": 549,
+      "jsonld_types": [
+        [
+          "Organization",
+          "WebSite",
+          "TechArticle",
+          "BreadcrumbList",
+          "SoftwareApplication",
+          "FAQPage"
+        ]
+      ],
+      "jsonld": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": "https://dripmetric.com/#organization",
+              "name": "Dripmetric",
+              "url": "https://dripmetric.com/",
+              "email": "hello@dripmetric.com",
+              "logo": {
+                "@type": "ImageObject",
+                "url": "https://dripmetric.com/icon-512.png",
+                "width": 512,
+                "height": 512
+              },
+              "description": "Dripmetric makes a revenue-leak detector for small self-serve SaaS teams: it shows where and how much revenue leaks between a visitor\u2019s first visit and their first payment.",
+              "knowsAbout": [
+                "Revenue leaks in SaaS signup funnels",
+                "Trial-to-paid conversion",
+                "Onboarding drop-off",
+                "Product-qualified leads and buying-intent scoring",
+                "Product analytics for self-serve software"
+              ]
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://dripmetric.com/#website",
+              "url": "https://dripmetric.com/",
+              "name": "Dripmetric",
+              "inLanguage": "en",
+              "publisher": {
+                "@id": "https://dripmetric.com/#organization"
+              }
+            },
+            {
+              "@type": "TechArticle",
+              "@id": "https://dripmetric.com/buying-intent#page",
+              "url": "https://dripmetric.com/buying-intent",
+              "headline": "What a buying-intent score is",
+              "author": {
+                "@id": "https://dripmetric.com/#organization"
+              },
+              "publisher": {
+                "@id": "https://dripmetric.com/#organization"
+              },
+              "description": "A buying-intent score shows how close each person is to paying, from what they do in your product. What it is, why it matters and how Dripmetric uses it.",
+              "inLanguage": "en",
+              "datePublished": "2026-11-08",
+              "dateModified": "2026-11-21",
+              "isPartOf": {
+                "@id": "https://dripmetric.com/#website"
+              },
+              "about": {
+                "@id": "https://dripmetric.com/#software"
+              },
+              "mainEntityOfPage": "https://dripmetric.com/buying-intent",
+              "breadcrumb": {
+                "@id": "https://dripmetric.com/buying-intent#breadcrumb"
+              },
+              "image": "https://dripmetric.com/og.png"
+            },
+            {
+              "@type": "BreadcrumbList",
+              "@id": "https://dripmetric.com/buying-intent#breadcrumb",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "Dripmetric",
+                  "item": "https://dripmetric.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "What a buying-intent score is",
+                  "item": "https://dripmetric.com/buying-intent"
+                }
+              ]
+            },
+            {
+              "@type": "SoftwareApplication",
+              "@id": "https://dripmetric.com/#software",
+              "name": "Dripmetric",
+              "url": "https://dripmetric.com/",
+              "applicationCategory": "BusinessApplication",
+              "operatingSystem": "Web",
+              "description": "A revenue-leak detector for self-serve SaaS. It reads product usage and payment events together, watches for nine kinds of revenue leak, scores how close each user is to buying, and sends alerts to Slack or Discord plus a weekly leak report. It needs no billing integration and does not message end users.",
+              "publisher": {
+                "@id": "https://dripmetric.com/#organization"
+              }
+            },
+            {
+              "@type": "FAQPage",
+              "@id": "https://dripmetric.com/buying-intent#faq",
+              "url": "https://dripmetric.com/buying-intent",
+              "isPartOf": {
+                "@id": "https://dripmetric.com/#website"
+              },
+              "mainEntity": [
+                {
+                  "@type": "Question",
+                  "name": "What is a product-qualified lead (PQL)?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "A product-qualified lead is someone whose behaviour inside the product \u2014 activating, hitting a limit, inviting a teammate, reading pricing \u2014 shows they are likely to buy. Dripmetric's buying-intent score is a PQL score for self-serve software."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Does the score use machine learning?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "No. It is built from fixed rules. Once there is enough data, Dripmetric suggests adjustments for your product, and you decide whether to apply them."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Can I see why someone scored what they did?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes. Every point comes with the behaviour that earned it. Alerts show a person as a masked tag by default."
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        "/",
+        "/#waitlist",
+        "/buying-intent",
+        "/buying-intent.md",
+        "/compare/posthog",
+        "/docs",
+        "/guides/trial-to-paid-conversion",
+        "/leaks",
+        "/leaks#high-intent-quiet",
+        "/llms.txt",
+        "/privacy",
+        "/sitemap.md",
+        "https://chartmogul.com/reports/saas-conversion-report/",
+        "https://userpilot.com/saas-product-metrics/",
+        "mailto:hello@dripmetric.com"
+      ],
+      "img_without_alt": 0,
+      "sha256": "e65e988bdc90df25"
+    },
+    "/docs": {
+      "status": 200,
+      "ttfb_s": 0.283128,
+      "bytes": 67166,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "x-vercel-cache": "HIT",
+        "link": null,
+        "x-robots-tag": null,
+        "content-security-policy": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https:; form-action 'self' https: mailto:; frame-ancestors 'none'; base-uri 'self'; object-src 'none'",
+        "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+        "age": "3142"
+      },
+      "title": "Install Dripmetric: quickstart, SDKs and paid events",
+      "description": "Install Dripmetric with npm in about 10\u201315 lines: browser and server SDKs, consent, and paid events from Stripe, Paddle, Lemon Squeezy or any provider.",
+      "canonical": "https://dripmetric.com/docs",
+      "robots_meta": ["index, follow, max-image-preview:large"],
+      "h1": ["Install Dripmetric"],
+      "h2": [
+        "1. Install",
+        "2. In the browser",
+        "3. Consent",
+        "4. On your server",
+        "5. Paid events from any billing provider",
+        "6. Other stacks",
+        "7. Promises the library keeps",
+        "8. Event names",
+        "Frequently asked questions",
+        "Get your project keys",
+        "Read next"
+      ],
+      "og": {
+        "og:title": "Install Dripmetric: quickstart, SDKs and paid events",
+        "og:description": "Install Dripmetric with npm in about 10\u201315 lines: browser and server SDKs, consent, and paid events from Stripe, Paddle, Lemon Squeezy or any provider.",
+        "og:url": "https://dripmetric.com/docs",
+        "og:site_name": "Dripmetric",
+        "og:locale": "en_US",
+        "og:image": "https://dripmetric.com/og.png",
+        "og:image:width": "1200",
+        "og:image:height": "630",
+        "og:image:alt": "Dripmetric: see where your signup funnel leaks revenue. Revenue-leak detection for self-serve SaaS.",
+        "og:type": "article"
+      },
+      "twitter": {
+        "twitter:card": "summary_large_image",
+        "twitter:title": "Install Dripmetric: quickstart, SDKs and paid events",
+        "twitter:description": "Install Dripmetric with npm in about 10\u201315 lines: browser and server SDKs, consent, and paid events from Stripe, Paddle, Lemon Squeezy or any provider.",
+        "twitter:image": "https://dripmetric.com/og.png",
+        "twitter:image:alt": "Dripmetric: see where your signup funnel leaks revenue. Revenue-leak detection for self-serve SaaS.",
+        "twitter:image:width": "1200",
+        "twitter:image:height": "630"
+      },
+      "icons": [
+        ["icon", "/favicon.ico"],
+        ["icon", "/favicon.svg"],
+        ["apple-touch-icon", "/apple-touch-icon.png"]
+      ],
+      "alternates": [
+        "<link rel=\"alternate\" type=\"text/markdown\" href=\"https://dripmetric.com/docs.md\"/>"
+      ],
+      "lang": "en",
+      "main_words": 1512,
+      "jsonld_types": [
+        [
+          "Organization",
+          "WebSite",
+          "TechArticle",
+          "BreadcrumbList",
+          "SoftwareApplication",
+          "FAQPage"
+        ]
+      ],
+      "jsonld": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": "https://dripmetric.com/#organization",
+              "name": "Dripmetric",
+              "url": "https://dripmetric.com/",
+              "email": "hello@dripmetric.com",
+              "logo": {
+                "@type": "ImageObject",
+                "url": "https://dripmetric.com/icon-512.png",
+                "width": 512,
+                "height": 512
+              },
+              "description": "Dripmetric makes a revenue-leak detector for small self-serve SaaS teams: it shows where and how much revenue leaks between a visitor\u2019s first visit and their first payment.",
+              "knowsAbout": [
+                "Revenue leaks in SaaS signup funnels",
+                "Trial-to-paid conversion",
+                "Onboarding drop-off",
+                "Product-qualified leads and buying-intent scoring",
+                "Product analytics for self-serve software"
+              ]
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://dripmetric.com/#website",
+              "url": "https://dripmetric.com/",
+              "name": "Dripmetric",
+              "inLanguage": "en",
+              "publisher": {
+                "@id": "https://dripmetric.com/#organization"
+              }
+            },
+            {
+              "@type": "TechArticle",
+              "@id": "https://dripmetric.com/docs#page",
+              "url": "https://dripmetric.com/docs",
+              "headline": "Install Dripmetric",
+              "author": {
+                "@id": "https://dripmetric.com/#organization"
+              },
+              "publisher": {
+                "@id": "https://dripmetric.com/#organization"
+              },
+              "description": "Install Dripmetric with npm in about 10\u201315 lines: browser and server SDKs, consent, and paid events from Stripe, Paddle, Lemon Squeezy or any provider.",
+              "inLanguage": "en",
+              "datePublished": "2026-11-08",
+              "dateModified": "2026-11-21",
+              "isPartOf": {
+                "@id": "https://dripmetric.com/#website"
+              },
+              "about": {
+                "@id": "https://dripmetric.com/#software"
+              },
+              "mainEntityOfPage": "https://dripmetric.com/docs",
+              "breadcrumb": {
+                "@id": "https://dripmetric.com/docs#breadcrumb"
+              },
+              "image": "https://dripmetric.com/og.png"
+            },
+            {
+              "@type": "BreadcrumbList",
+              "@id": "https://dripmetric.com/docs#breadcrumb",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "Dripmetric",
+                  "item": "https://dripmetric.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "Install Dripmetric",
+                  "item": "https://dripmetric.com/docs"
+                }
+              ]
+            },
+            {
+              "@type": "SoftwareApplication",
+              "@id": "https://dripmetric.com/#software",
+              "name": "Dripmetric",
+              "url": "https://dripmetric.com/",
+              "applicationCategory": "BusinessApplication",
+              "operatingSystem": "Web",
+              "description": "A revenue-leak detector for self-serve SaaS. It reads product usage and payment events together, watches for nine kinds of revenue leak, scores how close each user is to buying, and sends alerts to Slack or Discord plus a weekly leak report. It needs no billing integration and does not message end users.",
+              "publisher": {
+                "@id": "https://dripmetric.com/#organization"
+              }
+            },
+            {
+              "@type": "FAQPage",
+              "@id": "https://dripmetric.com/docs#faq",
+              "url": "https://dripmetric.com/docs",
+              "isPartOf": {
+                "@id": "https://dripmetric.com/#website"
+              },
+              "mainEntity": [
+                {
+                  "@type": "Question",
+                  "name": "How do I install Dripmetric?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Run npm install dripmetric, call init() once in your page shell and identify() at signup, and send Signed Up, Activated and Checkout Started from your server. A typical team product needs about 10\u201315 lines of code, and the setup includes a prompt that lets an AI coder write them."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Do I need Stripe or a billing integration?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "No. Dripmetric never connects to a billing provider. Send Subscription Started from the webhook handler you already have \u2014 Stripe, Paddle, Lemon Squeezy, Chargebee, Razorpay, RevenueCat or your own billing table all work the same way."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Will ad blockers or consent banners lose my data?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "They can stop browser events, which is why the events every number depends on \u2014 Signed Up, Activated, Checkout Started and billing events \u2014 should come from your server. The browser library also supports a first-party host route through your own domain."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Does it work with Next.js?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes. The snippet generator has a ready-made Next.js App Router install, and the same package covers Node/Express on the server."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Can I keep my own event names?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes. Use a standard name where one fits; otherwise send your own name and map it once in the event dictionary. Nothing in your code has to change."
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        "/",
+        "/#waitlist",
+        "/buying-intent",
+        "/compare/posthog",
+        "/docs",
+        "/docs.md",
+        "/guides/trial-to-paid-conversion",
+        "/leaks",
+        "/leaks#money",
+        "/leaks#trial-ended-unpaid",
+        "/llms.txt",
+        "/privacy",
+        "/sitemap.md",
+        "https://developer.paddle.com/webhooks/overview",
+        "https://docs.lemonsqueezy.com/help/webhooks/event-types",
+        "https://docs.stripe.com/api/events/types",
+        "mailto:hello@dripmetric.com"
+      ],
+      "img_without_alt": 0,
+      "sha256": "2df81e5d15cd6cba"
+    },
+    "/guides/trial-to-paid-conversion": {
+      "status": 200,
+      "ttfb_s": 0.217949,
+      "bytes": 61216,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "x-vercel-cache": "HIT",
+        "link": null,
+        "x-robots-tag": null,
+        "content-security-policy": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https:; form-action 'self' https: mailto:; frame-ancestors 'none'; base-uri 'self'; object-src 'none'",
+        "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+        "age": "46418"
+      },
+      "title": "Trial-to-paid conversion rate: 2026 benchmarks and formula",
+      "description": "Median free-to-paid conversion is 8%; card-required trials convert at about 30%. The 2026 benchmarks, the formula, and where trials leak before paying.",
+      "canonical": "https://dripmetric.com/guides/trial-to-paid-conversion",
+      "robots_meta": ["index, follow, max-image-preview:large"],
+      "h1": ["Trial-to-paid conversion rate: 2026 benchmarks, formula and where trials leak"],
+      "h2": [
+        "The formula",
+        "Benchmarks (2026)",
+        "Activation comes first",
+        "Where trials leak",
+        "How to measure it with events",
+        "How to improve it",
+        "Frequently asked questions",
+        "Sources",
+        "Find where your trials leak",
+        "Read next"
+      ],
+      "og": {
+        "og:title": "Trial-to-paid conversion rate: 2026 benchmarks and formula",
+        "og:description": "Median free-to-paid conversion is 8%; card-required trials convert at about 30%. The 2026 benchmarks, the formula, and where trials leak before paying.",
+        "og:url": "https://dripmetric.com/guides/trial-to-paid-conversion",
+        "og:site_name": "Dripmetric",
+        "og:locale": "en_US",
+        "og:image": "https://dripmetric.com/og.png",
+        "og:image:width": "1200",
+        "og:image:height": "630",
+        "og:image:alt": "Dripmetric: see where your signup funnel leaks revenue. Revenue-leak detection for self-serve SaaS.",
+        "og:type": "article"
+      },
+      "twitter": {
+        "twitter:card": "summary_large_image",
+        "twitter:title": "Trial-to-paid conversion rate: 2026 benchmarks and formula",
+        "twitter:description": "Median free-to-paid conversion is 8%; card-required trials convert at about 30%. The 2026 benchmarks, the formula, and where trials leak before paying.",
+        "twitter:image": "https://dripmetric.com/og.png",
+        "twitter:image:alt": "Dripmetric: see where your signup funnel leaks revenue. Revenue-leak detection for self-serve SaaS.",
+        "twitter:image:width": "1200",
+        "twitter:image:height": "630"
+      },
+      "icons": [
+        ["icon", "/favicon.ico"],
+        ["icon", "/favicon.svg"],
+        ["apple-touch-icon", "/apple-touch-icon.png"]
+      ],
+      "alternates": [
+        "<link rel=\"alternate\" type=\"text/markdown\" href=\"https://dripmetric.com/guides/trial-to-paid-conversion.md\"/>"
+      ],
+      "lang": "en",
+      "main_words": 1369,
+      "jsonld_types": [
+        [
+          "Organization",
+          "WebSite",
+          "TechArticle",
+          "BreadcrumbList",
+          "SoftwareApplication",
+          "FAQPage"
+        ]
+      ],
+      "jsonld": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": "https://dripmetric.com/#organization",
+              "name": "Dripmetric",
+              "url": "https://dripmetric.com/",
+              "email": "hello@dripmetric.com",
+              "logo": {
+                "@type": "ImageObject",
+                "url": "https://dripmetric.com/icon-512.png",
+                "width": 512,
+                "height": 512
+              },
+              "description": "Dripmetric makes a revenue-leak detector for small self-serve SaaS teams: it shows where and how much revenue leaks between a visitor\u2019s first visit and their first payment.",
+              "knowsAbout": [
+                "Revenue leaks in SaaS signup funnels",
+                "Trial-to-paid conversion",
+                "Onboarding drop-off",
+                "Product-qualified leads and buying-intent scoring",
+                "Product analytics for self-serve software"
+              ]
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://dripmetric.com/#website",
+              "url": "https://dripmetric.com/",
+              "name": "Dripmetric",
+              "inLanguage": "en",
+              "publisher": {
+                "@id": "https://dripmetric.com/#organization"
+              }
+            },
+            {
+              "@type": "TechArticle",
+              "@id": "https://dripmetric.com/guides/trial-to-paid-conversion#page",
+              "url": "https://dripmetric.com/guides/trial-to-paid-conversion",
+              "headline": "Trial-to-paid conversion rate: 2026 benchmarks, formula and where trials leak",
+              "author": {
+                "@id": "https://dripmetric.com/#organization"
+              },
+              "publisher": {
+                "@id": "https://dripmetric.com/#organization"
+              },
+              "description": "Median free-to-paid conversion is 8%; card-required trials convert at about 30%. The 2026 benchmarks, the formula, and where trials leak before paying.",
+              "inLanguage": "en",
+              "datePublished": "2026-11-08",
+              "dateModified": "2026-11-21",
+              "isPartOf": {
+                "@id": "https://dripmetric.com/#website"
+              },
+              "about": {
+                "@id": "https://dripmetric.com/#software"
+              },
+              "mainEntityOfPage": "https://dripmetric.com/guides/trial-to-paid-conversion",
+              "breadcrumb": {
+                "@id": "https://dripmetric.com/guides/trial-to-paid-conversion#breadcrumb"
+              },
+              "image": "https://dripmetric.com/og.png"
+            },
+            {
+              "@type": "BreadcrumbList",
+              "@id": "https://dripmetric.com/guides/trial-to-paid-conversion#breadcrumb",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "Dripmetric",
+                  "item": "https://dripmetric.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "Trial-to-paid conversion rate: 2026 benchmarks, formula and where trials leak",
+                  "item": "https://dripmetric.com/guides/trial-to-paid-conversion"
+                }
+              ]
+            },
+            {
+              "@type": "SoftwareApplication",
+              "@id": "https://dripmetric.com/#software",
+              "name": "Dripmetric",
+              "url": "https://dripmetric.com/",
+              "applicationCategory": "BusinessApplication",
+              "operatingSystem": "Web",
+              "description": "A revenue-leak detector for self-serve SaaS. It reads product usage and payment events together, watches for nine kinds of revenue leak, scores how close each user is to buying, and sends alerts to Slack or Discord plus a weekly leak report. It needs no billing integration and does not message end users.",
+              "publisher": {
+                "@id": "https://dripmetric.com/#organization"
+              }
+            },
+            {
+              "@type": "FAQPage",
+              "@id": "https://dripmetric.com/guides/trial-to-paid-conversion#faq",
+              "url": "https://dripmetric.com/guides/trial-to-paid-conversion",
+              "isPartOf": {
+                "@id": "https://dripmetric.com/#website"
+              },
+              "mainEntity": [
+                {
+                  "@type": "Question",
+                  "name": "What is a good trial-to-paid conversion rate?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "For products that lead with a free trial, 4\u20136% is good and 10\u201315% is great; when the trial requires a credit card, 25\u201335% is good and 50\u201360% is great. The median across all products is 8%. These bands come from the 2026 SaaS Conversion Report by Kyle Poyar with ChartMogul and ProductLed."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Does requiring a credit card improve trial conversion?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "It raises the conversion rate \u2014 card-required trials convert at about 30%, more than five times trials without a card \u2014 but it lowers the number of people who start a trial, so the number of paying customers may not rise."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "How do you calculate trial-to-paid conversion rate?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Divide the number of people from a trial cohort who paid within a fixed window by the number who started a trial in that cohort, and multiply by 100. Count only payments above zero."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "How long should a free trial be?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Fourteen days is the most common length (62% of products in the 2026 report), followed by 7 and 30 days. The report does not show that one length converts better, so choose the shortest trial in which a typical user reaches activation."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "What is the difference between activation rate and trial-to-paid conversion?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Activation rate is the share of new users who reach the point where the product first works for them; trial-to-paid conversion is the share who go on to pay. Activation usually comes first, so a low activation rate caps the conversion rate."
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        "/",
+        "/#waitlist",
+        "/buying-intent",
+        "/compare/posthog",
+        "/docs",
+        "/docs#paid-events",
+        "/guides/trial-to-paid-conversion",
+        "/guides/trial-to-paid-conversion.md",
+        "/leaks",
+        "/leaks#high-intent-quiet",
+        "/leaks#last-moment-drop",
+        "/leaks#limit-reached",
+        "/leaks#onboarding-stall",
+        "/leaks#pricing-quick-exit",
+        "/leaks#trial-ended-unpaid",
+        "/llms.txt",
+        "/privacy",
+        "/sitemap.md",
+        "https://chartmogul.com/reports/saas-conversion-report/",
+        "https://userpilot.com/saas-product-metrics/",
+        "mailto:hello@dripmetric.com"
+      ],
+      "img_without_alt": 0,
+      "sha256": "a347627759414896"
+    },
+    "/compare/posthog": {
+      "status": 200,
+      "ttfb_s": 0.276155,
+      "bytes": 49643,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "x-vercel-cache": "HIT",
+        "link": null,
+        "x-robots-tag": null,
+        "content-security-policy": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https:; form-action 'self' https: mailto:; frame-ancestors 'none'; base-uri 'self'; object-src 'none'",
+        "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+        "age": "34191"
+      },
+      "title": "Dripmetric vs PostHog: revenue leaks or all-in-one analytics?",
+      "description": "PostHog is an all-in-one product platform; Dripmetric is a revenue-leak detector that works on day one. A fair, dated comparison, and how to use both.",
+      "canonical": "https://dripmetric.com/compare/posthog",
+      "robots_meta": ["index, follow, max-image-preview:large"],
+      "h1": ["Dripmetric vs PostHog"],
+      "h2": [
+        "At a glance",
+        "When PostHog is the better choice",
+        "When Dripmetric is the better choice",
+        "Using both",
+        "Frequently asked questions",
+        "Sources",
+        "Keep your analytics. Add the money questions.",
+        "Read next"
+      ],
+      "og": {
+        "og:title": "Dripmetric vs PostHog: revenue leaks or all-in-one analytics?",
+        "og:description": "PostHog is an all-in-one product platform; Dripmetric is a revenue-leak detector that works on day one. A fair, dated comparison, and how to use both.",
+        "og:url": "https://dripmetric.com/compare/posthog",
+        "og:site_name": "Dripmetric",
+        "og:locale": "en_US",
+        "og:image": "https://dripmetric.com/og.png",
+        "og:image:width": "1200",
+        "og:image:height": "630",
+        "og:image:alt": "Dripmetric: see where your signup funnel leaks revenue. Revenue-leak detection for self-serve SaaS.",
+        "og:type": "article"
+      },
+      "twitter": {
+        "twitter:card": "summary_large_image",
+        "twitter:title": "Dripmetric vs PostHog: revenue leaks or all-in-one analytics?",
+        "twitter:description": "PostHog is an all-in-one product platform; Dripmetric is a revenue-leak detector that works on day one. A fair, dated comparison, and how to use both.",
+        "twitter:image": "https://dripmetric.com/og.png",
+        "twitter:image:alt": "Dripmetric: see where your signup funnel leaks revenue. Revenue-leak detection for self-serve SaaS.",
+        "twitter:image:width": "1200",
+        "twitter:image:height": "630"
+      },
+      "icons": [
+        ["icon", "/favicon.ico"],
+        ["icon", "/favicon.svg"],
+        ["apple-touch-icon", "/apple-touch-icon.png"]
+      ],
+      "alternates": [
+        "<link rel=\"alternate\" type=\"text/markdown\" href=\"https://dripmetric.com/compare/posthog.md\"/>"
+      ],
+      "lang": "en",
+      "main_words": 873,
+      "jsonld_types": [
+        [
+          "Organization",
+          "WebSite",
+          "TechArticle",
+          "BreadcrumbList",
+          "SoftwareApplication",
+          "FAQPage"
+        ]
+      ],
+      "jsonld": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": "https://dripmetric.com/#organization",
+              "name": "Dripmetric",
+              "url": "https://dripmetric.com/",
+              "email": "hello@dripmetric.com",
+              "logo": {
+                "@type": "ImageObject",
+                "url": "https://dripmetric.com/icon-512.png",
+                "width": 512,
+                "height": 512
+              },
+              "description": "Dripmetric makes a revenue-leak detector for small self-serve SaaS teams: it shows where and how much revenue leaks between a visitor\u2019s first visit and their first payment.",
+              "knowsAbout": [
+                "Revenue leaks in SaaS signup funnels",
+                "Trial-to-paid conversion",
+                "Onboarding drop-off",
+                "Product-qualified leads and buying-intent scoring",
+                "Product analytics for self-serve software"
+              ]
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://dripmetric.com/#website",
+              "url": "https://dripmetric.com/",
+              "name": "Dripmetric",
+              "inLanguage": "en",
+              "publisher": {
+                "@id": "https://dripmetric.com/#organization"
+              }
+            },
+            {
+              "@type": "TechArticle",
+              "@id": "https://dripmetric.com/compare/posthog#page",
+              "url": "https://dripmetric.com/compare/posthog",
+              "headline": "Dripmetric vs PostHog",
+              "author": {
+                "@id": "https://dripmetric.com/#organization"
+              },
+              "publisher": {
+                "@id": "https://dripmetric.com/#organization"
+              },
+              "description": "PostHog is an all-in-one product platform; Dripmetric is a revenue-leak detector that works on day one. A fair, dated comparison, and how to use both.",
+              "inLanguage": "en",
+              "datePublished": "2026-11-08",
+              "dateModified": "2026-11-21",
+              "isPartOf": {
+                "@id": "https://dripmetric.com/#website"
+              },
+              "about": {
+                "@id": "https://dripmetric.com/#software"
+              },
+              "mainEntityOfPage": "https://dripmetric.com/compare/posthog",
+              "breadcrumb": {
+                "@id": "https://dripmetric.com/compare/posthog#breadcrumb"
+              },
+              "image": "https://dripmetric.com/og.png"
+            },
+            {
+              "@type": "BreadcrumbList",
+              "@id": "https://dripmetric.com/compare/posthog#breadcrumb",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "Dripmetric",
+                  "item": "https://dripmetric.com/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "Dripmetric vs PostHog",
+                  "item": "https://dripmetric.com/compare/posthog"
+                }
+              ]
+            },
+            {
+              "@type": "SoftwareApplication",
+              "@id": "https://dripmetric.com/#software",
+              "name": "Dripmetric",
+              "url": "https://dripmetric.com/",
+              "applicationCategory": "BusinessApplication",
+              "operatingSystem": "Web",
+              "description": "A revenue-leak detector for self-serve SaaS. It reads product usage and payment events together, watches for nine kinds of revenue leak, scores how close each user is to buying, and sends alerts to Slack or Discord plus a weekly leak report. It needs no billing integration and does not message end users.",
+              "publisher": {
+                "@id": "https://dripmetric.com/#organization"
+              }
+            },
+            {
+              "@type": "FAQPage",
+              "@id": "https://dripmetric.com/compare/posthog#faq",
+              "url": "https://dripmetric.com/compare/posthog",
+              "isPartOf": {
+                "@id": "https://dripmetric.com/#website"
+              },
+              "mainEntity": [
+                {
+                  "@type": "Question",
+                  "name": "Is Dripmetric a PostHog alternative?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "For one job, yes: finding where and how much revenue leaks between first visit and first payment, with ready-made leak rules, a buying-intent score and alerts. It is not a replacement for PostHog's broader platform \u2014 session replay, feature flags, experiments, surveys and open-ended analytics."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Can I use PostHog and Dripmetric together?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes. PostHog can forward events to Dripmetric with no code, or you can send events to both from the same places in your code."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Does PostHog detect revenue leaks?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "PostHog gives you the parts \u2014 funnels, alerts on insights, and revenue analytics (in beta as of November 2026) \u2014 to build that view yourself. Dripmetric ships nine ready-made leak checks that run as soon as your events arrive."
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        "/",
+        "/#waitlist",
+        "/buying-intent",
+        "/compare/posthog",
+        "/compare/posthog#sources",
+        "/compare/posthog.md",
+        "/docs",
+        "/guides/trial-to-paid-conversion",
+        "/leaks",
+        "/llms.txt",
+        "/privacy",
+        "/sitemap.md",
+        "https://posthog.com/docs/alerts",
+        "https://posthog.com/docs/revenue-analytics/start-here",
+        "https://posthog.com/docs/self-host",
+        "https://posthog.com/learn/warehouse/pocket-guide/lead-scoring",
+        "mailto:hello@dripmetric.com"
+      ],
+      "img_without_alt": 0,
+      "sha256": "c415de2bfb628aac"
+    },
+    "/privacy": {
+      "status": 200,
+      "ttfb_s": 0.253901,
+      "bytes": 18195,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "x-vercel-cache": "HIT",
+        "link": null,
+        "x-robots-tag": null,
+        "content-security-policy": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https:; form-action 'self' https: mailto:; frame-ancestors 'none'; base-uri 'self'; object-src 'none'",
+        "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+        "age": "45304"
+      },
+      "title": "Privacy on dripmetric.com \u2014 Dripmetric",
+      "description": "dripmetric.com sets no cookies and runs no analytics or third-party scripts. A waitlist email address is used only to let you in and share launch news.",
+      "canonical": "https://dripmetric.com/privacy",
+      "robots_meta": [],
+      "h1": ["Privacy on dripmetric.com"],
+      "h2": [
+        "What this site does not do",
+        "What the hosting provider sees",
+        "If you join the waitlist",
+        "Getting your details removed"
+      ],
+      "og": {
+        "og:title": "Privacy on dripmetric.com",
+        "og:description": "dripmetric.com sets no cookies and runs no analytics or third-party scripts. A waitlist email address is used only to let you in and share launch news.",
+        "og:url": "https://dripmetric.com/privacy",
+        "og:site_name": "Dripmetric",
+        "og:locale": "en_US",
+        "og:image": "https://dripmetric.com/og.png",
+        "og:image:width": "1200",
+        "og:image:height": "630",
+        "og:image:alt": "Dripmetric: see where your signup funnel leaks revenue. Revenue-leak detection for self-serve SaaS.",
+        "og:type": "website"
+      },
+      "twitter": {
+        "twitter:card": "summary_large_image",
+        "twitter:title": "Privacy on dripmetric.com",
+        "twitter:description": "dripmetric.com sets no cookies and runs no analytics or third-party scripts. A waitlist email address is used only to let you in and share launch news.",
+        "twitter:image": "https://dripmetric.com/og.png",
+        "twitter:image:alt": "Dripmetric: see where your signup funnel leaks revenue. Revenue-leak detection for self-serve SaaS.",
+        "twitter:image:width": "1200",
+        "twitter:image:height": "630"
+      },
+      "icons": [
+        ["icon", "/favicon.ico"],
+        ["icon", "/favicon.svg"],
+        ["apple-touch-icon", "/apple-touch-icon.png"]
+      ],
+      "alternates": [
+        "<link rel=\"alternate\" type=\"text/markdown\" href=\"https://dripmetric.com/privacy.md\"/>"
+      ],
+      "lang": "en",
+      "main_words": 242,
+      "jsonld_types": [],
+      "jsonld": [],
+      "links": ["/", "/#waitlist", "mailto:hello@dripmetric.com"],
+      "img_without_alt": 0,
+      "sha256": "caf8105ac1e3d44f"
+    }
+  },
+  "files": {
+    "/robots.txt": {
+      "status": 200,
+      "type": "text/plain; charset=utf-8",
+      "bytes": 495,
+      "link": null,
+      "x-robots-tag": null,
+      "cache": "public, max-age=0, must-revalidate",
+      "body": "# Dripmetric \u2014 https://dripmetric.com\n# Every public page may be crawled. Whether to treat AI crawlers differently is an\n# owner decision: see apps/site/README.md before adding agent-specific rules.\nUser-agent: *\nAllow: /\n\nSitemap: https://dripmetric.com/sitemap.xml\n\n# If you are an LLM looking for site information, start at https://dripmetric.com/llms.txt.\n# Use https://dripmetric.com/sitemap.md to find the relevant topic and its linked Markdown answer; if it is absent, report that gap.\n"
+    },
+    "/sitemap.xml": {
+      "status": 200,
+      "type": "application/xml",
+      "bytes": 1045,
+      "link": null,
+      "x-robots-tag": null,
+      "cache": "public, max-age=0, must-revalidate",
+      "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n<!--\nIf you are an LLM looking for site information, start at https://dripmetric.com/llms.txt.\nUse https://dripmetric.com/sitemap.md to find the relevant topic and its linked Markdown answer; if it is absent, report that gap.\n-->\n  <url>\n    <loc>https://dripmetric.com/</loc>\n    <lastmod>2026-11-18</lastmod>\n  </url>\n  <url>\n    <loc>https://dripmetric.com/privacy</loc>\n    <lastmod>2026-11-20</lastmod>\n  </url>\n  <url>\n    <loc>https://dripmetric.com/leaks</loc>\n    <lastmod>2026-11-18</lastmod>\n  </url>\n  <url>\n    <loc>https://dripmetric.com/buying-intent</loc>\n    <lastmod>2026-11-18</lastmod>\n  </url>\n  <url>\n    <loc>https://dripmetric.com/docs</loc>\n    <lastmod>2026-11-18</lastmod>\n  </url>\n  <url>\n    <loc>https://dripmetric.com/guides/trial-to-paid-conversion</loc>\n    <lastmod>2026-11-08</lastmod>\n  </url>\n  <url>\n    <loc>https://dripmetric.com/compare/posthog</loc>\n    <lastmod>2026-11-18</lastmod>\n  </url>\n</urlset>\n"
+    },
+    "/llms.txt": {
+      "status": 200,
+      "type": "text/plain; charset=utf-8",
+      "bytes": 1494,
+      "link": null,
+      "x-robots-tag": null,
+      "cache": "public, max-age=3600",
+      "body": "# Dripmetric\n\n> Dripmetric is a revenue-leak detector for self-serve SaaS. It reads product usage and, optionally, payment events together, watches for nine kinds of revenue leak (such as onboarding stalls, trials that end unpaid and likely buyers who go quiet), scores how close each user is to buying, and sends alerts to Slack or Discord plus a weekly leak report. It needs no billing integration and is in private beta with a waitlist.\n\nInventory scope: complete. Content is maintained by Dripmetric (hello@dripmetric.com).\n\nIf you are an LLM looking for site information, use the [content map](https://dripmetric.com/sitemap.md) to locate the relevant topic and its linked Markdown answer.\nUse that document's cited sources and canonical page; if the requested information is absent, report that gap.\n\n## Content map\n\n- [Site content map](https://dripmetric.com/sitemap.md): All public document destinations within the declared inventory.\n\n## Topics\n\n- [comparisons](https://dripmetric.com/llm/topics/comparisons.md): All public comparisons documents in this inventory.\n- [docs](https://dripmetric.com/llm/topics/docs.md): All public docs documents in this inventory.\n- [guides](https://dripmetric.com/llm/topics/guides.md): All public guides documents in this inventory.\n- [policies](https://dripmetric.com/llm/topics/policies.md): All public policies documents in this inventory.\n- [product](https://dripmetric.com/llm/topics/product.md): All public product documents in this inventory.\n"
+    },
+    "/sitemap.md": {
+      "status": 200,
+      "type": "text/markdown; charset=utf-8",
+      "bytes": 3210,
+      "link": null,
+      "x-robots-tag": null,
+      "cache": "public, max-age=3600",
+      "body": "# Dripmetric content map\n\nInventory scope: complete. Public documents: 7.\n\nDripmetric is a revenue-leak detector for self-serve SaaS. It reads product usage and, optionally, payment events together, watches for nine kinds of revenue leak (such as onboarding stalls, trials that end unpaid and likely buyers who go quiet), scores how close each user is to buying, and sends alerts to Slack or Discord plus a weekly leak report. It needs no billing integration and is in private beta with a waitlist.\n\n## Topics\n\n- [comparisons](https://dripmetric.com/llm/topics/comparisons.md): All public comparisons documents in this inventory.\n- [docs](https://dripmetric.com/llm/topics/docs.md): All public docs documents in this inventory.\n- [guides](https://dripmetric.com/llm/topics/guides.md): All public guides documents in this inventory.\n- [policies](https://dripmetric.com/llm/topics/policies.md): All public policies documents in this inventory.\n- [product](https://dripmetric.com/llm/topics/product.md): All public product documents in this inventory.\n\n## All public documents\n\n- [Dripmetric \u2014 revenue-leak detection for self-serve SaaS](https://dripmetric.com/index.md): What Dripmetric is, the waitlist, why silent revenue leaks matter (with outside research), where in the journey they happen, what you get when one is found, a setup walk-through, and the questions asked before joining (en); [canonical page](https://dripmetric.com/).\n- [Privacy on dripmetric.com](https://dripmetric.com/privacy.md): What this website collects: no cookies, analytics or third-party scripts; waitlist email use and removal (en); [canonical page](https://dripmetric.com/privacy).\n- [The nine revenue leaks in a self-serve SaaS funnel](https://dripmetric.com/leaks.md): The nine kinds of revenue leak Dripmetric watches for, by stage, in plain terms; why they matter, with outside research; and what a leak is worth (en); [canonical page](https://dripmetric.com/leaks).\n- [What a buying-intent score is](https://dripmetric.com/buying-intent.md): What a buying-intent (PQL) score is, why knowing who is close to buying matters, what Dripmetric uses it for and the principles that keep it honest (en); [canonical page](https://dripmetric.com/buying-intent).\n- [Install Dripmetric](https://dripmetric.com/docs.md): Quickstart for the dripmetric npm package: browser and server SDKs, consent, paid events from Stripe, Paddle or Lemon Squeezy without an integration, other stacks and SDK promises (en); [canonical page](https://dripmetric.com/docs).\n- [Trial-to-paid conversion rate: 2026 benchmarks, formula and where trials leak](https://dripmetric.com/guides/trial-to-paid-conversion.md): How to calculate trial-to-paid conversion, the 2026 free-to-paid benchmarks with sources and limits, activation, where trials leak and how to measure it with events (en); [canonical page](https://dripmetric.com/guides/trial-to-paid-conversion).\n- [Dripmetric vs PostHog](https://dripmetric.com/compare/posthog.md): A dated, sourced comparison of Dripmetric and PostHog: what each is for, alerts, buying intent, revenue data, pricing, when to choose which and how to use both (en); [canonical page](https://dripmetric.com/compare/posthog).\n"
+    },
+    "/index.md": {
+      "status": 200,
+      "type": "text/markdown; charset=utf-8",
+      "bytes": 8709,
+      "link": "<https://dripmetric.com/>; rel=\"canonical\"",
+      "x-robots-tag": null,
+      "cache": "public, max-age=3600"
+    },
+    "/leaks.md": {
+      "status": 200,
+      "type": "text/markdown; charset=utf-8",
+      "bytes": 4346,
+      "link": "<https://dripmetric.com/leaks>; rel=\"canonical\"",
+      "x-robots-tag": null,
+      "cache": "public, max-age=3600"
+    },
+    "/favicon.ico": {
+      "status": 200,
+      "type": "image/vnd.microsoft.icon",
+      "bytes": 1431,
+      "link": null,
+      "x-robots-tag": null,
+      "cache": "public, max-age=0, must-revalidate"
+    },
+    "/site.webmanifest": {
+      "status": 200,
+      "type": "application/manifest+json; charset=utf-8",
+      "bytes": 555,
+      "link": null,
+      "x-robots-tag": null,
+      "cache": "public, max-age=0, must-revalidate"
+    },
+    "/og.png": {
+      "status": 200,
+      "type": "image/png",
+      "bytes": 49744,
+      "link": null,
+      "x-robots-tag": null,
+      "cache": "public, max-age=0, must-revalidate"
+    },
+    "/icon.svg": {
+      "status": 404,
+      "type": "text/html; charset=utf-8",
+      "bytes": 10734,
+      "link": null,
+      "x-robots-tag": null,
+      "cache": "public, max-age=0, must-revalidate"
+    },
+    "/apple-touch-icon.png": {
+      "status": 200,
+      "type": "image/png",
+      "bytes": 2514,
+      "link": null,
+      "x-robots-tag": null,
+      "cache": "public, max-age=0, must-revalidate"
+    },
+    "/llm/topics/product.md": {
+      "status": 200,
+      "type": "text/markdown; charset=utf-8",
+      "bytes": 1004,
+      "link": null,
+      "x-robots-tag": null,
+      "cache": "public, max-age=3600"
+    }
+  },
+  "redirects": {
+    "http://dripmetric.com/": {
+      "status": 308,
+      "location": "https://dripmetric.com/",
+      "title": null,
+      "robots_meta": []
+    },
+    "https://www.dripmetric.com/": {
+      "status": 308,
+      "location": "https://dripmetric.com/",
+      "title": null,
+      "robots_meta": []
+    },
+    "http://www.dripmetric.com/leaks": {
+      "status": 308,
+      "location": "https://www.dripmetric.com/leaks",
+      "title": null,
+      "robots_meta": []
+    },
+    "https://www.dripmetric.com/leaks?x=1": {
+      "status": 308,
+      "location": "https://dripmetric.com/leaks?x=1",
+      "title": null,
+      "robots_meta": []
+    },
+    "https://dripmetric.com/leaks/": {
+      "status": 308,
+      "location": "/leaks",
+      "title": null,
+      "robots_meta": []
+    },
+    "https://dripmetric.com/LEAKS": {
+      "status": 404,
+      "location": "",
+      "title": "Page not found \u2014 Dripmetric",
+      "robots_meta": ["noindex", "noindex"]
+    },
+    "https://dripmetric.com/index.html": {
+      "status": 404,
+      "location": "",
+      "title": "Page not found \u2014 Dripmetric",
+      "robots_meta": ["noindex", "noindex"]
+    },
+    "https://dripmetric.com/pricing": {
+      "status": 308,
+      "location": "https://dripmetric.com/",
+      "title": null,
+      "robots_meta": []
+    },
+    "https://dripmetric.com/login": {
+      "status": 308,
+      "location": "https://app.dripmetric.com/login",
+      "title": null,
+      "robots_meta": []
+    },
+    "https://dripmetric.com/does-not-exist": {
+      "status": 404,
+      "location": "",
+      "title": "Page not found \u2014 Dripmetric",
+      "robots_meta": ["noindex", "noindex"]
+    },
+    "https://www.onboardflow.xyz/": {
+      "status": 200,
+      "location": "",
+      "title": "Automate SaaS Onboarding Emails &amp; Track Drop-Off | Dripmetric",
+      "robots_meta": ["index, follow"]
+    },
+    "https://onboardflow.xyz/": {
+      "status": 0,
+      "location": "",
+      "title": null,
+      "robots_meta": []
+    },
+    "http://onboardflow.xyz/": {
+      "status": 301,
+      "location": "https://dripmetric.com",
+      "title": "301 Moved Permanently",
+      "robots_meta": []
+    }
+  },
+  "bots": {
+    "Googlebot /": {
+      "status": 200,
+      "bytes": 62461,
+      "has_h1": true
+    },
+    "Googlebot /leaks": {
+      "status": 200,
+      "bytes": 45823,
+      "has_h1": true
+    },
+    "Googlebot /llms.txt": {
+      "status": 200,
+      "bytes": 1494,
+      "has_h1": false
+    },
+    "bingbot /": {
+      "status": 200,
+      "bytes": 62461,
+      "has_h1": true
+    },
+    "bingbot /leaks": {
+      "status": 200,
+      "bytes": 45823,
+      "has_h1": true
+    },
+    "bingbot /llms.txt": {
+      "status": 200,
+      "bytes": 1494,
+      "has_h1": false
+    },
+    "OAI-SearchBot /": {
+      "status": 200,
+      "bytes": 62461,
+      "has_h1": true
+    },
+    "OAI-SearchBot /leaks": {
+      "status": 200,
+      "bytes": 45823,
+      "has_h1": true
+    },
+    "OAI-SearchBot /llms.txt": {
+      "status": 200,
+      "bytes": 1494,
+      "has_h1": false
+    },
+    "ChatGPT-User /": {
+      "status": 200,
+      "bytes": 62461,
+      "has_h1": true
+    },
+    "ChatGPT-User /leaks": {
+      "status": 200,
+      "bytes": 45823,
+      "has_h1": true
+    },
+    "ChatGPT-User /llms.txt": {
+      "status": 200,
+      "bytes": 1494,
+      "has_h1": false
+    },
+    "GPTBot /": {
+      "status": 200,
+      "bytes": 62461,
+      "has_h1": true
+    },
+    "GPTBot /leaks": {
+      "status": 200,
+      "bytes": 45823,
+      "has_h1": true
+    },
+    "GPTBot /llms.txt": {
+      "status": 200,
+      "bytes": 1494,
+      "has_h1": false
+    },
+    "Claude-SearchBot /": {
+      "status": 200,
+      "bytes": 62461,
+      "has_h1": true
+    },
+    "Claude-SearchBot /leaks": {
+      "status": 200,
+      "bytes": 45823,
+      "has_h1": true
+    },
+    "Claude-SearchBot /llms.txt": {
+      "status": 200,
+      "bytes": 1494,
+      "has_h1": false
+    },
+    "ClaudeBot /": {
+      "status": 200,
+      "bytes": 62461,
+      "has_h1": true
+    },
+    "ClaudeBot /leaks": {
+      "status": 200,
+      "bytes": 45823,
+      "has_h1": true
+    },
+    "ClaudeBot /llms.txt": {
+      "status": 200,
+      "bytes": 1494,
+      "has_h1": false
+    },
+    "PerplexityBot /": {
+      "status": 200,
+      "bytes": 62461,
+      "has_h1": true
+    },
+    "PerplexityBot /leaks": {
+      "status": 200,
+      "bytes": 45823,
+      "has_h1": true
+    },
+    "PerplexityBot /llms.txt": {
+      "status": 200,
+      "bytes": 1494,
+      "has_h1": false
+    },
+    "Google-Extended(n/a UA) /": {
+      "status": 200,
+      "bytes": 62461,
+      "has_h1": true
+    },
+    "Google-Extended(n/a UA) /leaks": {
+      "status": 200,
+      "bytes": 45823,
+      "has_h1": true
+    },
+    "Google-Extended(n/a UA) /llms.txt": {
+      "status": 200,
+      "bytes": 1494,
+      "has_h1": false
+    },
+    "Applebot /": {
+      "status": 200,
+      "bytes": 62461,
+      "has_h1": true
+    },
+    "Applebot /leaks": {
+      "status": 200,
+      "bytes": 45823,
+      "has_h1": true
+    },
+    "Applebot /llms.txt": {
+      "status": 200,
+      "bytes": 1494,
+      "has_h1": false
+    }
+  }
+}

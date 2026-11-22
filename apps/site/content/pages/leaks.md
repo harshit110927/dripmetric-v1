@@ -64,6 +64,10 @@ A revenue leak is a point between a visitor's first visit and their first paymen
 
 Churn is a paying customer leaving. Most leaks happen before anyone pays — in onboarding, at pricing, in checkout, at the end of a trial — so they never show up in a churn number. Two of the nine, payer going quiet and cancelled or payment failed, are about paying customers.
 
+### Is a revenue leak the same as revenue leakage in billing?
+
+No. In billing, revenue leakage usually means money a company has earned but never collected: usage that was never invoiced, a pricing or invoicing mistake, or a payment nobody chased. A revenue leak, as Dripmetric uses the term, happens earlier: someone who was likely to pay stops before paying, or a paying customer drifts away. A failed payment is the one place the two meet.
+
 ### Do I need payment data?
 
 Not to start. Some leaks, such as an onboarding stall, work from product events alone. The ones about not paying need one payment event from your billing webhook, such as `Subscription Started`, so Dripmetric can tell who paid. No billing integration is needed.

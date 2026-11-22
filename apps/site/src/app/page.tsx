@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     url: SITE.homeUrl,
     title: 'Dripmetric — See where your signup funnel leaks revenue',
     description:
-      'A revenue-leak detector for self-serve SaaS. Nine readable rules over your product and payment events, with alerts and a weekly report. No billing integration. In private beta.',
+      'A revenue-leak detector for self-serve SaaS. It watches your product and payment events for nine kinds of leak, with alerts and a weekly report. No billing integration. In private beta.',
   },
 };
 
@@ -35,7 +35,7 @@ export const dynamic = 'force-static';
 
 /**
  * One page, one job: join the waitlist. The sections answer, in order: what is this
- * (the claim), why it matters (the problem), how it works (the nine rules), what you get
+ * (the claim), why it matters (the problem), where leaks happen (three stages), what you get
  * when something leaks, how setup goes, the questions people ask, and the ask again.
  * Text only: no illustrations, no sample data, no prices. `pnpm site:check` holds it to
  * a length budget so it stays that way.

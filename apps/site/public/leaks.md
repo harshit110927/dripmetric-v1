@@ -6,9 +6,9 @@ Locale: en
 
 Purpose: The nine kinds of revenue leak Dripmetric watches for, by stage, in plain terms; why they matter, with outside research; and what a leak is worth
 
-Content updated: 2026-11-21
+Content updated: 2026-11-22
 
-Source revision: site-2026-11-21
+Source revision: site-2026-11-22
 
 Maintenance owner: Dripmetric (hello@dripmetric.com)
 
@@ -79,6 +79,10 @@ A revenue leak is a point between a visitor's first visit and their first paymen
 ### How is a revenue leak different from churn?
 
 Churn is a paying customer leaving. Most leaks happen before anyone pays — in onboarding, at pricing, in checkout, at the end of a trial — so they never show up in a churn number. Two of the nine, payer going quiet and cancelled or payment failed, are about paying customers.
+
+### Is a revenue leak the same as revenue leakage in billing?
+
+No. In billing, revenue leakage usually means money a company has earned but never collected: usage that was never invoiced, a pricing or invoicing mistake, or a payment nobody chased. A revenue leak, as Dripmetric uses the term, happens earlier: someone who was likely to pay stops before paying, or a paying customer drifts away. A failed payment is the one place the two meet.
 
 ### Do I need payment data?
 

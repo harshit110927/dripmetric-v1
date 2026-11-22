@@ -1,0 +1,105 @@
+{
+  "ledger_version": "1.0.0",
+  "title": "dripmetric.com SEO, AEO and GEO audit — 22 Nov 2026",
+  "steps": [
+    {
+      "id": "delivery",
+      "path": "delivery-summary.md",
+      "title": "Delivery summary",
+      "status": "completed",
+      "owner": "seo",
+      "outcome": "Audit complete; patch prepared pending approval; founder actions and decisions listed",
+      "sha256": "88b2ca9c63267b6c90404417226697f2930088ae292b6be70be623a63a0bcb96"
+    },
+    {
+      "id": "research",
+      "path": "keyword-research.md",
+      "title": "Keyword research and page ownership",
+      "status": "provisional",
+      "owner": "seo-research",
+      "outcome": "Two-track query map; no first-party or volume data",
+      "sha256": "42bf83872142c803e0a2f6dcd5a9ce8d9fccc904141fbb343207b85d7c6cdbbc"
+    },
+    {
+      "id": "ai-research",
+      "path": "ai-search-research.md",
+      "title": "AI-search research",
+      "status": "blocked",
+      "owner": "ai-search-research",
+      "outcome": "Source landscape done; engine observations need signed-in access",
+      "sha256": "909e6982fd6cc39682c3b3b59616b6b8d47297ad4403e91aac14ef727e192fcc"
+    },
+    {
+      "id": "technical",
+      "path": "technical-findings.md",
+      "title": "Technical, sitemap, Markdown, images",
+      "status": "completed",
+      "owner": "seo-technical",
+      "outcome": "Healthy; 3 defects fixed in a patch; 2 external domain defects",
+      "sha256": "907fb66f2b0f4bfedeb373f508af84cf819c2f6475ac954480662220e68224c4"
+    },
+    {
+      "id": "page-content",
+      "path": "page-and-content-review.md",
+      "title": "Page and content review",
+      "status": "completed",
+      "owner": "seo-page + seo-content",
+      "outcome": "Presentation complete; FAQ added; 4 founder decisions",
+      "sha256": "97a743cad1c37c987e9ef1cea9333610321df3c6b350ff54da791af29dec5909"
+    },
+    {
+      "id": "schema",
+      "path": "schema-review.md",
+      "title": "Structured data and entity parity",
+      "status": "completed",
+      "owner": "seo-schema",
+      "outcome": "No defects; sameAs waits for real profiles",
+      "sha256": "a58ba6cf8fcd97b751a81337bd88bea1685c6474d7ff6214897947c83f6e0376"
+    },
+    {
+      "id": "aeo-geo",
+      "path": "aeo-geo-findings.md",
+      "title": "AEO and GEO findings",
+      "status": "provisional",
+      "owner": "seo-aeo + seo-geo",
+      "outcome": "Off-site v1 sources contradict the entity; no third-party v2 source",
+      "sha256": "8d62b872fd1065e49be43b1ecdb59676ea0412bb030a507929bd98c922592a54"
+    },
+    {
+      "id": "authority",
+      "path": "authority-architecture-competitors.md",
+      "title": "Authority, architecture, comparison, agent task",
+      "status": "completed",
+      "owner": "seo-authority",
+      "outcome": "No orphans; honest listing and outreach plan",
+      "sha256": "6ec3271582881b133b4009a6b36c2cf8f384842986f600cbf4e94fec80b53227"
+    },
+    {
+      "id": "measurement",
+      "path": "measurement-baseline.md",
+      "title": "Measurement baseline",
+      "status": "blocked",
+      "owner": "seo-performance + ai-visibility-monitor",
+      "outcome": "Protocol ready; needs founder accounts and signed-in apps",
+      "sha256": "b290f16c9bbb40ae163e633bb0c24e35941a4efc1a7e47452a3585fd5d50efd4"
+    },
+    {
+      "id": "action-plan",
+      "path": "action-plan.md",
+      "title": "Action plan and roadmap",
+      "status": "provisional",
+      "owner": "seo-action-plan + seo-plan",
+      "outcome": "Provisional list; approval pending",
+      "sha256": "bd721ecc3b1bee5f98889be650164d4936dff38b1e90109b8c1843cd8ea187dc"
+    },
+    {
+      "id": "decision",
+      "path": "decision-record.md",
+      "title": "Decision record",
+      "status": "completed",
+      "owner": "seo",
+      "outcome": "Authorization states recorded",
+      "sha256": "149c0ce54ba1ed1d84eafb8c5b25379c33e44344156e9b1c6c2bdcafe59248c8"
+    }
+  ]
+}

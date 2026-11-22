@@ -8,3 +8,7 @@ docs/screens
 # by apps/site/tools/build-markdown.mjs, so a formatter must not rewrite them.
 apps/site/content/**/*.md
 apps/site/public/**/*.md
+
+# SEO work records (docs/seo/<date>/): the SEO suite stores a hash of each registered
+# document, so reformatting them would invalidate their registration.
+docs/seo/

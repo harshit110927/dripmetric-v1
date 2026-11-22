@@ -1,9 +1,13 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
+/**
+ * No `robots` here: Next.js already marks every not-found response `noindex`, and setting
+ * it again printed the tag twice (seen live on 22 Nov 2026). `pnpm site:check` still fails
+ * if the built 404 page is not noindex.
+ */
 export const metadata: Metadata = {
   title: { absolute: 'Page not found — Dripmetric' },
-  robots: { index: false },
 };
 
 export default function NotFound() {

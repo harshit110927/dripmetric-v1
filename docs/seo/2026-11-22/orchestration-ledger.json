@@ -1,0 +1,261 @@
+{
+  "ledger_version": "1.0.0",
+  "suite_version": "3.3.0",
+  "created_at": "2026-11-22T11:24:15Z",
+  "request": {
+    "summary": "Audit dripmetric.com for Google ranking and AI-search citation (ChatGPT, Perplexity, Google AI, Gemini, Copilot, Claude); evidence-linked findings, approval-ready plan, safe in-repo fixes within the founder's content constraints",
+    "mode": "end-to-end",
+    "authorized_boundary": "Read-only live audit; local implementation on branch claude/admiring-keller-lw1ixo of safe fixes inside the founder's settled constraints; no deploy, no provider (Search Console/Bing/IndexNow) mutation, no cost"
+  },
+  "overall_state": "in-progress",
+  "skills": [
+    {
+      "skill": "ai-search-research",
+      "state": "blocked",
+      "reason": "Source landscape and question map done; no Research Pack without real engine captures",
+      "evidence_refs": ["evidence/live-capture.json"],
+      "output_refs": ["ai-search-research.md"],
+      "blocker": "No signed-in access to ChatGPT, Perplexity, Gemini, Copilot or Google AI surfaces from this environment; founder runs the monthly prompt check",
+      "owner_decision_ref": null
+    },
+    {
+      "skill": "seo-aeo",
+      "state": "blocked",
+      "reason": "Provisional answer-readiness findings written",
+      "evidence_refs": ["evidence/live-capture.json"],
+      "output_refs": ["aeo-geo-findings.md"],
+      "blocker": "Formal Optimization Brief needs a validated Research Pack (blocked with ai-search-research)",
+      "owner_decision_ref": null
+    },
+    {
+      "skill": "seo-geo",
+      "state": "blocked",
+      "reason": "Provisional entity and citation-readiness findings written",
+      "evidence_refs": ["evidence/live-capture.json"],
+      "output_refs": ["aeo-geo-findings.md"],
+      "blocker": "Formal Optimization Brief needs a validated Research Pack (blocked with ai-search-research)",
+      "owner_decision_ref": null
+    },
+    {
+      "skill": "ai-visibility-monitor",
+      "state": "blocked",
+      "reason": "Prompt corpus and recording template written",
+      "evidence_refs": ["evidence/live-capture.json"],
+      "output_refs": ["measurement-baseline.md"],
+      "blocker": "Needs signed-in engine sessions; founder runs it monthly",
+      "owner_decision_ref": null
+    },
+    {
+      "skill": "seo",
+      "state": "completed",
+      "reason": "Intake, 27-lane screen, task graph, synthesis and closeout",
+      "evidence_refs": ["evidence/live-capture.json"],
+      "output_refs": ["delivery-summary.md", "index.md"],
+      "blocker": null,
+      "owner_decision_ref": null
+    },
+    {
+      "skill": "seo-action-plan",
+      "state": "completed",
+      "reason": "Provisional action list with owners, acceptance, verification and rollback; approval pending",
+      "evidence_refs": ["evidence/live-capture.json"],
+      "output_refs": ["action-plan.md", "decision-record.md"],
+      "blocker": null,
+      "owner_decision_ref": null
+    },
+    {
+      "skill": "seo-agentic",
+      "state": "completed",
+      "reason": "Waitlist task completable by an agent: labelled field, plain JSON answers, works without JavaScript",
+      "evidence_refs": ["evidence/live-capture.json"],
+      "output_refs": ["authority-architecture-competitors.md"],
+      "blocker": null,
+      "owner_decision_ref": null
+    },
+    {
+      "skill": "seo-architecture",
+      "state": "completed",
+      "reason": "Seven-page graph, every page linked from every other, no orphans",
+      "evidence_refs": ["evidence/live-capture.json"],
+      "output_refs": ["authority-architecture-competitors.md"],
+      "blocker": null,
+      "owner_decision_ref": null
+    },
+    {
+      "skill": "seo-authority",
+      "state": "completed",
+      "reason": "Off-site source landscape and honest listing and outreach plan; no link-index data",
+      "evidence_refs": ["evidence/live-capture.json"],
+      "output_refs": ["authority-architecture-competitors.md"],
+      "blocker": null,
+      "owner_decision_ref": null
+    },
+    {
+      "skill": "seo-audit",
+      "state": "completed",
+      "reason": "Multi-lane live assessment of all seven pages and off-site sources",
+      "evidence_refs": ["evidence/live-capture.json"],
+      "output_refs": ["delivery-summary.md"],
+      "blocker": null,
+      "owner_decision_ref": null
+    },
+    {
+      "skill": "seo-commerce",
+      "state": "not-applicable",
+      "reason": "No products, prices, feeds or checkout on the site",
+      "evidence_refs": [],
+      "output_refs": [],
+      "blocker": null,
+      "owner_decision_ref": null
+    },
+    {
+      "skill": "seo-competitor-pages",
+      "state": "completed",
+      "reason": "Dripmetric vs PostHog reviewed: dated, sourced, fair",
+      "evidence_refs": ["evidence/live-capture.json"],
+      "output_refs": ["authority-architecture-competitors.md"],
+      "blocker": null,
+      "owner_decision_ref": null
+    },
+    {
+      "skill": "seo-content",
+      "state": "completed",
+      "reason": "Usefulness and gaps reviewed; one FAQ drafted; decisions listed",
+      "evidence_refs": ["evidence/live-capture.json"],
+      "output_refs": ["page-and-content-review.md"],
+      "blocker": null,
+      "owner_decision_ref": null
+    },
+    {
+      "skill": "seo-hreflang",
+      "state": "not-applicable",
+      "reason": "One English locale, no alternate languages or regions",
+      "evidence_refs": [],
+      "output_refs": [],
+      "blocker": null,
+      "owner_decision_ref": null
+    },
+    {
+      "skill": "seo-images",
+      "state": "completed",
+      "reason": "Text-only site; share image and icons respond; no missing alt",
+      "evidence_refs": ["evidence/live-capture.json"],
+      "output_refs": ["technical-findings.md"],
+      "blocker": null,
+      "owner_decision_ref": null
+    },
+    {
+      "skill": "seo-local",
+      "state": "not-applicable",
+      "reason": "No physical location, service area or local intent",
+      "evidence_refs": [],
+      "output_refs": [],
+      "blocker": null,
+      "owner_decision_ref": null
+    },
+    {
+      "skill": "seo-news-discover",
+      "state": "not-applicable",
+      "reason": "Not a news publisher; no articles in a news sense",
+      "evidence_refs": [],
+      "output_refs": [],
+      "blocker": null,
+      "owner_decision_ref": null
+    },
+    {
+      "skill": "seo-page",
+      "state": "completed",
+      "reason": "Title, description, H1, canonical and favicon checked for every page",
+      "evidence_refs": ["evidence/live-capture.json"],
+      "output_refs": ["page-and-content-review.md"],
+      "blocker": null,
+      "owner_decision_ref": null
+    },
+    {
+      "skill": "seo-plan",
+      "state": "completed",
+      "reason": "Two-track roadmap by decision gate and owner",
+      "evidence_refs": ["evidence/live-capture.json"],
+      "output_refs": ["action-plan.md"],
+      "blocker": null,
+      "owner_decision_ref": null
+    },
+    {
+      "skill": "seo-programmatic",
+      "state": "not-applicable",
+      "reason": "Seven hand-written pages, no templates at scale",
+      "evidence_refs": [],
+      "output_refs": [],
+      "blocker": null,
+      "owner_decision_ref": null
+    },
+    {
+      "skill": "seo-research",
+      "state": "completed",
+      "reason": "Two-track query families mapped to one owner page each; demand inferred, not measured",
+      "evidence_refs": ["evidence/live-capture.json"],
+      "output_refs": ["keyword-research.md"],
+      "blocker": null,
+      "owner_decision_ref": null
+    },
+    {
+      "skill": "seo-performance",
+      "state": "blocked",
+      "reason": "Baseline protocol written",
+      "evidence_refs": ["evidence/live-capture.json"],
+      "output_refs": ["measurement-baseline.md"],
+      "blocker": "Founder must grant Search Console and Bing Webmaster Tools data",
+      "owner_decision_ref": null
+    },
+    {
+      "skill": "seo-schema",
+      "state": "completed",
+      "reason": "JSON-LD parsed and matched to visible content; no defects",
+      "evidence_refs": ["evidence/live-capture.json"],
+      "output_refs": ["schema-review.md"],
+      "blocker": null,
+      "owner_decision_ref": null
+    },
+    {
+      "skill": "seo-sitemap",
+      "state": "completed",
+      "reason": "XML sitemap lastmod drift found and generation made automatic",
+      "evidence_refs": ["evidence/live-capture.json"],
+      "output_refs": ["technical-findings.md"],
+      "blocker": null,
+      "owner_decision_ref": null
+    },
+    {
+      "skill": "seo-technical",
+      "state": "completed",
+      "reason": "Crawl, index, redirects, headers, crawler access, llms.txt and lab speed checked; 3 defects patched",
+      "evidence_refs": ["evidence/live-capture.json"],
+      "output_refs": ["technical-findings.md"],
+      "blocker": null,
+      "owner_decision_ref": null
+    },
+    {
+      "skill": "seo-video",
+      "state": "not-applicable",
+      "reason": "No video on the site",
+      "evidence_refs": [],
+      "output_refs": [],
+      "blocker": null,
+      "owner_decision_ref": null
+    },
+    {
+      "skill": "optimise-seo",
+      "state": "blocked",
+      "reason": "Patch A1-A4 prepared on the branch and accepted locally",
+      "evidence_refs": ["evidence/live-capture.json"],
+      "output_refs": ["action-plan.md", "decision-record.md"],
+      "blocker": "Founder approval to implement and merge; release and provider operations are separate grants",
+      "owner_decision_ref": null
+    }
+  ],
+  "coverage_summary": "",
+  "limitations": [
+    "No first-party search data; no engine answer captures; demand inferred from result sets on 22 Nov 2026",
+    "Suite platform-controls registry older than 45 days for change notification and protocol capabilities"
+  ]
+}

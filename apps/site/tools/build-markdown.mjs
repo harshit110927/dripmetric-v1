@@ -6,6 +6,8 @@
  *   public/sitemap.md          every public document, with its canonical HTML page
  *   public/llm/topics/*.md     one map per topic
  *   public/index.md, ...       a Markdown copy of each page, with provenance header
+ *   public/sitemap.xml         the XML sitemap, its <lastmod> taken from each page's
+ *                              updated_at, so the dates can never drift from the pages
  *
  *   pnpm site:markdown          # write the files
  *   pnpm site:markdown --check  # exit 1 if the committed files are out of date
@@ -72,6 +74,27 @@ outputs.set(
     "Use that document's cited sources and canonical page; if the requested information is absent, report that gap.\n\n" +
     `## Content map\n\n- [Site content map](${origin}/sitemap.md): All public document destinations within the declared inventory.\n\n` +
     `## Topics\n\n${topicLinks}\n`,
+);
+
+// The XML sitemap, from the same inventory. It used to be edited by hand, and its dates
+// fell behind the pages (seen live on 22 Nov 2026: five pages changed on the 21st still
+// said the 18th). Google uses <lastmod> only when it is consistently accurate, so it is
+// generated, and `--check` fails when the committed file differs.
+outputs.set(
+  'sitemap.xml',
+  '<?xml version="1.0" encoding="UTF-8"?>\n' +
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+    '<!--\n' +
+    `If you are an LLM looking for site information, start at ${origin}/llms.txt.\n` +
+    `Use ${origin}/sitemap.md to find the relevant topic and its linked Markdown answer; if it is absent, report that gap.\n` +
+    '-->\n' +
+    pages
+      .map(
+        (p) =>
+          `  <url>\n    <loc>${p.url}</loc>\n    <lastmod>${p.updated_at}</lastmod>\n  </url>\n`,
+      )
+      .join('') +
+    '</urlset>\n',
 );
 
 let stale = 0;
