@@ -1,7 +1,8 @@
 # Setting Dripmetric up
 
 Everything you do outside this repository to run Dripmetric for real, in the order to
-do it. Each step names every value, where it comes from and where it goes.
+do it. Each step names every value, where it comes from and where it goes. To try every
+part on your own machine first, with nothing real connected: `docs/try-it-locally.md`.
 
 The repository is **development-only on purpose** (CLAUDE.md rule 3): no production
 credentials are in it, `.env` is ignored, and `.env.example` is the template.

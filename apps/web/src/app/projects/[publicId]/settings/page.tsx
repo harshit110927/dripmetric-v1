@@ -1,7 +1,19 @@
 import Link from 'next/link';
-import { entitlements, listChanges, revealAllowanceNote, revealState } from '@dripmetric/db';
+import {
+  entitlements,
+  integrationSummary,
+  listChanges,
+  revealAllowanceNote,
+  revealState,
+  type IntegrationKind,
+} from '@dripmetric/db';
 import { withOwnedProject } from '@/lib/project-access';
-import { markChangeAction, saveSettingsAction, unfreezeAction } from '../actions';
+import {
+  disconnectIntegrationAction,
+  markChangeAction,
+  saveSettingsAction,
+  unfreezeAction,
+} from '../actions';
 
 export const dynamic = 'force-dynamic';
 
@@ -17,16 +29,17 @@ export default async function SettingsPage({
   searchParams,
 }: {
   params: Promise<{ publicId: string }>;
-  searchParams: Promise<{ link?: string }>;
+  searchParams: Promise<{ link?: string; integration?: string }>;
 }) {
   const { publicId } = await params;
-  const { link } = await searchParams;
+  const { link, integration } = await searchParams;
 
   const view = await withOwnedProject(publicId, async (db, project) => ({
     project,
     plan: await entitlements(db),
     reveals: await revealState(db),
     changes: await listChanges(db),
+    chats: await integrationSummary(db),
   }));
 
   const s = view.project.settings;
@@ -211,6 +224,40 @@ export default async function SettingsPage({
         <button type="submit">Save settings</button>
       </form>
 
+      <h2>Slack and Discord</h2>
+      <div className="card" id="chat">
+        {integration && <InstallOutcome outcome={integration} />}
+        {CHAT_KINDS.map(({ kind, name }) => {
+          const chat = view.chats.find((c) => c.kind === kind);
+          if (!chat) {
+            return (
+              <p key={kind}>
+                {/* A plain link, not <Link>: the route answers with a redirect to the provider. */}
+                <a href={`/projects/${publicId}/integrations/${kind}/install`}>Connect {name}</a>
+              </p>
+            );
+          }
+          return (
+            <form key={kind} action={disconnectIntegrationAction}>
+              <input type="hidden" name="publicId" value={publicId} />
+              <input type="hidden" name="kind" value={kind} />
+              <p>
+                {name}: {chat.channelLabel} in {chat.workspaceLabel}, connected{' '}
+                {day(chat.installedAt)}.{' '}
+                {chat.lastDeliveryAt ? `Last alert delivered ${day(chat.lastDeliveryAt)}.` : ''}
+              </p>
+              {chat.lastError && <p className="warn">The last alert failed: {chat.lastError}</p>}
+              <button type="submit" className="secondary">
+                Disconnect {name}
+              </button>
+            </form>
+          );
+        })}
+        <p className="note">
+          Connecting one sends your instant alerts there. Choose where they go under Alerts.
+        </p>
+      </div>
+
       <h2>Payments</h2>
       <div className="card">
         <p className="note">
@@ -269,5 +316,28 @@ export default async function SettingsPage({
         )}
       </div>
     </>
+  );
+}
+
+const CHAT_KINDS: readonly { kind: IntegrationKind; name: string }[] = [
+  { kind: 'slack', name: 'Slack' },
+  { kind: 'discord', name: 'Discord' },
+];
+
+function day(at: Date): string {
+  return at.toISOString().slice(0, 10);
+}
+
+/** What the install or disconnect just did, from the `integration` the redirect carries. */
+function InstallOutcome({ outcome }: { outcome: string }) {
+  const [what, ...rest] = outcome.split(':');
+  const detail = rest.join(':');
+  if (what === 'connected') return <p className="note">Connected. Alerts now go to {detail}.</p>;
+  if (what === 'disconnected')
+    return <p className="note">Disconnected. Nothing more is sent there.</p>;
+  if (what === 'cancelled')
+    return <p className="note">You cancelled the install. Nothing changed.</p>;
+  return (
+    <p className="warn">The install did not finish: {detail || 'unknown error'}. Try again.</p>
   );
 }

@@ -7,7 +7,7 @@ import { configureProject } from '../setup.js';
 import { scoreIngest, share } from '../score.js';
 import { product } from '../products/index.js';
 import { ensureMigrated, resetData } from './db.js';
-import { keysOf, sendRun } from './send.js';
+import { keysOf, sendRun } from '../send.js';
 
 /**
  * M2 exit checks that need real ingest:

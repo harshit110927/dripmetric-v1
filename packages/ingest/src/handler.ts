@@ -153,19 +153,25 @@ async function run(request: IngestRequest, options: HandleBatchOptions): Promise
   const results: (MessageResult | undefined)[] = new Array(body.batch.length);
   const state = newPipelineState();
 
+  // A publishable key is a browser; a secret key is a server. An explicit source
+  // only comes from the no-code feed adapters (M12).
+  const source = request.source ?? (key.kind === 'secret' ? 'server' : 'browser');
   const context: ProjectContext = {
     projectId: key.projectId,
     // Only a secret key may set server-only traits or send billing events.
     allowServerOnly: key.kind === 'secret',
-    // A publishable key is a browser; a secret key is a server. An explicit source
-    // only comes from the no-code feed adapters (M12).
-    source: request.source ?? (key.kind === 'secret' ? 'server' : 'browser'),
+    source,
     internalDomains: setup.project.settings.internalDomains,
     internalEmails: setup.project.settings.internalEmails,
     dailyRowsPerUserPerEvent: setup.project.settings.dailyRowsPerUserPerEvent,
     // Country from the platform's IP header; the IP is never stored (brief section 5).
     country: countryFrom(request.headers),
-    userAgent: request.headers['user-agent'],
+    // The request's user agent describes the visitor only when a browser sends its own
+    // events. From a server or a feed it is that server's HTTP library (`curl/8`,
+    // `python-requests/2`, `Go-http-client/1.1`), which the bot filter would take for a
+    // crawler and drop every event the founder's backend sends. There, only each
+    // message's own `context.userAgent` says who the visitor was.
+    userAgent: source === 'browser' ? request.headers['user-agent'] : undefined,
     stripeOwnsBillingSince: setup.stripeOwnsBillingSince,
   };
 

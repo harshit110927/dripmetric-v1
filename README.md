@@ -19,10 +19,14 @@ pnpm install
 pnpm dev
 ```
 
-`pnpm dev` starts Postgres in Docker, applies the migrations and runs the founder app on
-<http://localhost:3000> beside the worker. With no `RESEND_API_KEY`, sign-in links are
-printed to the console and listed at <http://localhost:3000/dev/mailbox>. The journey map
-needs the Rust engine built once: `pnpm engine:build` (Rust 1.85 or newer).
+`pnpm dev` builds the shared packages and, the first time, the Rust journey engine
+(Rust 1.85 or newer). It then starts Postgres in Docker, applies the migrations and runs
+the founder app on <http://localhost:3000> beside the worker. With no `RESEND_API_KEY`,
+sign-in links are printed to the console and listed at
+<http://localhost:3000/dev/mailbox>.
+
+**To try every part locally** (a simulated product, the paid plan, Slack, Stripe,
+messages), follow `docs/try-it-locally.md`.
 
 Then sign in, create a project, copy the keys, and send an event from anywhere:
 
@@ -36,13 +40,13 @@ curl http://localhost:3000/v1/batch \
 ## Commands
 
 ```bash
-pnpm dev             # Postgres, migrations, web (:3000) and worker
+pnpm dev             # packages, engine (first time), Postgres, migrations, web and worker
 pnpm test            # unit and integration tests (needs Postgres)
 pnpm verify          # everything CI runs: lint, format, types, licences, engine, site, tests
 pnpm ready           # format, then verify. Run this before committing.
 pnpm db:reset        # drop, recreate and migrate
 pnpm engine:build    # build the Rust journey engine (release)
-pnpm sim             # load a simulated product through the real API
+pnpm sim             # a simulated product (--owner you@x.com to open it in the app)
 pnpm screens         # screenshot every page and scan for leaked identity
 pnpm load            # the load test: ramps until it finds a ceiling, and names it
 pnpm backup:status   # what each backup database holds (also :now, :restore, :local)

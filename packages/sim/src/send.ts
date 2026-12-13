@@ -1,12 +1,19 @@
 import { handleBatch } from '@dripmetric/ingest';
 import type { CreatedProject } from '@dripmetric/db';
-import { deliveredAt } from '../faults.js';
-import type { SimMessage } from '../types.js';
+import { deliveredAt } from './faults.js';
+import type { SimMessage } from './types.js';
 
 /**
- * Loads a simulated run through the real ingest pipeline, as the four sim tests do.
+ * Loads a simulated run through the real ingest pipeline, each batch received at the
+ * time its events happened. The sim tests use it, and so does `pnpm sim --owner`.
  *
  * It was four near-identical copies of the same thirty lines. This is the one copy.
+ *
+ * Why not through HTTP for `--owner`: a batch's `sentAt` is the simulated clock, and
+ * ingest rightly treats the gap between that and the real clock as a device with a
+ * wrong clock, moving every event forward to today. Weeks of history loaded over HTTP
+ * therefore land in the last few minutes, everyone looks active right now, and the map
+ * shows nobody stuck. Here `receivedAt` is the simulated time as well, so nothing moves.
  *
  * The batching looks wasteful and is not, which is worth writing down because it
  * cost an afternoon to re-learn. A batch closes whenever the stream switches between

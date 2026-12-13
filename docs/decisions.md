@@ -2844,3 +2844,41 @@ page FAQ (`/#faq`), whose "Can I use it alongside PostHog or Mixpanel?" answers 
 question, so links already shared keep working. The shortened page is in commit `fb4f857`,
 ready to restore after launch. `/guides` is now the only hub. The launch checklist no
 longer asks for indexing of the two pages or pitches "PostHog alternatives" lists.
+
+### 2026-12-12 · The local walkthrough, and what it found
+
+Writing `docs/try-it-locally.md` meant doing every step on a clean setup first. Seven
+things a founder or the owner would have hit, now fixed:
+
+- **Server events were dropped as bots.** The bot filter read the request's user agent,
+  which for a backend is its HTTP library (`curl/8`, `python-requests/2`,
+  `Go-http-client/1.1`). The README's own curl example came back `bot_filtered`. The
+  request's user agent now describes the visitor only for browser traffic; a server
+  batch is judged by each message's `context.userAgent` (`packages/ingest/src/handler.ts`).
+- **A fresh clone could not run `pnpm dev`.** The app and worker import the shared
+  packages from `dist/`, which git ignores. `pnpm dev` now builds them first (about 8 s).
+- **No map without Rust, and no clear sign of it.** `pnpm dev` now builds the journey
+  engine the first time, and if Rust is missing it says so in its own output, not one
+  line deep in the worker's log.
+- **"Nothing has arrived yet" after the first event.** The project page waited for the
+  map. It now says the first event has arrived, lists the names, and says the map
+  follows within five minutes.
+- **Payers shown as "trial ended unpaid".** Who has paid (`end_users.paid_at`) was
+  rebuilt hourly, the leak sweep runs every five minutes, and an open leak only closed
+  for a payment made after the trial ended. The five-minute sweep now refreshes who has
+  paid first, and any payment closes the unpaid-type leaks, since those rules never fire
+  for a payer. On the simulated project: 241 open became 177 open and 64 resolved.
+- **Slack and Discord could not be connected from the app.** The install route, the
+  callback and the mock all worked, but no page linked to them, nor showed a connection
+  or offered to remove one. Settings now has a "Slack and Discord" section: connect,
+  see the channel and the last delivery or error, and disconnect (revoked, not deleted,
+  so the audit log keeps it; alerts go back to the in-app feed). `pnpm screens` now
+  starts its install from that link, so losing it fails the check.
+- **The simulator could not be looked at.** `pnpm sim --owner <email>` makes that email
+  an owner of the new project, loads each batch at the time its events happened (over
+  HTTP the clock correction moved every event to "now", so nobody was ever stuck), and
+  places the run so its last event lands an hour ago.
+
+Known and left: simulated payers stop using the product after paying, so every one of
+them shows under "Paying, gone quiet". The guide says so. Changing the personas would
+move the simulator's scoring baselines, which is not worth it for a demo.

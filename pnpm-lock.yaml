@@ -273,13 +273,13 @@ importers:
       '@dripmetric/db':
         specifier: workspace:*
         version: link:../db
+      '@dripmetric/ingest':
+        specifier: workspace:*
+        version: link:../ingest
     devDependencies:
       '@dripmetric/engine':
         specifier: workspace:*
         version: link:../engine
-      '@dripmetric/ingest':
-        specifier: workspace:*
-        version: link:../ingest
       '@types/pg':
         specifier: 8.23.1
         version: 8.23.1

@@ -1,7 +1,8 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { closePools, withProject } from '@dripmetric/db';
 import { isTrialCheckout } from '../leaks/facts.js';
-import { recordFindings, resolveLeaks, sweepUserLeaks } from '../leaks/sweeps.js';
+import { refreshLifecycle } from '../funnel/facts.js';
+import { recordFindings, resolveLeaks, runLeakSweep, sweepUserLeaks } from '../leaks/sweeps.js';
 import { ensureMigrated, newFixture, postBatch, resetData, track } from './helpers.js';
 import type { LeakFinding } from '@dripmetric/engine';
 
@@ -252,5 +253,89 @@ describe('a trial-only checkout', () => {
     }
     // And nothing those leaks would have found was recorded.
     expect(result.byType['last-moment-drop']).toBeUndefined();
+  });
+});
+
+describe('a person who paid is never an unpaid trial', () => {
+  /*
+   * Who has paid (`end_users.paid_at`) is derived state that the hourly funnel job
+   * rebuilt, while this leak is checked every five minutes. A sweep in between read
+   * a payer as unpaid, and the leak, once open, only closed for a payment made AFTER
+   * the trial ended. A founder saw every simulated payer, and any real one who paid
+   * in the hour before their trial ended, as money lost.
+   */
+  beforeAll(ensureMigrated, 60_000);
+  beforeEach(resetData);
+  afterAll(closePools);
+
+  const day = 86_400_000;
+
+  async function trialThatPaid(secretKey: string): Promise<void> {
+    const now = Date.now();
+    await postBatch(
+      [
+        {
+          type: 'identify',
+          messageId: `m-${Math.random().toString(36).slice(2)}`,
+          userId: 'payer',
+          traits: { trialEndsAt: new Date(now - 2 * day).toISOString() },
+        },
+        track('Signed Up', { userId: 'payer', timestamp: new Date(now - 16 * day).toISOString() }),
+        track('Subscription Started', {
+          userId: 'payer',
+          // Paid during the trial, before it ended.
+          timestamp: new Date(now - 3 * day).toISOString(),
+          properties: { plan: 'pro', amount: 1900, currency: 'usd', interval: 'month' },
+        }),
+      ],
+      { key: secretKey },
+    );
+  }
+
+  async function openTrialLeaks(projectId: number): Promise<number> {
+    const row = await withProject(projectId, (db) =>
+      db.one<{ count: string }>(
+        `SELECT count(*)::text AS count FROM leak_instances
+          WHERE project_id = $1 AND leak_type = 'trial-ended-unpaid' AND state = 'open'`,
+        [db.projectId],
+      ),
+    );
+    return Number(row.count);
+  }
+
+  it('does not fire before the hourly job has caught up', async () => {
+    const { project, secretKey } = await newFixture();
+    await trialThatPaid(secretKey);
+
+    // Only the five-minute sweep has run: no funnel job yet.
+    await runLeakSweep(project.live.id, new Date());
+
+    expect(await openTrialLeaks(project.live.id)).toBe(0);
+  });
+
+  it('closes one that fired before the payment was known', async () => {
+    const { project, secretKey } = await newFixture();
+    await trialThatPaid(secretKey);
+    const userKey = await aUser(project.live.id, 'payer');
+    const trialEnded = new Date(Date.now() - 2 * day);
+    await withProject(project.live.id, (db) =>
+      recordFindings(db, [
+        finding({
+          subjectKey: userKey,
+          type: 'trial-ended-unpaid',
+          firedAt: trialEnded,
+          episodeKey: `trial:${trialEnded.toISOString().slice(0, 10)}`,
+        }),
+      ]),
+    );
+    expect(await openTrialLeaks(project.live.id)).toBe(1);
+
+    const resolved = await withProject(project.live.id, async (db) => {
+      await refreshLifecycle(db);
+      return resolveLeaks(db, new Date());
+    });
+
+    expect(resolved).toBe(1);
+    expect(await openTrialLeaks(project.live.id)).toBe(0);
   });
 });

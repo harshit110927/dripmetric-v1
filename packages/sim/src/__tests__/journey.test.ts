@@ -14,7 +14,7 @@ import { configureProject } from '../setup.js';
 import { product } from '../products/index.js';
 import { deliveryOrder } from '../faults.js';
 import { ensureMigrated, resetData } from './db.js';
-import { keysOf, sendRun } from './send.js';
+import { keysOf, sendRun } from '../send.js';
 
 /** Loading a simulated run through real ingest takes about half a minute. */
 const SIM_LOAD_TIMEOUT_MS = 1_200_000;

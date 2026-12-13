@@ -319,6 +319,25 @@ describe('POST /v1/batch', () => {
     expect(rows).toHaveLength(0);
   });
 
+  it('judges a server batch by each visitor, not by the server’s HTTP library', async () => {
+    // Python's requests, Go's net/http and curl all look like crawlers. From a secret
+    // key they are the founder's backend, so the events count.
+    for (const userAgent of ['python-requests/2.32.3', 'Go-http-client/1.1', 'curl/8.4.0']) {
+      const response = await postBatch([track('Signed Up')], { key: fx.secretKey, userAgent });
+      expect(reply(response).results[0]?.code, userAgent).toBe('ok');
+    }
+    // A crawler named in the message itself is still dropped.
+    const crawler = await postBatch(
+      [
+        track('Page Viewed', {
+          context: { userAgent: 'Googlebot/2.1 (+http://www.google.com/bot.html)' },
+        }),
+      ],
+      { key: fx.secretKey, userAgent: 'python-requests/2.32.3' },
+    );
+    expect(reply(crawler).results[0]?.code).toBe('bot_filtered');
+  });
+
   it('keeps the founder’s own team out of every number', async () => {
     await withProject(fx.project.live.id, (db) =>
       db.exec(

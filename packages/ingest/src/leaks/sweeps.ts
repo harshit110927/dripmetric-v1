@@ -11,6 +11,7 @@ import {
   type LeakUnavailable,
   type PotentialRevenue,
 } from '@dripmetric/engine';
+import { refreshLifecycle } from '../funnel/facts.js';
 import { loadPricingReadings } from '../intent/facts.js';
 import { intentContextFor } from '../intent/state.js';
 import { leakAvailability, loadCollapseFacts, loadUserLeakFacts } from './facts.js';
@@ -155,8 +156,11 @@ export async function resolveLeaks(db: ScopedDb, now: Date): Promise<number> {
         AND u.user_key = l.subject_key
         AND l.state = 'open'
         AND (
-          -- They paid after the leak fired: every unpaid leak is answered.
-          (u.paid_at IS NOT NULL AND u.paid_at > l.fired_at
+          -- They have paid: every unpaid leak is answered. Not "paid after it fired":
+          -- these four rules never fire for anyone who has paid, so an open one beside
+          -- a payment is either answered or fired before the payment was known, and
+          -- both are wrong to keep showing as money lost.
+          (u.paid_at IS NOT NULL
              AND l.leak_type IN ('last-moment-drop', 'high-intent-quiet',
                                  'trial-ended-unpaid', 'limit-reached-no-upgrade'))
           -- They came back: the stall and the quiet are over.
@@ -320,11 +324,19 @@ export async function writeLeakSummary(db: ScopedDb, now: Date): Promise<void> {
   );
 }
 
-/** The five-minute pass for one project, as the worker runs it. */
+/**
+ * The five-minute pass for one project, as the worker runs it.
+ *
+ * It refreshes who has paid first. `paid_at` is derived state the hourly funnel job
+ * also rebuilds, and a sweep that read it up to an hour stale fired "trial ended
+ * unpaid" for people who had just paid. Earliest-wins and changed rows only, so the
+ * extra pass is cheap and idempotent.
+ */
 export async function runLeakSweep(projectId: number, now: Date): Promise<SweepResult> {
   return withProject(
     projectId,
     async (db) => {
+      await refreshLifecycle(db);
       await resolveLeaks(db, now);
       return sweepUserLeaks(db, now);
     },

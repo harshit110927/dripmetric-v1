@@ -6,6 +6,15 @@
  *   pnpm sim --product selfserve --users 300 --seed 1
  *   pnpm sim --product b2b --users 150 --seed 7 --faults duplicates,late-events
  *   pnpm sim --product devtool --users 200 --seed 3 --dry-run
+ *   pnpm sim --product selfserve --users 300 --seed 1 --owner you@example.com
+ *
+ * `--owner` is for looking at the app (docs/try-it-locally.md). It makes that email an
+ * owner of the project the run creates, so signing in with it opens the simulated
+ * product, labelled as simulated on every page. And it loads the run so the map is
+ * true to it today: the run is placed so its last event lands an hour ago, and each batch
+ * goes through the ingest pipeline at the time its events happened (`send.ts` says
+ * why not over HTTP). Loaded the scoring way instead, the map showed 277 people
+ * reached and nobody stuck, against 126 stalled in the truth file.
  *
  * Nothing here is shown to a founder, so it prints what an engineer needs: what was
  * generated, what the API said about it, and where the truth file went.
@@ -14,9 +23,10 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadRootEnv } from '@dripmetric/db/admin';
-import { closePools, createProject, withProject } from '@dripmetric/db';
+import { closePools, createProject, withProject, withoutProject } from '@dripmetric/db';
 import { runSimulation } from './run.js';
 import { loadThroughApi } from './load.js';
+import { sendRun } from './send.js';
 import { PRODUCT_KEYS, product } from './products/index.js';
 import { formatScore, scoreIngest } from './score.js';
 import { configureProject } from './setup.js';
@@ -34,6 +44,7 @@ interface Args {
   dryRun: boolean;
   publishableKey: string | null;
   secretKey: string | null;
+  owner: string | null;
 }
 
 function parseArgs(argv: string[]): Args {
@@ -68,7 +79,23 @@ function parseArgs(argv: string[]): Args {
     dryRun: argv.includes('--dry-run'),
     publishableKey: get('publishable-key') ?? null,
     secretKey: get('secret-key') ?? null,
+    owner: get('owner')?.trim().toLowerCase() || null,
   };
+}
+
+/**
+ * Where a run must start so its last event lands an hour before `now`.
+ *
+ * A run is a pure translation in time: every person's clock starts at `startedAt`
+ * and only ever advances, and nothing reads the weekday. So one run from any start
+ * measures the length, and the real run starts that far back. A run that ended days
+ * ago showed every paying customer as "paying, gone quiet" and every step as quiet,
+ * which is the simulator's silence, not the product's finding.
+ */
+function startEndingNear(now: Date, options: Parameters<typeof runSimulation>[0]): Date {
+  const probe = runSimulation(options);
+  const length = Date.parse(probe.truthFile.endedAt) - Date.parse(probe.truthFile.startedAt);
+  return new Date(now.getTime() - length - 3_600_000);
 }
 
 async function main(): Promise<void> {
@@ -83,12 +110,15 @@ async function main(): Promise<void> {
       `  faults    ${args.faults.length > 0 ? args.faults.join(', ') : 'none'}\n`,
   );
 
-  const run = runSimulation({
+  const options = {
     product: args.product,
     users: args.users,
     seed: args.seed,
     faults: args.faults,
-  });
+  };
+  const run = runSimulation(
+    args.owner ? { ...options, startedAt: startEndingNear(new Date(), options) } : options,
+  );
 
   console.log(
     `generated ${run.messages.length.toLocaleString()} messages over ` +
@@ -152,6 +182,44 @@ async function main(): Promise<void> {
     // Without them there is no step state, so no stall is visible to any rule.
     await withProject(created.live.id, (db) => configureProject(db, definition));
     console.log(`project     ${created.live.publicId} ("${created.live.name}")`);
+    if (args.owner) {
+      const owner = args.owner;
+      await withoutProject('admin-script', async (db) => {
+        const user = await db.one<{ id: number }>(
+          `INSERT INTO founder_users (email) VALUES ($1)
+           ON CONFLICT (lower(email)) DO UPDATE SET last_seen_at = now()
+           RETURNING id`,
+          [owner],
+        );
+        await db.exec(
+          `INSERT INTO project_members (project_id, user_id, role) VALUES ($1, $2, 'owner')
+           ON CONFLICT DO NOTHING`,
+          [created.live.id, user.id],
+        );
+      });
+      console.log(`owner       ${owner} (sign in with it to open the project)`);
+    }
+  } else if (args.owner) {
+    console.log('--owner is ignored with --publishable-key/--secret-key: that project has one.');
+  }
+
+  if (args.owner && projectId !== null) {
+    console.log('\nloading through the ingest pipeline, each batch at its own time…');
+    const started = Date.now();
+    const tally = await sendRun(run.messages, { publishable: publishableKey, secret: secretKey });
+    const errors = Object.entries(tally.errors);
+    console.log(
+      `stored ${tally.ok.toLocaleString()}, ${tally.duplicate.toLocaleString()} duplicates, ` +
+        `${tally.filtered.toLocaleString()} filtered, ` +
+        `${errors.reduce((n, [, count]) => n + count, 0).toLocaleString()} errors ` +
+        `in ${((Date.now() - started) / 1000).toFixed(1)}s`,
+    );
+    for (const [code, count] of errors) console.log(`  ${code}: ${count}`);
+    console.log(
+      `\nSign in at ${args.host} as ${args.owner} and open "${definition.name} (simulated, ` +
+        `seed ${args.seed})". The worker draws its map within five minutes.`,
+    );
+    return;
   }
 
   console.log(`\nloading through ${args.host}/v1/batch using ${projectLabel}…`);

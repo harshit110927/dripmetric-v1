@@ -22,7 +22,7 @@ import { runSimulation } from '../run.js';
 import { product } from '../products/index.js';
 import { configureProject } from '../setup.js';
 import { toSegmentBatch } from '../emitters.js';
-import { keysOf } from './send.js';
+import { keysOf } from '../send.js';
 import { ensureMigrated, resetData } from './db.js';
 
 /**

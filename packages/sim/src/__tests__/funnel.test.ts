@@ -21,7 +21,7 @@ import { runSimulation } from '../run.js';
 import { configureProject } from '../setup.js';
 import { product } from '../products/index.js';
 import { ensureMigrated, resetData } from './db.js';
-import { keysOf, sendRun } from './send.js';
+import { keysOf, sendRun } from '../send.js';
 import { share } from '../score.js';
 import type { TruthFile } from '../types.js';
 

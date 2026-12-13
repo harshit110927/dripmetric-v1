@@ -17,7 +17,7 @@ import {
   toRudderStackBatch,
   toSegmentBatch,
 } from '../emitters.js';
-import { keysOf, sendRun } from './send.js';
+import { keysOf, sendRun } from '../send.js';
 import { ensureMigrated, resetData } from './db.js';
 
 /**

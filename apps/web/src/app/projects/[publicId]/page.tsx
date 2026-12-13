@@ -6,6 +6,7 @@ import {
   withProjectByPublicId,
   currentProject,
   entitlements,
+  firstEventState,
   limitOf,
   readJourney,
 } from '@dripmetric/db';
@@ -17,7 +18,8 @@ export const dynamic = 'force-dynamic';
 /**
  * The project page. Once the journey engine has drawn a map (M23) the map is the
  * home; until then this page shows the keys, the snippet and how to send a first
- * event.
+ * event, or, once one has arrived, that the map is on its way. It used to say
+ * "Nothing has arrived yet" for up to five minutes after an event had arrived.
  */
 export default async function ProjectPage({ params }: { params: Promise<{ publicId: string }> }) {
   const user = await currentUser();
@@ -36,6 +38,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ public
   if (!view) notFound();
   if (!(await userOwnsProject(user.id, view.project.id))) notFound();
   if (view.drawn) redirect(`/projects/${publicId}/journey`);
+  const first = await firstEventState(view.project.id, new Date());
 
   const publishableLive = view.keys.find((k) => k.kind === 'publishable' && k.mode === 'live');
   const retentionDays = limitOf(view.plan, 'retention_days');
@@ -99,13 +102,29 @@ export default async function ProjectPage({ params }: { params: Promise<{ public
         </p>
       </div>
 
-      <h2>Waiting for your first event</h2>
-      <div className="card">
-        <p>Nothing has arrived yet. Send one from anywhere to check the connection:</p>
-        <code className="key">
-          {`curl ${webEnv().APP_URL}/v1/batch -H "Authorization: Bearer $DRIPMETRIC_SECRET_KEY" -H "Content-Type: application/json" -d '{"batch":[{"type":"track","messageId":"test-1","userId":"user_123","event":"Signed Up"}]}'`}
-        </code>
-      </div>
+      {first.arrived ? (
+        <>
+          <h2>Your first event has arrived</h2>
+          <div className="card">
+            <p>
+              {first.events === 1 ? '1 event so far' : `${first.events} events so far`}
+              {first.names.length > 0 ? `: ${first.names.join(', ')}` : ''}. The journey engine
+              draws your map within five minutes, and from then on this page opens on it. Refresh to
+              check.
+            </p>
+          </div>
+        </>
+      ) : (
+        <>
+          <h2>Waiting for your first event</h2>
+          <div className="card">
+            <p>Nothing has arrived yet. Send one from anywhere to check the connection:</p>
+            <code className="key">
+              {`curl ${webEnv().APP_URL}/v1/batch -H "Authorization: Bearer $DRIPMETRIC_SECRET_KEY" -H "Content-Type: application/json" -d '{"batch":[{"type":"track","messageId":"test-1","userId":"user_123","event":"Signed Up"}]}'`}
+            </code>
+          </div>
+        </>
+      )}
     </>
   );
 }

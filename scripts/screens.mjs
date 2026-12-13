@@ -414,11 +414,12 @@ async function main() {
       findings.push(`PROJECT HOME: expected the journey, landed on ${page.url()}`);
     }
 
-    // A chat install through the in-app mock, end to end: out to the provider, back to
-    // the ONE callback address every project shares, and connected on settings.
-    await page.goto(`${BASE}/projects/${free.publicId}/integrations/slack/install`, {
-      waitUntil: 'networkidle',
-    });
+    // A chat install through the in-app mock, end to end, started the way a founder
+    // starts it: from the link on settings (the route had no link to it until the
+    // local walkthrough found that), out to the provider, back to the ONE callback
+    // address every project shares, and connected on settings.
+    await page.goto(`${BASE}/projects/${free.publicId}/settings`, { waitUntil: 'networkidle' });
+    await Promise.all([page.waitForURL(/integration=/), page.click('a:has-text("Connect Slack")')]);
     const installed = new URL(page.url());
     if (
       installed.pathname !== `/projects/${free.publicId}/settings` ||

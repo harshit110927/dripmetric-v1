@@ -10,6 +10,7 @@ import {
   personLinkProblem,
   resolveTag,
   revealPersonByKey,
+  revokeIntegration,
   unconfirmFact,
   unfreezeThresholds,
   updateSettings,
@@ -233,4 +234,24 @@ export async function suggestMappingsAction(formData: FormData): Promise<void> {
     runSuggestions(db, user.id, new Date(), ask),
   );
   paths(publicId);
+}
+
+/**
+ * Disconnects Slack or Discord: the stored webhook is revoked, never deleted, so the
+ * audit log keeps who did it. If alerts were going there they go back to the in-app
+ * feed, the same way installing a channel selects it.
+ */
+export async function disconnectIntegrationAction(formData: FormData): Promise<void> {
+  const publicId = String(formData.get('publicId') ?? '');
+  const kind = String(formData.get('kind') ?? '');
+  if (kind !== 'slack' && kind !== 'discord') return;
+
+  await withOwnedProject(publicId, async (db, project, user) => {
+    const revoked = await revokeIntegration(db, kind, 'disconnected in settings', user.id);
+    if (revoked && project.settings.alertChannel === kind) {
+      await updateSettings(db, user.id, { alertChannel: 'none' });
+    }
+  });
+  revalidatePath(`/projects/${publicId}/settings`);
+  redirect(`/projects/${publicId}/settings?integration=disconnected:${kind}`);
 }

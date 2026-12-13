@@ -55,7 +55,7 @@ pnpm engine:build            # build the Rust journey engine (release)
 pnpm backup:status           # what each backup database holds; also backup:now, :restore, :local
 ```
 
-Setting the product up for real: `docs/setup.md`.
+Setting the product up for real: `docs/setup.md`. Trying it locally: `docs/try-it-locally.md`.
 
 ## Repo map
 
@@ -74,7 +74,7 @@ packages/sim      simulator: personas, fault injection, scoring against truth
 engine/           the journey engine, in Rust: reads raw events, writes journey_* only
 apps/site         the landing page, dripmetric.com
 examples/         sample Next.js app using the SDKs
-docs/             setup.md, progress.md, decisions.md, runbook.md, openapi.yaml, screens/
+docs/             setup.md, try-it-locally.md, progress.md, decisions.md, runbook.md, openapi.yaml, screens/
 ```
 
 ## Hard invariants

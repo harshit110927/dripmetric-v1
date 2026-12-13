@@ -20,7 +20,7 @@ import { configureProject } from '../setup.js';
 import { product } from '../products/index.js';
 import { isStripeOwned, toStripeAccount } from '../emitters.js';
 import { ensureMigrated, resetData } from './db.js';
-import { keysOf, sendRun } from './send.js';
+import { keysOf, sendRun } from '../send.js';
 
 /**
  * M15's exit check, as a real comparison.

@@ -22,11 +22,11 @@
   },
   "dependencies": {
     "@dripmetric/catalog": "workspace:*",
-    "@dripmetric/db": "workspace:*"
+    "@dripmetric/db": "workspace:*",
+    "@dripmetric/ingest": "workspace:*"
   },
   "devDependencies": {
     "@dripmetric/engine": "workspace:*",
-    "@dripmetric/ingest": "workspace:*",
     "@types/pg": "8.23.1",
     "pg": "8.23.1",
     "tsx": "4.23.15",
