@@ -1,9 +1,11 @@
 import Link from 'next/link';
 import { STRIPE_READ_PERMISSIONS, stripeConnection, type StripeConnection } from '@dripmetric/db';
+import { TableWrap } from '@/components/ui';
 import { withOwnedProject } from '@/lib/project-access';
 import { connectStripeAction, disconnectStripeAction } from './actions';
 
 export const dynamic = 'force-dynamic';
+export const metadata = { title: 'Stripe' };
 
 /**
  * Connect Stripe, read-only (M15).
@@ -50,79 +52,87 @@ export default async function StripePage({
 
   return (
     <>
-      <h1>Stripe</h1>
-      <p className="lede">
-        <Link href={`/projects/${publicId}/settings`}>Back to settings</Link>
+      <p className="crumb">
+        <Link href={`/projects/${publicId}/settings`}>Settings</Link> › Stripe
       </p>
+      <div className="page-head">
+        <h1>Stripe</h1>
+        <p className="lede">
+          Read payments straight from Stripe — real amounts, declined cards and failed renewals —
+          with a read-only key you can revoke at any time.
+        </p>
+      </div>
 
-      {refused && <p className="warn">{refused}</p>}
+      {refused && <p className="notice notice--warn">{refused}</p>}
       {query['connected'] === '1' && (
-        <p className="note">
+        <p className="notice notice--ok">
           Connected. The first read brings in up to 90 days of history within a few minutes.
         </p>
       )}
       {query['disconnected'] === '1' && (
-        <p className="note">Disconnected. The key was deleted from our side.</p>
+        <p className="notice">Disconnected. The key was deleted from our side.</p>
       )}
 
       {connection ? (
         <div className="card">
           <h2>Connected</h2>
-          <table>
-            <tbody>
-              <tr>
-                <th>Key</th>
-                <td>
-                  {connection.keyMode === 'live' ? 'Live' : 'Test'} restricted key ending{' '}
-                  <code>{connection.keyHint}</code>
-                </td>
-              </tr>
-              <tr>
-                <th>History</th>
-                <td>
-                  {connection.backfillState === 'done'
-                    ? `Imported from ${when(connection.backfillFrom)}`
-                    : connection.backfillState === 'failed'
-                      ? 'The import stopped; it retries every few minutes'
-                      : 'Importing'}
-                </td>
-              </tr>
-              <tr>
-                <th>Last read</th>
-                <td>{when(connection.lastPollAt)}</td>
-              </tr>
-              <tr>
-                <th>Objects read</th>
-                <td>{connection.objectsRead}</td>
-              </tr>
-              <tr>
-                <th>Payments not tied to a person</th>
-                <td>
-                  {connection.unlinkedMessages}
-                  {connection.unlinkedMessages > 0 && (
-                    <span className="note">
-                      {' '}
-                      — counted in totals. Pass your user id as <code>
-                        client_reference_id
-                      </code>{' '}
-                      when you create a Checkout Session, and future payments are linked.
-                    </span>
-                  )}
-                </td>
-              </tr>
-            </tbody>
-          </table>
+          <TableWrap label="What Stripe has given us">
+            <table className="kv">
+              <tbody>
+                <tr>
+                  <th>Key</th>
+                  <td>
+                    {connection.keyMode === 'live' ? 'Live' : 'Test'} restricted key ending{' '}
+                    <code>{connection.keyHint}</code>
+                  </td>
+                </tr>
+                <tr>
+                  <th>History</th>
+                  <td>
+                    {connection.backfillState === 'done'
+                      ? `Imported from ${when(connection.backfillFrom)}`
+                      : connection.backfillState === 'failed'
+                        ? 'The import stopped; it retries every few minutes'
+                        : 'Importing'}
+                  </td>
+                </tr>
+                <tr>
+                  <th>Last read</th>
+                  <td>{when(connection.lastPollAt)}</td>
+                </tr>
+                <tr>
+                  <th>Objects read</th>
+                  <td>{connection.objectsRead}</td>
+                </tr>
+                <tr>
+                  <th>Payments not tied to a person</th>
+                  <td>
+                    {connection.unlinkedMessages}
+                    {connection.unlinkedMessages > 0 && (
+                      <span className="note">
+                        {' '}
+                        — counted in totals. Pass your user id as <code>
+                          client_reference_id
+                        </code>{' '}
+                        when you create a Checkout Session, and future payments are linked.
+                      </span>
+                    )}
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </TableWrap>
           {connection.lastErrorKind && (
-            <p className="warn">{ERROR_KINDS[connection.lastErrorKind]}</p>
+            <p className="notice notice--warn">{ERROR_KINDS[connection.lastErrorKind]}</p>
           )}
-          <p className="note">
+          <p className="note measure">
             Since {when(connection.ownsBillingSince)}, payments are read from Stripe. If your own
             code still sends payment events, we ignore those copies so nothing counts twice; your
             debug log shows them as <code>billing_owned_by_stripe</code>.
           </p>
-          <form action={disconnectStripeAction}>
+          <form action={disconnectStripeAction} className="actions">
             <input type="hidden" name="publicId" value={publicId} />
-            <button type="submit" className="secondary">
+            <button type="submit" className="danger">
               Disconnect and delete the key
             </button>
           </form>
@@ -135,28 +145,34 @@ export default async function StripePage({
             Developers → API keys → <em>Create restricted key</em>, and set these to{' '}
             <strong>Read</strong>. Leave everything else at <strong>None</strong>:
           </p>
-          <ul>
+          <ul className="plain-list">
             {STRIPE_READ_PERMISSIONS.map((permission) => (
-              <li key={permission}>{permission}</li>
+              <li key={permission}>
+                <code>{permission}</code>
+              </li>
             ))}
           </ul>
-          <p className="note">
+          <p className="note measure">
             We never accept a full secret key: it could move money, and we never need to. You can
             revoke the restricted key in Stripe at any time, and reading stops within five minutes.
           </p>
           <form action={connectStripeAction}>
             <input type="hidden" name="publicId" value={publicId} />
-            <label htmlFor="restrictedKey">Restricted key</label>
-            <input
-              id="restrictedKey"
-              name="restrictedKey"
-              type="password"
-              autoComplete="off"
-              spellCheck={false}
-              placeholder="rk_live_…"
-              required
-            />
-            <button type="submit">Check and connect</button>
+            <div className="field">
+              <label htmlFor="restrictedKey">Restricted key</label>
+              <input
+                id="restrictedKey"
+                name="restrictedKey"
+                type="password"
+                autoComplete="off"
+                spellCheck={false}
+                placeholder="rk_live_…"
+                required
+              />
+            </div>
+            <div className="actions">
+              <button type="submit">Check and connect</button>
+            </div>
           </form>
         </div>
       )}

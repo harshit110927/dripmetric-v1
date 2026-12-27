@@ -1,9 +1,11 @@
 import Link from 'next/link';
 import { dataFastConnection, type DataFastConnection } from '@dripmetric/db';
+import { TableWrap } from '@/components/ui';
 import { withOwnedProject } from '@/lib/project-access';
 import { connectDataFastAction, disconnectDataFastAction } from './actions';
 
 export const dynamic = 'force-dynamic';
+export const metadata = { title: 'DataFast' };
 
 /**
  * Connect DataFast, read-only (M25): "they collect, we connect".
@@ -48,17 +50,25 @@ export default async function DataFastPage({
 
   return (
     <>
-      <h1>DataFast</h1>
-      <p className="lede">
-        <Link href={`/projects/${publicId}/settings`}>Back to settings</Link>
+      <p className="crumb">
+        <Link href={`/projects/${publicId}/settings`}>Settings</Link> › DataFast
       </p>
+      <div className="page-head">
+        <h1>DataFast</h1>
+        <p className="lede">
+          They collect, we connect: the map shows where each person first came from, from
+          DataFast&rsquo;s own records. Nothing to track twice.
+        </p>
+      </div>
 
-      {refused && <p className="warn">{refused}</p>}
+      {refused && <p className="notice notice--warn">{refused}</p>}
       {query['connected'] === '1' && (
-        <p className="note">Connected. Sources start to appear on the map within half an hour.</p>
+        <p className="notice notice--ok">
+          Connected. Sources start to appear on the map within half an hour.
+        </p>
       )}
       {query['disconnected'] === '1' && (
-        <p className="note">
+        <p className="notice">
           Disconnected. The key was deleted from our side; the sources DataFast already gave stay on
           the map.
         </p>
@@ -66,12 +76,12 @@ export default async function DataFastPage({
 
       <div className="card">
         <h2>How the two are joined</h2>
-        <p>
+        <p className="measure">
           DataFast gives each visitor an id, in a cookie called <code>datafast_visitor_id</code>.
           When one of your events carries that id, we ask DataFast where that visitor first came
           from, once, and put the answer on the map. Two places can carry it:
         </p>
-        <ul>
+        <ul className="plain-list measure">
           <li>
             <strong>Stripe Checkout.</strong> If you followed DataFast&rsquo;s own Stripe guide,
             your Checkout Sessions already have <code>datafast_visitor_id</code> in their metadata.
@@ -83,7 +93,7 @@ export default async function DataFastPage({
             have not paid yet, which is where the map needs sources most.
           </li>
         </ul>
-        <p className="note">
+        <p className="note measure">
           When DataFast and your own tracking disagree, DataFast wins: it runs on your website,
           where the first visit happens. A visit DataFast saw as direct leaves your own source in
           place.
@@ -93,39 +103,41 @@ export default async function DataFastPage({
       {connection ? (
         <div className="card">
           <h2>Connected</h2>
-          <table>
-            <tbody>
-              <tr>
-                <th>Key</th>
-                <td>
-                  Website key ending <code>{connection.keyHint}</code>
-                </td>
-              </tr>
-              <tr>
-                <th>Last run</th>
-                <td>{when(connection.lastRunAt)}</td>
-              </tr>
-              <tr>
-                <th>Visitor ids in your events</th>
-                <td>{connection.visitorsSeen}</td>
-              </tr>
-              <tr>
-                <th>Answered by DataFast</th>
-                <td>
-                  {connection.visitorsFound}
-                  {connection.visitorsPending > 0 && (
-                    <span className="note"> ({connection.visitorsPending} still to ask)</span>
-                  )}
-                </td>
-              </tr>
-            </tbody>
-          </table>
+          <TableWrap label="What DataFast has given us">
+            <table className="kv">
+              <tbody>
+                <tr>
+                  <th>Key</th>
+                  <td>
+                    Website key ending <code>{connection.keyHint}</code>
+                  </td>
+                </tr>
+                <tr>
+                  <th>Last run</th>
+                  <td>{when(connection.lastRunAt)}</td>
+                </tr>
+                <tr>
+                  <th>Visitor ids in your events</th>
+                  <td>{connection.visitorsSeen}</td>
+                </tr>
+                <tr>
+                  <th>Answered by DataFast</th>
+                  <td>
+                    {connection.visitorsFound}
+                    {connection.visitorsPending > 0 && (
+                      <span className="note"> ({connection.visitorsPending} still to ask)</span>
+                    )}
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </TableWrap>
           {connection.lastErrorKind && (
-            <p className="warn">{ERROR_KINDS[connection.lastErrorKind]}</p>
+            <p className="notice notice--warn">{ERROR_KINDS[connection.lastErrorKind]}</p>
           )}
-          <form action={disconnectDataFastAction}>
+          <form action={disconnectDataFastAction} className="actions">
             <input type="hidden" name="publicId" value={publicId} />
-            <button type="submit" className="secondary">
+            <button type="submit" className="danger">
               Disconnect and delete the key
             </button>
           </form>
@@ -133,24 +145,28 @@ export default async function DataFastPage({
       ) : (
         <div className="card">
           <h2>Connect a website key</h2>
-          <p>
+          <p className="measure">
             In DataFast, open your website&rsquo;s settings → <em>Developer</em> and create an API
             key. It starts with <code>df_</code> and reads one website. We only ask it where a
             visitor came from; we never send DataFast anything.
           </p>
           <form action={connectDataFastAction}>
             <input type="hidden" name="publicId" value={publicId} />
-            <label htmlFor="websiteKey">Website API key</label>
-            <input
-              id="websiteKey"
-              name="websiteKey"
-              type="password"
-              autoComplete="off"
-              spellCheck={false}
-              placeholder="df_…"
-              required
-            />
-            <button type="submit">Check and connect</button>
+            <div className="field">
+              <label htmlFor="websiteKey">Website API key</label>
+              <input
+                id="websiteKey"
+                name="websiteKey"
+                type="password"
+                autoComplete="off"
+                spellCheck={false}
+                placeholder="df_…"
+                required
+              />
+            </div>
+            <div className="actions">
+              <button type="submit">Check and connect</button>
+            </div>
           </form>
         </div>
       )}

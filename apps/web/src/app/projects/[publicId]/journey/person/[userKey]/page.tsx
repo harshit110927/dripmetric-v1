@@ -8,9 +8,11 @@ import {
 } from '@dripmetric/db';
 import { formatMoney } from '@dripmetric/engine';
 import { cancelFeedbackWords } from '@/lib/cancel-feedback';
+import { Card, TableWrap } from '@/components/ui';
 import { withOwnedProject } from '@/lib/project-access';
 
 export const dynamic = 'force-dynamic';
+export const metadata = { title: 'One person' };
 
 /**
  * One person on the map (M23): where they are, the steps they took, what they paid.
@@ -67,20 +69,23 @@ export default async function JourneyPersonView({
 
   return (
     <>
-      <p className="note">
+      <p className="crumb">
         <Link href={`/projects/${publicId}/journey?at=${encodeURIComponent(row.nodeKey)}#place`}>
-          Back to the map
-        </Link>
+          The map
+        </Link>{' '}
+        › One person
       </p>
-      <h1>{name}</h1>
+      <div className="page-head">
+        <h1>{name}</h1>
+        <p className="lede">
+          {STATE_WORDS[row.state]}, since {when(row.since, masked)}. Came from {source}.
+        </p>
+      </div>
       {simulated && (
-        <p className="warn">
+        <p className="notice notice--warn">
           Simulated data. This person comes from the simulator, not a customer.
         </p>
       )}
-      <p className="lede">
-        {STATE_WORDS[row.state]}, since {when(row.since, masked)}. Came from {source}.
-      </p>
 
       {masked ? (
         <div className="card">
@@ -89,7 +94,7 @@ export default async function JourneyPersonView({
             {person.country !== null && <>In {person.country}. </>}
             Last seen {person.lastSeen}.
           </p>
-          <p className="note">
+          <p className="note measure">
             On the free plan people are shown as tags and times are coarse, so nobody can be picked
             out from your own logs. The paid plan shows who they are.
           </p>
@@ -118,98 +123,102 @@ export default async function JourneyPersonView({
 
       <h2>Steps</h2>
       <div className="card">
-        <table>
-          <thead>
-            <tr>
-              <th>Step</th>
-              <th>Started</th>
-              <th>Finished</th>
-            </tr>
-          </thead>
-          <tbody>
-            {steps.map((s) => (
-              <tr key={s.position}>
-                <td>
-                  {s.label}
-                  {s.optional && <span className="note"> (optional)</span>}
-                </td>
-                <td>{when(s.entered, masked)}</td>
-                <td>{when(s.completed, masked)}</td>
+        <TableWrap label="The steps they took">
+          <table>
+            <thead>
+              <tr>
+                <th>Step</th>
+                <th>Started</th>
+                <th>Finished</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {steps.map((s) => (
+                <tr key={s.position}>
+                  <td className="row-head">
+                    {s.label}
+                    {s.optional && <span className="note"> (optional)</span>}
+                  </td>
+                  <td className="note cell-when">{when(s.entered, masked)}</td>
+                  <td className="note cell-when">{when(s.completed, masked)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </TableWrap>
       </div>
 
       <h2>Payments</h2>
       {billing === null || billing.firstPaid === null ? (
-        <div className="card">
-          <p>No payment yet.</p>
-        </div>
+        <Card>
+          <p className="note">No payment yet.</p>
+        </Card>
       ) : (
         <div className="card">
-          <table>
-            <tbody>
-              <tr>
-                <td>First paid</td>
-                <td>
-                  {when(billing.firstPaid, masked)}
-                  {billing.firstAmount !== null && billing.currency !== null && (
-                    <> · {formatMoney(billing.firstAmount, billing.currency)}</>
-                  )}
-                </td>
-              </tr>
-              <tr>
-                <td>Last paid</td>
-                <td>
-                  {when(billing.lastPaid, masked)}
-                  {billing.lastAmount !== null && billing.currency !== null && (
-                    <> · {formatMoney(billing.lastAmount, billing.currency)}</>
-                  )}
-                </td>
-              </tr>
-              <tr>
-                <td>Renewals</td>
-                <td>{billing.renewals}</td>
-              </tr>
-              {billing.failedSince !== null && (
+          <TableWrap label="What they have paid">
+            <table className="kv">
+              <tbody>
                 <tr>
-                  <td>Card failed</td>
-                  <td>{when(billing.failedSince, masked)}</td>
+                  <td className="kv__label">First paid</td>
+                  <td>
+                    {when(billing.firstPaid, masked)}
+                    {billing.firstAmount !== null && billing.currency !== null && (
+                      <> · {formatMoney(billing.firstAmount, billing.currency)}</>
+                    )}
+                  </td>
                 </tr>
-              )}
-              {billing.cancelScheduled !== null && (
                 <tr>
-                  <td>Cancellation booked</td>
-                  <td>{when(billing.cancelScheduled, masked)}</td>
+                  <td className="kv__label">Last paid</td>
+                  <td>
+                    {when(billing.lastPaid, masked)}
+                    {billing.lastAmount !== null && billing.currency !== null && (
+                      <> · {formatMoney(billing.lastAmount, billing.currency)}</>
+                    )}
+                  </td>
                 </tr>
-              )}
-              {billing.cancelled !== null && (
                 <tr>
-                  <td>Cancelled</td>
-                  <td>{when(billing.cancelled, masked)}</td>
+                  <td className="kv__label">Renewals</td>
+                  <td>{billing.renewals}</td>
                 </tr>
-              )}
-              {cancelFeedback !== null && (
-                <tr>
-                  <td>Reason they picked in Stripe</td>
-                  <td>{cancelFeedbackWords(cancelFeedback)}</td>
-                </tr>
-              )}
-              {billing.refunded !== null && (
-                <tr>
-                  <td>Refunded</td>
-                  <td>{when(billing.refunded, masked)}</td>
-                </tr>
-              )}
-              {billing.disputed !== null && (
-                <tr>
-                  <td>Disputed</td>
-                  <td>{when(billing.disputed, masked)}</td>
-                </tr>
-              )}
-            </tbody>
-          </table>
+                {billing.failedSince !== null && (
+                  <tr>
+                    <td className="kv__label">Card failed</td>
+                    <td>{when(billing.failedSince, masked)}</td>
+                  </tr>
+                )}
+                {billing.cancelScheduled !== null && (
+                  <tr>
+                    <td className="kv__label">Cancellation booked</td>
+                    <td>{when(billing.cancelScheduled, masked)}</td>
+                  </tr>
+                )}
+                {billing.cancelled !== null && (
+                  <tr>
+                    <td className="kv__label">Cancelled</td>
+                    <td>{when(billing.cancelled, masked)}</td>
+                  </tr>
+                )}
+                {cancelFeedback !== null && (
+                  <tr>
+                    <td className="kv__label">Reason they picked in Stripe</td>
+                    <td>{cancelFeedbackWords(cancelFeedback)}</td>
+                  </tr>
+                )}
+                {billing.refunded !== null && (
+                  <tr>
+                    <td className="kv__label">Refunded</td>
+                    <td>{when(billing.refunded, masked)}</td>
+                  </tr>
+                )}
+                {billing.disputed !== null && (
+                  <tr>
+                    <td className="kv__label">Disputed</td>
+                    <td>{when(billing.disputed, masked)}</td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </TableWrap>
         </div>
       )}
     </>

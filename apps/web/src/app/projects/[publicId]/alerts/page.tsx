@@ -1,17 +1,22 @@
+import Link from 'next/link';
 import { alertFeed, markFeedRead, unreadAlertCount } from '@dripmetric/db';
+import { Empty } from '@/components/ui';
 import { withOwnedProject } from '@/lib/project-access';
-import { UnreadBadge } from './badge';
 
 /**
  * The in-app feed (brief §9: "always to the in-app feed").
  *
  * Every alert is here whatever happened to the channel post, and each row says which
  * it was: sent, waiting for the morning, feed-only because the day's tenth had
- * already gone out. That last part is the point of the `because` column — a founder
+ * already gone out. That last part is the point of the `because` line — a founder
  * who sees nine alerts in Slack and twenty here should be able to tell why without
  * asking.
+ *
+ * An unread one carries a red edge; a read one does not. The word "New" is on it too,
+ * because an edge is a colour and a colour is never the only signal here.
  */
 export const dynamic = 'force-dynamic';
+export const metadata = { title: 'Alerts' };
 
 export default async function AlertsPage({
   params,
@@ -36,71 +41,59 @@ export default async function AlertsPage({
   });
 
   return (
-    <main style={{ maxWidth: 820, margin: '0 auto', padding: '32px 16px' }}>
-      <header style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 4 }}>
-        <h1 style={{ margin: 0, fontSize: 22 }}>Alerts</h1>
-        <UnreadBadge publicId={publicId} initial={unread} />
-      </header>
-      <p style={{ margin: '0 0 20px', color: '#6b7280', fontSize: 14 }}>
-        {projectName} · every leak lands here, whether or not it reached your chat app.
-        {unread > 0 && (
-          <>
-            {' '}
-            <a href={`/projects/${publicId}/alerts?read=1`}>Mark all read</a>
-          </>
-        )}
-      </p>
-
-      {feed.length === 0 && (
-        <p style={{ color: '#6b7280' }}>
-          Nothing yet. Alerts appear here as soon as a leak is found.
+    <>
+      <div className="page-head">
+        <h1>Alerts</h1>
+        <p className="lede">
+          {projectName} · every leak lands here, whether or not it reached your chat app.
         </p>
+        <p className="actions">
+          {unread > 0 && (
+            <Link className="btn--ghost btn btn--sm" href={`/projects/${publicId}/alerts?read=1`}>
+              Mark all {unread} read
+            </Link>
+          )}
+          <Link className="note" href={`/projects/${publicId}/settings#alerts`}>
+            Where alerts go
+          </Link>
+        </p>
+      </div>
+
+      {feed.length === 0 ? (
+        <div className="card">
+          <Empty>Nothing yet. Alerts appear here as soon as a leak is found.</Empty>
+        </div>
+      ) : (
+        <ul className="feed">
+          {feed.map((alert) => (
+            <li key={alert.id} className={alert.read ? 'alert' : 'alert alert--unread'}>
+              <div className="alert__top">
+                <strong className="alert__title">{alert.title}</strong>
+                {!alert.read && <span className="pill pill--now">New</span>}
+                <span className="shell__spacer" />
+                <span className="note cell-when">{alert.when}</span>
+              </div>
+              <p className="alert__says">{alert.says}</p>
+
+              {alert.fields.length > 0 && (
+                <dl className="alert__fields">
+                  {alert.fields.map((field) => (
+                    <div key={field.label}>
+                      <dt>{field.label}</dt>
+                      <dd>{field.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
+
+              <p className="note">
+                {deliveryLine(alert.delivery, alert.route)} {alert.because}
+              </p>
+            </li>
+          ))}
+        </ul>
       )}
-
-      <ul style={{ listStyle: 'none', margin: 0, padding: 0 }}>
-        {feed.map((alert) => (
-          <li
-            key={alert.id}
-            style={{
-              borderLeft: `3px solid ${alert.read ? '#eceef2' : '#d9433f'}`,
-              background: '#fff',
-              borderRadius: 8,
-              padding: '12px 14px',
-              marginBottom: 10,
-            }}
-          >
-            <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12 }}>
-              <strong style={{ fontSize: 15 }}>{alert.title}</strong>
-              <span style={{ color: '#6b7280', fontSize: 13, whiteSpace: 'nowrap' }}>
-                {alert.when}
-              </span>
-            </div>
-            <p style={{ margin: '6px 0 8px', fontSize: 14, lineHeight: 1.5 }}>{alert.says}</p>
-
-            <dl
-              style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))',
-                gap: '4px 12px',
-                margin: '0 0 8px',
-                fontSize: 13,
-              }}
-            >
-              {alert.fields.map((field) => (
-                <div key={field.label}>
-                  <dt style={{ color: '#6b7280' }}>{field.label}</dt>
-                  <dd style={{ margin: 0 }}>{field.value}</dd>
-                </div>
-              ))}
-            </dl>
-
-            <p style={{ margin: 0, fontSize: 12, color: '#6b7280' }}>
-              {deliveryLine(alert.delivery, alert.route)} {alert.because}
-            </p>
-          </li>
-        ))}
-      </ul>
-    </main>
+    </>
   );
 }
 

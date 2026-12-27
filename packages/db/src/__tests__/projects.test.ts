@@ -1,6 +1,12 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { adminClient, ensureMigrated, truncateAll } from './helpers.js';
-import { createProject, currentProject, listKeys, maskingSecret } from '../projects.js';
+import {
+  createProject,
+  currentProject,
+  listKeys,
+  maskingSecret,
+  withProjectByPublicId,
+} from '../projects.js';
 import { withProject } from '../scope.js';
 import { closePools } from '../pool.js';
 import { keyLookupHash } from '../keys.js';
@@ -90,5 +96,23 @@ describe('project creation (brief sections 4 and 9)', () => {
   it('starts on the free plan', async () => {
     const created = await createProject({ name: 'Acme' });
     expect(created.live.planCode).toBe('free');
+  });
+
+  it('finds a project by its public id', async () => {
+    const created = await createProject({ name: 'Acme' });
+    const name = await withProjectByPublicId(
+      created.live.publicId,
+      async (_db, project) => project.name,
+    );
+    expect(name).toBe('Acme');
+  });
+
+  it('reads an id that is not a uuid as "no such project", rather than raising', async () => {
+    // A mistyped or stale project id in a URL has to end as a 404, not a 500:
+    // comparing a `uuid` column with 'does-not-exist' is an error in Postgres.
+    await expect(withProjectByPublicId('does-not-exist', async () => 'found')).resolves.toBeNull();
+    await expect(
+      withProjectByPublicId('00000000-0000-0000-0000-000000000000', async () => 'found'),
+    ).resolves.toBeNull();
   });
 });

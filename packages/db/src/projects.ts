@@ -7,6 +7,7 @@ import {
   newProjectMaskingSecret,
 } from './index-internal.js';
 import { withoutProject, withProject, type ScopedDb, type UnscopedDb } from './scope.js';
+import { looksLikeUuid } from './uuid.js';
 import { defaultSettings, parseSettings, type ProjectSettingsValue } from './settings.js';
 import type { KeyKind, ProjectMode } from './keys.js';
 
@@ -227,6 +228,10 @@ export async function withProjectByPublicId<T>(
   publicId: string,
   fn: (db: ScopedDb, project: Project) => Promise<T>,
 ): Promise<T | null> {
+  // A mistyped or stale id in a URL must read as "no such project", not raise
+  // `invalid input syntax for type uuid` and become a 500.
+  if (!looksLikeUuid(publicId)) return null;
+
   const id = await withoutProject('founder-auth', async (db) => {
     const row = await db.maybeOne<{ id: number }>(
       'SELECT id FROM projects WHERE public_id = $1 AND deleted_at IS NULL',

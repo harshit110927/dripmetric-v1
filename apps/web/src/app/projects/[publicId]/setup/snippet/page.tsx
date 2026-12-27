@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import {
   generateSnippet,
   librariesFor,
@@ -7,6 +8,8 @@ import {
   type SnippetStep,
 } from '@dripmetric/engine';
 import { PAID_EVENT } from '@dripmetric/engine';
+import { Copyable } from '@/components/copy';
+import { Card } from '@/components/ui';
 import { withOwnedProject } from '@/lib/project-access';
 import { webEnv } from '@/lib/env';
 
@@ -21,6 +24,25 @@ import { webEnv } from '@/lib/env';
  * reloaded, whereas the real secret was readable exactly once at creation.
  */
 export const dynamic = 'force-dynamic';
+export const metadata = { title: 'Your tracking code' };
+
+/** The stack names a founder would recognise, rather than our slugs. */
+const STACK_NAMES: Record<SnippetStack, string> = {
+  'next-app-router': 'Next.js (App Router)',
+  'node-express': 'Node + Express',
+  'python-django': 'Python + Django',
+  'python-flask': 'Python + Flask',
+  'ruby-rails': 'Ruby on Rails',
+  'php-laravel': 'PHP + Laravel',
+  'go-net-http': 'Go (net/http)',
+  'plain-http': 'Anything else (plain HTTP)',
+};
+
+const LIBRARY_NAMES: Record<SnippetLibrary, string> = {
+  dripmetric: 'Our own package (dripmetric)',
+  segment: "Segment's library, pointed at us",
+  http: 'No dependency, plain HTTP',
+};
 
 export default async function SnippetPage({
   params,
@@ -111,96 +133,90 @@ export default async function SnippetPage({
   });
 
   return (
-    <main style={{ maxWidth: 860, margin: '0 auto', padding: '32px 16px' }}>
-      <h1 style={{ margin: '0 0 4px', fontSize: 22 }}>Your tracking code</h1>
-      <p style={{ margin: '0 0 20px', color: '#6b7280', fontSize: 14 }}>
-        Pick your stack. The prompt below is written to be pasted into an AI coding agent — it
-        carries your own funnel steps and the exact event names.
+    <>
+      <p className="crumb">
+        <Link href={`/projects/${publicId}/setup`}>Setup</Link> › Your tracking code
       </p>
+      <div className="page-head">
+        <h1>Your tracking code</h1>
+        <p className="lede">
+          Pick your stack. The prompt below is written to be pasted into an AI coding agent — it
+          carries your own funnel steps and the exact event names.
+        </p>
+      </div>
 
-      <form style={{ display: 'flex', gap: 10, marginBottom: 20, flexWrap: 'wrap' }}>
-        <label style={{ fontSize: 13 }}>
-          Stack{' '}
-          <select name="stack" defaultValue={stack} style={{ padding: 4 }}>
+      {/* A plain GET form: the page is server-rendered per stack, so it works with
+          JavaScript off and every combination has its own address to share. */}
+      <form className="card picker">
+        <div className="field field--short">
+          <label htmlFor="stack">Your stack</label>
+          <select id="stack" name="stack" defaultValue={stack}>
             {SNIPPET_STACKS.map((option) => (
               <option key={option} value={option}>
-                {option}
+                {STACK_NAMES[option]}
               </option>
             ))}
           </select>
-        </label>
-        <label style={{ fontSize: 13 }}>
-          Library{' '}
-          <select name="library" defaultValue={library} style={{ padding: 4 }}>
+        </div>
+        <div className="field field--short">
+          <label htmlFor="library">How to send</label>
+          <select id="library" name="library" defaultValue={library}>
             {allowed.map((option) => (
               <option key={option} value={option}>
-                {option}
+                {LIBRARY_NAMES[option]}
               </option>
             ))}
           </select>
-        </label>
-        <button type="submit" style={{ padding: '4px 12px' }}>
-          Show
-        </button>
+        </div>
+        <div className="actions">
+          <button type="submit">Show the code</button>
+        </div>
       </form>
 
       {steps.length === 0 && (
-        <p
-          style={{
-            background: '#fff8e1',
-            padding: '10px 12px',
-            borderRadius: 8,
-            fontSize: 14,
-          }}
-        >
-          You have not confirmed your funnel yet, so this uses the default event names. Confirm your
-          steps first and this page will use your own labels.
+        <p className="notice notice--warn">
+          You have not confirmed your funnel yet, so this uses the default event names.{' '}
+          <Link href={`/projects/${publicId}/setup#facts`}>Confirm your steps</Link> and this page
+          will use your own labels.
         </p>
       )}
 
       {generated.notes.length > 0 && (
-        <ul style={{ fontSize: 13, color: '#6b7280', paddingLeft: 18 }}>
+        <ul className="plain-list note">
           {generated.notes.map((note) => (
-            <li key={note} style={{ marginBottom: 4 }}>
-              {note}
-            </li>
+            <li key={note}>{note}</li>
           ))}
         </ul>
       )}
 
       {generated.install !== null && (
-        <>
-          <h2 style={{ fontSize: 15, marginBottom: 4 }}>Install</h2>
-          <pre style={codeStyle}>{generated.install}</pre>
-        </>
+        <section>
+          <h2>Install</h2>
+          <Card>
+            <Copyable text={generated.install} what="the command" />
+          </Card>
+        </section>
       )}
 
-      <h2 style={{ fontSize: 15, marginBottom: 4 }}>The prompt</h2>
-      <p style={{ margin: '0 0 6px', fontSize: 13, color: '#6b7280' }}>
-        Paste this whole thing into your coding agent.
-      </p>
-      <pre style={codeStyle}>{generated.prompt}</pre>
+      <section>
+        <h2>The prompt</h2>
+        <Card aside="Paste this whole thing into your coding agent">
+          <Copyable text={generated.prompt} what="the prompt" scroll />
+        </Card>
+      </section>
 
-      <h2 style={{ fontSize: 15, marginBottom: 4 }}>Or the code on its own</h2>
-      <pre style={codeStyle}>{generated.code}</pre>
+      <section>
+        <h2>Or the code on its own</h2>
+        <Card>
+          <Copyable text={generated.code} what="the code" scroll />
+        </Card>
+      </section>
 
-      <p style={{ fontSize: 13, color: '#6b7280' }}>
+      <p className="note measure">
         Your secret key is shown as <code>YOUR_SECRET_KEY</code> on purpose: it was readable once,
         when the project was made. Put it in an environment variable. If you have lost it, rotate it
-        in settings.
+        in <Link href={`/projects/${publicId}/settings`}>settings</Link>.
       </p>
-    </main>
+    </>
   );
 }
-
-const codeStyle = {
-  background: '#1f2430',
-  color: '#e6e8ee',
-  padding: '12px 14px',
-  borderRadius: 8,
-  fontSize: 12.5,
-  lineHeight: 1.5,
-  overflowX: 'auto' as const,
-  whiteSpace: 'pre-wrap' as const,
-  marginTop: 0,
-};

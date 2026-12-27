@@ -96,6 +96,22 @@ export async function inbox(db: ScopedDb): Promise<DictionaryEntry[]> {
   return withProperties(db, rows);
 }
 
+/**
+ * How many names are waiting, for the badge on the Inbox tab.
+ *
+ * A count, not `inbox(db).length`: the tab row is rendered on every screen of the
+ * project, and `inbox` reads every name's properties to build its cards.
+ */
+export async function inboxCount(db: ScopedDb): Promise<number> {
+  const row = await db.one<{ waiting: string }>(
+    `SELECT count(*)::text AS waiting
+       FROM event_names
+      WHERE project_id = $1 AND status IN ('unmapped', 'suggested')`,
+    [db.projectId],
+  );
+  return Number(row.waiting);
+}
+
 async function withProperties(db: ScopedDb, rows: NameRow[]): Promise<DictionaryEntry[]> {
   if (rows.length === 0) return [];
 

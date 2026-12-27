@@ -31,19 +31,23 @@ export function LoginForm() {
 
   return (
     <form action={action} className="card">
-      <label htmlFor="email">Your email address</label>
-      <input
-        id="email"
-        name="email"
-        type="email"
-        required
-        autoComplete="email"
-        placeholder="you@example.com"
-      />
-      <button type="submit" disabled={pending}>
-        {pending ? 'Sending…' : 'Email me a link'}
-      </button>
-      {state.status === 'error' ? <p className="warn">{state.message}</p> : null}
+      <div className="field">
+        <label htmlFor="email">Your email address</label>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          required
+          autoComplete="email"
+          placeholder="you@example.com"
+        />
+      </div>
+      <div className="actions">
+        <button type="submit" disabled={pending}>
+          {pending ? 'Sending…' : 'Email me a link'}
+        </button>
+      </div>
+      {state.status === 'error' ? <p className="notice notice--leak">{state.message}</p> : null}
     </form>
   );
 }

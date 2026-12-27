@@ -367,6 +367,11 @@ async function main() {
       ['16-datafast', 'datafast'],
       // M17: who is on the project.
       ['17-people', 'people'],
+      // M27: the three screens that had no link anywhere in the app until the tab
+      // row existed. A screen nobody can reach is a screen nobody checks.
+      ['18-alerts', 'alerts'],
+      ['19-audit', 'audit'],
+      ['24-tracking-code', 'setup/snippet'],
     ]) {
       await page.goto(`${BASE}/projects/${free.publicId}/${path}`, { waitUntil: 'networkidle' });
       const html = await page.content();

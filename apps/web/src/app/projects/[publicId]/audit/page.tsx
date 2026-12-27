@@ -1,3 +1,5 @@
+import Link from 'next/link';
+import { Empty, TableWrap } from '@/components/ui';
 import { withOwnedProject } from '@/lib/project-access';
 
 /**
@@ -13,6 +15,7 @@ import { withOwnedProject } from '@/lib/project-access';
  * the masking gate is about the people a founder tracks, not about the founder.
  */
 export const dynamic = 'force-dynamic';
+export const metadata = { title: 'Audit log' };
 
 interface Entry {
   id: string;
@@ -55,46 +58,59 @@ export default async function AuditPage({ params }: { params: Promise<{ publicId
   });
 
   return (
-    <main style={{ maxWidth: 820, margin: '0 auto', padding: '32px 16px' }}>
-      <h1 style={{ margin: '0 0 4px', fontSize: 22 }}>Audit log</h1>
-      <p style={{ margin: '0 0 20px', color: '#6b7280', fontSize: 14 }}>
-        Settings changes, key events, reveals and deletions. The most recent 200.
+    <>
+      <p className="crumb">
+        <Link href={`/projects/${publicId}/settings`}>Settings</Link> › Audit log
       </p>
+      <div className="page-head">
+        <h1>Audit log</h1>
+        <p className="lede">
+          Settings changes, key events, reveals and deletions. The most recent 200, newest first.
+        </p>
+      </div>
 
-      {entries.length === 0 && <p style={{ color: '#6b7280' }}>Nothing recorded yet.</p>}
+      {entries.length === 0 ? (
+        <div className="card">
+          <Empty>Nothing recorded yet.</Empty>
+        </div>
+      ) : (
+        <div className="card">
+          <TableWrap label="What was done to this project">
+            <table>
+              <thead>
+                <tr>
+                  <th>When</th>
+                  <th>Action</th>
+                  <th>Subject</th>
+                  <th>Who</th>
+                </tr>
+              </thead>
+              <tbody>
+                {entries.map((entry) => (
+                  <tr key={entry.id}>
+                    {/*
+                      The full timestamp, deliberately.
 
-      <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13 }}>
-        <thead>
-          <tr style={{ textAlign: 'left', color: '#6b7280' }}>
-            <th style={{ padding: '6px 8px' }}>When</th>
-            <th style={{ padding: '6px 8px' }}>Action</th>
-            <th style={{ padding: '6px 8px' }}>Subject</th>
-            <th style={{ padding: '6px 8px' }}>Who</th>
-          </tr>
-        </thead>
-        <tbody>
-          {entries.map((entry) => (
-            <tr key={entry.id} style={{ borderTop: '1px solid #eceef2' }}>
-              {/*
-                The full timestamp, deliberately.
-
-                Coarse times exist so a MASKED alert cannot be matched against the
-                founder's logs. This table is the opposite job: it is the record of
-                what was done to the project, and a record with "this week" in it
-                would be useless for answering when something changed.
-              */}
-              <td style={{ padding: '6px 8px', whiteSpace: 'nowrap' }}>
-                {entry.at.toISOString().replace('T', ' ').slice(0, 19)}
-              </td>
-              <td style={{ padding: '6px 8px' }}>
-                <code>{entry.action}</code>
-              </td>
-              <td style={{ padding: '6px 8px' }}>{entry.subject ?? '—'}</td>
-              <td style={{ padding: '6px 8px' }}>{entry.actor ?? 'system'}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </main>
+                      Coarse times exist so a MASKED alert cannot be matched against the
+                      founder's logs. This table is the opposite job: it is the record of
+                      what was done to the project, and a record with "this week" in it
+                      would be useless for answering when something changed.
+                    */}
+                    <td className="cell-when note">
+                      {entry.at.toISOString().replace('T', ' ').slice(0, 19)}
+                    </td>
+                    <td>
+                      <code>{entry.action}</code>
+                    </td>
+                    <td>{entry.subject ?? '—'}</td>
+                    <td className="note">{entry.actor ?? 'system'}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </TableWrap>
+        </div>
+      )}
+    </>
   );
 }

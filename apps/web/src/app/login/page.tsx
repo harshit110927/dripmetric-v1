@@ -1,6 +1,8 @@
+import { BrandMark } from '@/components/brand';
 import { LoginForm } from './login-form';
 
 export const dynamic = 'force-dynamic';
+export const metadata = { title: 'Sign in' };
 
 /** What went wrong with a link, in the founder's words rather than ours. */
 const PROBLEMS: Record<string, string> = {
@@ -18,11 +20,14 @@ export default async function LoginPage({
   const message = problem ? PROBLEMS[problem] : undefined;
 
   return (
-    <>
+    <main id="main" className="page page--narrow">
+      <div className="signin-mark">
+        <BrandMark className="signin-mark__svg" />
+      </div>
       <h1>Sign in to Dripmetric</h1>
       <p className="lede">No password. We email you a link that works once.</p>
-      {message ? <p className="warn">{message}</p> : null}
+      {message ? <p className="notice notice--warn">{message}</p> : null}
       <LoginForm />
-    </>
+    </main>
   );
 }

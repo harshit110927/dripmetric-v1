@@ -1,6 +1,7 @@
 import { randomBytes } from 'node:crypto';
 import { decryptText, encrypt } from './crypto.js';
 import type { ScopedDb, UnscopedDb } from './scope.js';
+import { looksLikeUuid } from './uuid.js';
 
 /**
  * The no-code source feeds (brief §5, M12).
@@ -158,15 +159,10 @@ export async function liveSourceSecret(
   kind: SourceKind,
 ): Promise<ResolvedSource | null> {
   /*
-   * A uuid cast that cannot throw.
-   *
-   * `public_id = $1` against a non-uuid string raises `invalid input syntax for type
-   * uuid`, which would turn a probe for `/v1/sources/segment/haxx` into a 500. The
-   * regex check keeps it a clean 401.
+   * A uuid cast that cannot throw: a probe for `/v1/sources/segment/haxx` is a clean
+   * 401, not a 500 from `invalid input syntax for type uuid` (uuid.ts).
    */
-  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(publicId)) {
-    return null;
-  }
+  if (!looksLikeUuid(publicId)) return null;
 
   const row = await db.maybeOne<{
     id: string;

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <style>
+    .bg { fill: #14171a; }
+    .bar { fill: #fbfaf6; }
+    .drop { fill: #d92d20; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #eceee9; }
+      .bar { fill: #0b0e11; }
+      .drop { fill: #ff6b5e; }
+    }
+  </style>
+  <rect class="bg" width="32" height="32" rx="7.5"/>
+  <rect class="bar" x="5.5" y="6.5" width="21" height="4.2" rx="2.1"/>
+  <rect class="bar" x="5.5" y="13.9" width="13.2" height="4.2" rx="2.1"/>
+  <rect class="bar" x="5.5" y="21.3" width="7.2" height="4.2" rx="2.1"/>
+  <path class="drop" d="M23.2 13.6c0 0-4.2 5-4.2 8.4a4.2 4.2 0 0 0 8.4 0c0-3.4-4.2-8.4-4.2-8.4z"/>
+</svg>

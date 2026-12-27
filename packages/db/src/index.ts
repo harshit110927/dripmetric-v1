@@ -28,6 +28,7 @@ export {
 } from './crypto.js';
 export type { Ciphertext } from './crypto.js';
 
+export * from './uuid.js';
 export * from './projects.js';
 export * from './dictionary.js';
 export * from './facts.js';

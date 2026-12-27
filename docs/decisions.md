@@ -2813,3 +2813,57 @@ Security, FAQ) to the far right and took "Join the waitlist" out of the bar. The
 form and the waitlist section carry the action. The links now show on phones too, smaller,
 so the bar is never just a logo; below 380px Security gives way, since the footer links it
 and all three no longer fit on one line. The last link's text ends on the page edge.
+
+## 2026-12-27 · M27 — the shell around the product
+
+The engine, the numbers and the words were finished. What a founder met was not: every
+page printed its own row of links in a sentence of prose, and three finished screens
+were in nobody's row. These are engineering defaults, recorded rather than asked
+(CLAUDE.md rule 6); nothing here changes what the product promises or what it costs.
+
+**One design system, not two.** The founder app now uses the landing page's tokens,
+components and fonts (`apps/site/src/app/globals.css` → `apps/web/src/app/globals.css`):
+warm paper `--bg` #fbfaf7, ink `--text` #121417, one ink action, red `--leak` #d92d20
+only ever for a drop, sage `--ok` for fine. Plain CSS with custom properties, no UI kit
+and no build step, because the site proved it is enough and a kit would be the first
+dependency a founder's page load pays for. Geist and Geist Mono (SIL OFL 1.1) are
+self-hosted through `next/font/local`, so the CSP keeps `font-src 'self'`.
+
+**Light only.** The site is light only (founder's call, 11 Dec); the app had a
+`prefers-color-scheme: dark` block that nobody had looked at. Two themes is two sets of
+contrast to prove for colours that carry meaning — red is a leak, green is fine — so the
+dark block is gone and `color-scheme: light` is declared.
+
+**A tab row, not prose links.** Seven tabs: Journey, Dashboard, Money audit, Inbox,
+Alerts, Setup, Settings. They scroll sideways on a phone rather than wrapping, so the
+row stays one line and the current tab keeps its place. Inbox and Alerts carry a count,
+read in the layout so the badge is right from wherever you are standing. This is what
+made the tracking-code page, the alert feed and the audit log reachable at all.
+
+**The keys and the snippet stay on Setup.** They used to be on `/projects/<id>`, which
+starts redirecting to the map as soon as the engine draws one — so the one thing a
+founder needs to plug the product in vanished the moment it half-worked. Setup is now
+three numbered steps and the keys are step one, for ever.
+
+**Colour is never the only signal.** Every leak figure is also a word, every "New" alert
+has a pill as well as a red edge, and a bar is `aria-hidden` because the number it draws
+is written beside it.
+
+**Phone layout: scroll the box, never the page.** A sideways scroll on the whole page is
+the one layout fault a founder cannot work around, so nothing may be wider than the
+screen. Wide tables (`.table-wrap > table`, floor 34rem) and the journey map
+(`.journey-map { max-width: none }` inside `.bleed__scroll`) scroll inside their own
+box instead of shrinking until a word breaks one letter per line; button labels wrap
+below 520px; card and section heads wrap rather than squeeze a heading into a column two
+words wide. Checked at 390×844 and 1440×900 by a script that fails on any overflow.
+
+**A mistyped project id is a 404, not a 500.** `public_id` is a `uuid` column, so
+comparing it with `does-not-exist` raises `invalid input syntax for type uuid`.
+`looksLikeUuid` (`packages/db/src/uuid.ts`) is checked first in `withProjectByPublicId`
+— the guard `liveSourceSecret` already had, now shared and tested.
+
+**`formatMoney` groups thousands.** `$2451.00` read as a mistake; it is `$2,451.00`.
+Done by hand rather than with `Intl`, because the engine takes money as minor units and
+a currency code and must give the same string on every machine.
+
+**Sign out.** `endSession()` had been there since M0 with nothing calling it.

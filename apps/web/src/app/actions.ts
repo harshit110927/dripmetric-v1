@@ -1,7 +1,8 @@
 'use server';
 
+import { redirect } from 'next/navigation';
 import { createProject, projectCreationAllowed } from '@dripmetric/db';
-import { currentUser } from '@/lib/auth';
+import { currentUser, endSession } from '@/lib/auth';
 import { liveProjectsAllowed } from '@/lib/env';
 
 /**
@@ -60,4 +61,16 @@ export async function createProjectAction(
     publicId: created.live.publicId,
     keys: created.keys.map((k) => ({ kind: k.kind, mode: k.mode, token: k.token })),
   };
+}
+
+/**
+ * Sign out.
+ *
+ * `endSession` has existed since M0 and nothing called it: there was no way to leave
+ * the app except by deleting a cookie by hand. It revokes the session row as well as
+ * dropping the cookie, so a copy of the cookie taken elsewhere stops working too.
+ */
+export async function signOutAction(): Promise<void> {
+  await endSession();
+  redirect('/login');
 }

@@ -9,8 +9,19 @@ import { useEffect, useState } from 'react';
  * polling forever is how a dashboard ends up as the reason someone's laptop fan is
  * on. It starts from the count the server rendered, so the badge is right before any
  * JavaScript runs and the poll only keeps it right.
+ *
+ * It lives in the tab row as well as on the feed itself, which is the whole point of
+ * a badge: a founder should see that something arrived without being on the page.
  */
-export function UnreadBadge({ publicId, initial }: { publicId: string; initial: number }) {
+export function UnreadBadge({
+  publicId,
+  initial,
+  className = 'badge',
+}: {
+  publicId: string;
+  initial: number;
+  className?: string;
+}) {
   const [unread, setUnread] = useState(initial);
 
   useEffect(() => {
@@ -31,11 +42,13 @@ export function UnreadBadge({ publicId, initial }: { publicId: string; initial: 
     };
 
     const timer = setInterval(() => void poll(), 30_000);
-    document.addEventListener('visibilitychange', () => void poll());
+    const onVisible = () => void poll();
+    document.addEventListener('visibilitychange', onVisible);
 
     return () => {
       cancelled = true;
       clearInterval(timer);
+      document.removeEventListener('visibilitychange', onVisible);
     };
   }, [publicId]);
 
@@ -43,18 +56,8 @@ export function UnreadBadge({ publicId, initial }: { publicId: string; initial: 
 
   return (
     <span
+      className={className}
       aria-label={`${unread} unread ${unread === 1 ? 'alert' : 'alerts'}`}
-      style={{
-        display: 'inline-block',
-        minWidth: 20,
-        padding: '1px 6px',
-        borderRadius: 10,
-        background: '#d9433f',
-        color: '#fff',
-        fontSize: 12,
-        fontWeight: 600,
-        textAlign: 'center',
-      }}
     >
       {unread > 99 ? '99+' : unread}
     </span>

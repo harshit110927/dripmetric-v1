@@ -12,8 +12,23 @@
  */
 export function formatMoney(minorUnits: number, currency: string): string {
   const symbol = SYMBOLS[currency.toLowerCase()];
-  const major = (minorUnits / 100).toFixed(2);
+  const major = grouped((minorUnits / 100).toFixed(2));
   return symbol === undefined ? `${major} ${currency.toUpperCase()}` : `${symbol}${major}`;
+}
+
+/**
+ * Thousands separators, by hand for the same reason the symbols are.
+ *
+ * A dashboard figure of "$6327.00" is read twice before it is understood, and the
+ * money on these screens is routinely in the thousands. The separator is a comma
+ * because the rest of this format is en-US and mixing conventions inside one string
+ * would be worse than either convention.
+ */
+function grouped(major: string): string {
+  const negative = major.startsWith('-');
+  const [whole = '0', cents = '00'] = (negative ? major.slice(1) : major).split('.');
+  const withCommas = whole.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  return `${negative ? '-' : ''}${withCommas}.${cents}`;
 }
 
 /**

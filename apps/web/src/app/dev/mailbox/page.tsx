@@ -13,7 +13,7 @@ export default function MailboxPage() {
   const messages = mailbox();
 
   return (
-    <>
+    <main id="main" className="page">
       <h1>Dev mailbox</h1>
       <p className="lede">
         Email we would have sent. This page exists only because no email provider is configured.
@@ -27,10 +27,10 @@ export default function MailboxPage() {
               {m.sentAt.toISOString()} — to {m.to}
             </p>
             <strong>{m.subject}</strong>
-            <pre style={{ whiteSpace: 'pre-wrap', fontSize: '.86rem' }}>{m.text}</pre>
+            <pre className="code-block">{m.text}</pre>
           </div>
         ))
       )}
-    </>
+    </main>
   );
 }

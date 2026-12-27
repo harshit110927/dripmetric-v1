@@ -777,3 +777,33 @@ accounts, written by the worker at a fixed interval. The M13 shadow copy is remo
       counters moved on, every count compared, then newer migrations (tested)
 - [x] `pnpm check:prod-env` refuses a backup on the primary itself, on this machine,
       unverified, or A and B being the same database
+
+### M27 · The app a founder can actually use — `[x]`
+
+The product was complete; the shell around it was not. Three finished screens were
+linked from nowhere, there was no way to sign out, and the keys and the snippet
+disappeared from the UI the moment the map was drawn.
+
+- [x] one app shell on every signed-in screen: mark, project switcher, who you are and
+      sign out, with a tab row under it — Journey, Dashboard, Money audit, Inbox,
+      Alerts, Setup, Settings — so every place is one press from every other, and the
+      current tab is marked (`aria-current`)
+- [x] the tracking-code generator, the alert feed and the audit log are reachable
+      without typing a URL; Inbox and Alerts carry a count
+- [x] `/projects/<id>` is a sign-post: to the map when the engine has drawn one, else
+      to Setup. The keys and the snippet live on Setup for good, not until first event
+- [x] Setup is three steps — connect your product, confirm five facts, what we are
+      getting — with the five facts as a count and pips, not a wall
+- [x] Settings reads the `?integration=` outcome the chat-app callback redirects with,
+      and offers Install Slack / Install Discord: choosing a channel and having no way
+      to install one was a dead end
+- [x] the founder app uses the site's design system (warm paper, one ink action, red
+      only for a drop) and the site's two fonts, self-hosted; light only
+- [x] `signOutAction` — `endSession()` had existed since M0 with nothing calling it
+- [x] the dashboard is half its old height: long people lists fold behind "Show the
+      other N", and a change's result is written in words, not `JSON.stringify`
+- [x] it works on a phone: nothing overflows sideways at 390px, wide tables and the
+      map scroll inside their own box, and heads wrap rather than squeeze
+- [x] a project id that is not a uuid reads as "there is nothing here", not a 500
+- [x] `pnpm screens` also captures the alert feed, the audit log and the tracking code,
+      and scans all three for an identity on the free plan

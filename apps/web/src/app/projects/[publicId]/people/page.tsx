@@ -1,9 +1,11 @@
 import Link from 'next/link';
 import { listMembers, pendingInvites, roleOf } from '@dripmetric/db';
+import { Card, TableWrap } from '@/components/ui';
 import { withOwnedProject } from '@/lib/project-access';
 import { cancelInviteAction, inviteAction, removeAction } from './actions';
 
 export const dynamic = 'force-dynamic';
+export const metadata = { title: 'People' };
 
 /**
  * People on this project. The owner sees the invite and remove controls; a member
@@ -45,74 +47,98 @@ export default async function PeoplePage({
 
   return (
     <>
-      <h1>People · {view.project.name}</h1>
-      <p className="lede">
-        <Link href={`/projects/${publicId}/settings`}>Back to settings</Link>
+      <p className="crumb">
+        <Link href={`/projects/${publicId}/settings`}>Settings</Link> › People
       </p>
-      {notice && <p className="note">{NOTICES[notice]}</p>}
-      {refused && <p className="warn">{refused}</p>}
+      <div className="page-head">
+        <h1>People</h1>
+        <p className="lede">Who can see {view.project.name}, and who has been invited.</p>
+      </div>
 
-      <h2>Who can see this project</h2>
-      <table>
-        <tbody>
-          {view.members.map((member) => (
-            <tr key={member.userId}>
-              <td>{member.email}</td>
-              <td>{member.role === 'owner' ? 'Owner' : 'Member'}</td>
-              <td>
-                {isOwner && member.userId !== view.me && (
-                  <form action={removeAction}>
-                    <input type="hidden" name="publicId" value={publicId} />
-                    <input type="hidden" name="userId" value={member.userId} />
-                    <button type="submit" className="secondary">
-                      Remove
-                    </button>
-                  </form>
-                )}
-              </td>
-            </tr>
-          ))}
-          {view.invites.map((invite) => (
-            <tr key={invite.id}>
-              <td>{invite.email}</td>
-              <td>Invited as {invite.role}</td>
-              <td className="note">
-                until {invite.expiresAt.toISOString().slice(0, 10)}
-                {isOwner && (
-                  <form action={cancelInviteAction}>
-                    <input type="hidden" name="publicId" value={publicId} />
-                    <input type="hidden" name="inviteId" value={invite.id} />
-                    <button type="submit" className="secondary">
-                      Cancel
-                    </button>
-                  </form>
-                )}
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      <p className="note">
-        The owner decides who is here and can remove anyone, including whoever set the project up.
-        Inviting someone as owner hands the project over to them, and cancels every other open
-        invitation: the new owner decides who else to invite.
-      </p>
+      {notice && <p className="notice notice--ok">{NOTICES[notice]}</p>}
+      {refused && <p className="notice notice--warn">{refused}</p>}
+
+      <div className="card">
+        <TableWrap label="Members and invitations">
+          <table>
+            <tbody>
+              {view.members.map((member) => (
+                <tr key={member.userId}>
+                  <td className="row-head">{member.email}</td>
+                  <td>
+                    <span className="pill pill--quiet">
+                      {member.role === 'owner' ? 'Owner' : 'Member'}
+                    </span>
+                  </td>
+                  <td className="cell-num">
+                    {isOwner && member.userId !== view.me && (
+                      <form action={removeAction}>
+                        <input type="hidden" name="publicId" value={publicId} />
+                        <input type="hidden" name="userId" value={member.userId} />
+                        <button type="submit" className="secondary btn--sm">
+                          Remove
+                        </button>
+                      </form>
+                    )}
+                  </td>
+                </tr>
+              ))}
+              {view.invites.map((invite) => (
+                <tr key={invite.id}>
+                  <td className="row-head">{invite.email}</td>
+                  <td>
+                    <span className="pill pill--soon">Invited as {invite.role}</span>
+                    <br />
+                    <span className="note">
+                      until {invite.expiresAt.toISOString().slice(0, 10)}
+                    </span>
+                  </td>
+                  <td className="cell-num">
+                    {isOwner && (
+                      <form action={cancelInviteAction}>
+                        <input type="hidden" name="publicId" value={publicId} />
+                        <input type="hidden" name="inviteId" value={invite.id} />
+                        <button type="submit" className="secondary btn--sm">
+                          Cancel
+                        </button>
+                      </form>
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </TableWrap>
+        <p className="note measure">
+          The owner decides who is here and can remove anyone, including whoever set the project up.
+          Inviting someone as owner hands the project over to them, and cancels every other open
+          invitation: the new owner decides who else to invite.
+        </p>
+      </div>
 
       {isOwner && (
-        <div className="card">
+        <section>
           <h2>Invite someone</h2>
-          <form action={inviteAction}>
-            <input type="hidden" name="publicId" value={publicId} />
-            <label htmlFor="email">Their email</label>
-            <input id="email" name="email" type="email" required autoComplete="off" />
-            <label htmlFor="role">As</label>
-            <select id="role" name="role" defaultValue="member">
-              <option value="member">Member: sees everything, can do the work</option>
-              <option value="owner">Owner: hand the project over to them</option>
-            </select>
-            <button type="submit">Send the invitation</button>
-          </form>
-        </div>
+          <Card>
+            <form action={inviteAction}>
+              <input type="hidden" name="publicId" value={publicId} />
+              <div className="field">
+                <label htmlFor="email">Their email</label>
+                <input id="email" name="email" type="email" required autoComplete="off" />
+              </div>
+              <div className="field">
+                <label htmlFor="role">As</label>
+                <select id="role" name="role" defaultValue="member">
+                  <option value="member">Member: sees everything, can do the work</option>
+                  <option value="owner">Owner: hand the project over to them</option>
+                </select>
+              </div>
+              <div className="actions">
+                <button type="submit">Send the invitation</button>
+              </div>
+            </form>
+          </Card>
+        </section>
       )}
     </>
   );
