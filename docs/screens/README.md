@@ -1,6 +1,6 @@
 # Dashboard screenshots and the masking scan
 
-Generated 2026-12-11T06:43:42.449Z by `pnpm screens`.
+Generated 2026-12-27T11:45:25.977Z by `pnpm screens`.
 
 The data is simulated (CLAUDE.md rule 7). The seeded person used for the scan is
 `Seeded Scanperson` <seeded.person@scan-example.test>, id `usr_SEEDED_EXTERNAL_ID_42`.

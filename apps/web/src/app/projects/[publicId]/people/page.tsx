@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { listMembers, pendingInvites, roleOf } from '@dripmetric/db';
 import { withOwnedProject } from '@/lib/project-access';
+import { PageHead, Scroll } from '@/ui/kit';
 import { cancelInviteAction, inviteAction, removeAction } from './actions';
 
 export const dynamic = 'force-dynamic';
@@ -45,53 +46,60 @@ export default async function PeoplePage({
 
   return (
     <>
-      <h1>People · {view.project.name}</h1>
-      <p className="lede">
-        <Link href={`/projects/${publicId}/settings`}>Back to settings</Link>
-      </p>
+      <PageHead
+        title="People on this project"
+        lede="Who can sign in and see this project's numbers."
+        actions={
+          <Link className="button secondary" href={`/projects/${publicId}/settings`}>
+            Back to settings
+          </Link>
+        }
+      />
       {notice && <p className="note">{NOTICES[notice]}</p>}
       {refused && <p className="warn">{refused}</p>}
 
       <h2>Who can see this project</h2>
-      <table>
-        <tbody>
-          {view.members.map((member) => (
-            <tr key={member.userId}>
-              <td>{member.email}</td>
-              <td>{member.role === 'owner' ? 'Owner' : 'Member'}</td>
-              <td>
-                {isOwner && member.userId !== view.me && (
-                  <form action={removeAction}>
-                    <input type="hidden" name="publicId" value={publicId} />
-                    <input type="hidden" name="userId" value={member.userId} />
-                    <button type="submit" className="secondary">
-                      Remove
-                    </button>
-                  </form>
-                )}
-              </td>
-            </tr>
-          ))}
-          {view.invites.map((invite) => (
-            <tr key={invite.id}>
-              <td>{invite.email}</td>
-              <td>Invited as {invite.role}</td>
-              <td className="note">
-                until {invite.expiresAt.toISOString().slice(0, 10)}
-                {isOwner && (
-                  <form action={cancelInviteAction}>
-                    <input type="hidden" name="publicId" value={publicId} />
-                    <input type="hidden" name="inviteId" value={invite.id} />
-                    <button type="submit" className="secondary">
-                      Cancel
-                    </button>
-                  </form>
-                )}
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      <Scroll>
+        <table>
+          <tbody>
+            {view.members.map((member) => (
+              <tr key={member.userId}>
+                <td>{member.email}</td>
+                <td>{member.role === 'owner' ? 'Owner' : 'Member'}</td>
+                <td>
+                  {isOwner && member.userId !== view.me && (
+                    <form action={removeAction}>
+                      <input type="hidden" name="publicId" value={publicId} />
+                      <input type="hidden" name="userId" value={member.userId} />
+                      <button type="submit" className="secondary">
+                        Remove
+                      </button>
+                    </form>
+                  )}
+                </td>
+              </tr>
+            ))}
+            {view.invites.map((invite) => (
+              <tr key={invite.id}>
+                <td>{invite.email}</td>
+                <td>Invited as {invite.role}</td>
+                <td className="note">
+                  until {invite.expiresAt.toISOString().slice(0, 10)}
+                  {isOwner && (
+                    <form action={cancelInviteAction}>
+                      <input type="hidden" name="publicId" value={publicId} />
+                      <input type="hidden" name="inviteId" value={invite.id} />
+                      <button type="submit" className="secondary">
+                        Cancel
+                      </button>
+                    </form>
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </Scroll>
       <p className="note">
         The owner decides who is here and can remove anyone, including whoever set the project up.
         Inviting someone as owner hands the project over to them, and cancels every other open

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { entitlements, listChanges, revealAllowanceNote, revealState } from '@dripmetric/db';
 import { withOwnedProject } from '@/lib/project-access';
+import { PageHead } from '@/ui/kit';
 import { markChangeAction, saveSettingsAction, unfreezeAction } from '../actions';
 
 export const dynamic = 'force-dynamic';
@@ -34,10 +35,15 @@ export default async function SettingsPage({
 
   return (
     <>
-      <h1>Settings</h1>
-      <p className="lede">
-        <Link href={`/projects/${publicId}/dashboard`}>Back to the dashboard</Link>
-      </p>
+      <PageHead
+        title="Settings"
+        lede="Every field here changes a number somewhere, and says which one."
+        actions={
+          <Link className="button secondary" href={`/projects/${publicId}/journey`}>
+            Back to the map
+          </Link>
+        }
+      />
 
       <form action={saveSettingsAction}>
         <input type="hidden" name="publicId" value={publicId} />

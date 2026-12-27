@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { dictionary, inbox, setupState, type DictionaryEntry } from '@dripmetric/db';
 import { CANONICAL_MEANINGS } from '@dripmetric/catalog';
 import { withOwnedProject } from '@/lib/project-access';
+import { PageHead, Scroll } from '@/ui/kit';
 import { suggestionsConfigured } from '@/lib/anthropic';
 import { confirmMappingAction, ignoreNameAction, suggestMappingsAction } from '../actions';
 
@@ -30,12 +31,19 @@ export default async function InboxPage({ params }: { params: Promise<{ publicId
 
   return (
     <>
-      <h1>Inbox</h1>
-      <p className="lede">
-        {view.waiting.length === 0
-          ? 'Nothing is waiting. Every name you send has a meaning.'
-          : `${view.waiting.length} name${view.waiting.length === 1 ? '' : 's'} we do not understand yet. They are stored, and they count toward nothing until you map them.`}
-      </p>
+      <PageHead
+        title="Events"
+        lede={
+          view.waiting.length === 0
+            ? 'Every name you send has a meaning. Nothing is waiting.'
+            : `${view.waiting.length} name${view.waiting.length === 1 ? '' : 's'} we do not understand yet. They are stored, and they count toward nothing until you say what they mean.`
+        }
+        actions={
+          <Link className="button secondary" href={`/projects/${publicId}/install`}>
+            Install
+          </Link>
+        }
+      />
 
       {view.waiting.length > 0 && (
         <div className="card">
@@ -76,32 +84,34 @@ export default async function InboxPage({ params }: { params: Promise<{ publicId
         <p className="note">Nothing mapped yet.</p>
       ) : (
         <div className="card">
-          <table>
-            <thead>
-              <tr>
-                <th>Your name</th>
-                <th>Means</th>
-                <th>Events</th>
-              </tr>
-            </thead>
-            <tbody>
-              {decided.map((entry) => (
-                <tr key={entry.rawName}>
-                  <td>
-                    <code>{entry.rawName}</code>
-                  </td>
-                  <td>
-                    {entry.status === 'ignored' ? (
-                      <span className="note">ignored</span>
-                    ) : (
-                      (entry.canonical ?? <span className="note">nothing</span>)
-                    )}
-                  </td>
-                  <td>{entry.eventCount}</td>
+          <Scroll>
+            <table>
+              <thead>
+                <tr>
+                  <th>Your name</th>
+                  <th>Means</th>
+                  <th>Events</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {decided.map((entry) => (
+                  <tr key={entry.rawName}>
+                    <td>
+                      <code>{entry.rawName}</code>
+                    </td>
+                    <td>
+                      {entry.status === 'ignored' ? (
+                        <span className="note">ignored</span>
+                      ) : (
+                        (entry.canonical ?? <span className="note">nothing</span>)
+                      )}
+                    </td>
+                    <td>{entry.eventCount}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </Scroll>
           <p className="note">
             Changing one of these rebuilds your history, so your numbers stay in one piece.
           </p>

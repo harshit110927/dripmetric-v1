@@ -32,3 +32,6 @@ waitlist-export-*.csv
 # The database's CA certificate (docs/publishing.md). Public, but it belongs to your setup.
 supabase-ca.crt
 engine/target/
+
+# The script-tag SDK, copied in by scripts/copy-sdk.mjs on every web build.
+apps/web/public/dripmetric.js

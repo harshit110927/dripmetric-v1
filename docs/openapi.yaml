@@ -114,6 +114,46 @@ paths:
             application/json:
               schema: { $ref: '#/components/schemas/BatchResponse' }
 
+  /v1/settings:
+    get:
+      summary: The settings the browser SDK needs
+      description: |
+        The browser SDK asks for this once, as soon as consent allows sending, to
+        learn which of your paths are key pages (where it captures forms, rage clicks
+        and page speed) and which paths map to a meaning (where a page title may be
+        sent). Without it those captures stay off and page views still work.
+
+        The key travels in the `key` query parameter, not a header: an `Authorization`
+        header makes this a non-simple cross-origin request, and the browser would
+        then send a preflight before every call. The key is publishable and already
+        visible in your page source, and the reply holds only your own URL patterns.
+      operationId: getSettings
+      parameters:
+        - name: key
+          in: query
+          required: false
+          description: Your publishable key. May be sent as a bearer token instead.
+          schema: { type: string }
+      security:
+        - bearerAuth: []
+        - {}
+      responses:
+        '200':
+          description: Your key pages and URL rules.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ClientSettings' }
+        '401':
+          description: Missing, malformed, revoked, or origin-restricted key.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+    options:
+      summary: CORS preflight
+      operationId: settingsPreflight
+      responses:
+        '204': { description: Allowed. }
+
 components:
   securitySchemes:
     bearerAuth:
@@ -131,6 +171,18 @@ components:
         libraries send it.
 
   schemas:
+    ClientSettings:
+      type: object
+      required: [keyPages, rulePaths]
+      properties:
+        keyPages:
+          type: array
+          description: Paths where the SDK captures forms, rage clicks and page speed.
+          items: { type: string, example: '/pricing' }
+        rulePaths:
+          type: array
+          description: Paths that map to a meaning, so a page title may be sent.
+          items: { type: string, example: '/onboarding/step-*' }
     Batch:
       type: object
       required: [batch]

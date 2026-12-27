@@ -19,6 +19,8 @@ export default tseslint.config(
       '**/out/**',
       '**/coverage/**',
       '**/node_modules/**',
+      // Built by `scripts/copy-sdk.mjs` from packages/sdk, which lints its own source.
+      'apps/web/public/dripmetric.js',
     ],
   },
   js.configs.recommended,

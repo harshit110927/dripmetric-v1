@@ -10,6 +10,7 @@ import {
 } from '@dripmetric/engine';
 import { loadAuditReadiness, loadMoneyAuditFacts } from '@dripmetric/ingest';
 import { withOwnedProject } from '@/lib/project-access';
+import { PageHead, Scroll } from '@/ui/kit';
 import { webEnv } from '@/lib/env';
 
 export const dynamic = 'force-dynamic';
@@ -53,44 +54,46 @@ function Window({ audit }: { audit: MoneyAudit }) {
         )}
       </div>
       {audit.lines.length > 0 && (
-        <table>
-          <thead>
-            <tr>
-              <th>What happened</th>
-              <th>People</th>
-              <th>Money</th>
-              <th>How it is counted</th>
-            </tr>
-          </thead>
-          <tbody>
-            {audit.lines.map((line) => (
-              <tr key={line.key}>
-                <td>
-                  {line.label}
-                  {line.kind === 'returned' && <span className="note"> (money returned)</span>}
-                  {line.topReasons.length > 0 && (
-                    <div className="note">
-                      Why:{' '}
-                      {line.topReasons
-                        .map((r) => `${r.reason.replace(/_/g, ' ')} (${r.people})`)
-                        .join(', ')}
-                    </div>
-                  )}
-                </td>
-                <td>
-                  {line.people}
-                  {line.confidence === 'few' && (
-                    <div className="note">
-                      Fewer than {AUDIT_PATTERN_MIN_PEOPLE}: worth knowing, not yet a pattern.
-                    </div>
-                  )}
-                </td>
-                <td>{totals(line)}</td>
-                <td className="note">{line.formula}</td>
+        <Scroll>
+          <table>
+            <thead>
+              <tr>
+                <th>What happened</th>
+                <th>People</th>
+                <th>Money</th>
+                <th>How it is counted</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {audit.lines.map((line) => (
+                <tr key={line.key}>
+                  <td>
+                    {line.label}
+                    {line.kind === 'returned' && <span className="note"> (money returned)</span>}
+                    {line.topReasons.length > 0 && (
+                      <div className="note">
+                        Why:{' '}
+                        {line.topReasons
+                          .map((r) => `${r.reason.replace(/_/g, ' ')} (${r.people})`)
+                          .join(', ')}
+                      </div>
+                    )}
+                  </td>
+                  <td>
+                    {line.people}
+                    {line.confidence === 'few' && (
+                      <div className="note">
+                        Fewer than {AUDIT_PATTERN_MIN_PEOPLE}: worth knowing, not yet a pattern.
+                      </div>
+                    )}
+                  </td>
+                  <td>{totals(line)}</td>
+                  <td className="note">{line.formula}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </Scroll>
       )}
     </section>
   );
@@ -143,19 +146,30 @@ export default async function MoneyAuditPage({
           Simulated data. These numbers come from the simulator, not from real customers.
         </p>
       )}
-      <h1>Money audit · {view.project.name}</h1>
-      <p className="lede">
-        Where money was lost between someone deciding to pay and the payment landing, with how every
-        figure is counted. As of {view.readiness.asOf.toISOString().slice(0, 10)}.{' '}
-        <Link href={`/projects/${publicId}/dashboard`}>Back to the dashboard</Link>
-      </p>
+      <PageHead
+        title="Money audit"
+        lede={
+          <>
+            Where money was lost between someone deciding to pay and the payment landing, with how
+            every figure is counted. As of {view.readiness.asOf.toISOString().slice(0, 10)}.
+          </>
+        }
+        actions={
+          <Link className="button secondary" href={`/projects/${publicId}/journey`}>
+            Back to the map
+          </Link>
+        }
+      />
 
       <h2>Is there enough to go on?</h2>
       <div className="card">
-        <ul>
+        <ul className="plain">
           {view.readiness.checks.map((check) => (
             <li key={check.key}>
-              {check.ok ? '✓' : '○'} {check.says}
+              <span className={check.ok ? 'h-good' : 'h-unknown'} aria-hidden="true">
+                {check.ok ? '✓' : '○'}
+              </span>{' '}
+              {check.says}
             </li>
           ))}
         </ul>

@@ -777,3 +777,53 @@ accounts, written by the worker at a fixed interval. The M13 shadow copy is remo
       counters moved on, every count compared, then newer migrations (tested)
 - [x] `pnpm check:prod-env` refuses a backup on the primary itself, on this machine,
       unverified, or A and B being the same database
+
+### M27 · Plug it in, and read it at a glance — `[x]`
+
+Not in the brief's list. The founder asked for the whole product as something to plug
+into their own SaaS and use, with a design a person can decode without a tutorial. So
+this milestone is the two things that were still missing: a way in, and a way to read it.
+
+**A way in.**
+
+- [x] **Install** is now the project's first screen until the map exists (`/install`).
+      It shows where you are as five steps that tick themselves off — project created,
+      first event, your own step names, a payment event, map drawn — then your keys to
+      copy, a one-line `curl` proof, the script tag, and a snippet for your stack
+- [x] `/dripmetric.js`: the SDK's script-tag build is served by the app itself
+      (`scripts/copy-sdk.mjs` copies it into `public/` on dev and build), so a founder
+      with a `<head>` and no build step is three lines from their first event
+- [x] the install page watches for that event while you work (`FirstEvent`, polling every
+      three seconds, paused with the tab) and names the events it can see, because
+      "we can see Signed Up" is the only answer that proves key, host and call at once
+- [x] a key that was used with nothing stored now says so, instead of waiting for ever:
+      filtered as a crawler, on the internal list, or still waiting for consent
+      (`firstEventState.keyUsedAt`)
+- [x] `GET /v1/settings` exists at last. The browser SDK has always asked for it to learn
+      which paths are key pages; nothing answered, so forms, rage clicks and page speed
+      were never captured on any install that was not on our own origin — which is every
+      real one. Proven in a real browser on another origin: Form Started, Dead Click,
+      Rage Click and Plan Selected arrive where only Page Viewed did before
+- [x] `pnpm demo`: one command builds a project full of simulated data, runs every
+      engine, and prints a sign-in link straight to the map. Every screen it fills is
+      labelled "Simulated data"; `pnpm demo --fresh` retires it and starts again
+
+**A way to read it.**
+
+- [x] one shell for every project screen: a top bar with the project switcher, seven
+      tabs (Journey, Details, Money, Alerts, Events, Install, Settings) with the counts
+      that matter, and the same page head everywhere (`src/ui/shell.tsx`, `kit.tsx`)
+- [x] `globals.css` is a token set, not a pile: light and dark, one scale of grey, one
+      accent, the three severities, three radii. Every page is built from the same
+      `Card`, `Stats`, `Badge`, `Callout`, `Scroll`, `Checklist` and `How`
+- [x] the journey page opens on five tiles (paying now, at risk, lost, people, needs a
+      look), then the moments as cards, then the map with a legend. Map labels wrap onto
+      two lines instead of being cut, and money sits on its own line
+- [x] the details page was 9,000 pixels of table. It is now five tiles, eight jump links
+      and ten rows a table with "show all" behind each — about 5,500 pixels, and nothing
+      is hidden, only folded
+- [x] every number still shows its working: "How this was worked out" is one disclosure
+      component, used on every claim that has an arithmetic behind it (CLAUDE.md rule 7)
+- [x] proven: `pnpm screens` passes (21 pages, no leaked identity on the free project),
+      `pnpm ready` green, and a pretend SaaS on another origin sent its first event
+      through the script tag, the server key and a raw `curl` in one sitting

@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { coverageFacts, setupState, type FactState } from '@dripmetric/db';
 import { coverage, type Coverage } from '@dripmetric/engine';
 import { withOwnedProject } from '@/lib/project-access';
+import { Badge, Callout, PageHead, Scroll, Stats } from '@/ui/kit';
 import { confirmFactAction, saveMoneyFactsAction, unconfirmFactAction } from '../actions';
 
 export const dynamic = 'force-dynamic';
@@ -26,21 +27,56 @@ export default async function SetupPage({ params }: { params: Promise<{ publicId
 
   return (
     <>
-      <h1>Set up {view.project.name}</h1>
-      <p className="lede">
-        {setup.completedAt
-          ? 'All five facts are confirmed. Change any of them whenever your product changes.'
-          : `${setup.confirmedCount} of 5 confirmed. Your dashboard works already — these five facts are what let it explain itself.`}
-      </p>
+      <PageHead
+        title="Your product, in five answers"
+        lede={
+          setup.completedAt
+            ? 'All five are confirmed. Change any of them whenever your product changes.'
+            : `${setup.confirmedCount} of 5 confirmed. Everything already works — these answers are what let every number explain itself in your own words.`
+        }
+        actions={
+          <Link className="button secondary" href={`/projects/${publicId}/journey`}>
+            Back to the map
+          </Link>
+        }
+      />
+
+      <Stats
+        items={[
+          {
+            k: 'Confirmed',
+            v: `${setup.confirmedCount}/5`,
+            s: setup.completedAt ? 'all done' : 'check the rest below',
+            tone: setup.confirmedCount === 5 ? 'good' : 'plain',
+          },
+          {
+            k: 'Events we can use',
+            v: `${view.coverage.score}%`,
+            s:
+              view.coverage.unmappedCount > 0
+                ? `${view.coverage.unmappedCount} name${view.coverage.unmappedCount === 1 ? '' : 's'} waiting in Events`
+                : view.coverage.switchedOff.length > 0
+                  ? `${view.coverage.switchedOff.length} metric${view.coverage.switchedOff.length === 1 ? '' : 's'} off for want of an event`
+                  : 'every module has what it needs',
+          },
+          {
+            k: 'Money figures',
+            v: setup.paidEventArriving ? 'On' : 'Off',
+            s: setup.paidEventArriving ? 'a payment event is arriving' : 'no payment event yet',
+            tone: setup.paidEventArriving ? 'good' : 'warn',
+          },
+        ]}
+      />
 
       {!setup.paidEventArriving && (
-        <p className="warn">
+        <Callout tone="warn" mark="!">
           We are not getting a paid event yet, so we can show you where people drop out but not what
           it costs you. Send <code>Subscription Started</code> from your server, or{' '}
           <Link href={`/projects/${publicId}/inbox`}>map one of your own events to it</Link>.
-        </p>
+        </Callout>
       )}
 
+      <h2>The five answers</h2>
       {setup.facts.map((fact) => (
         <FactCard key={fact.fact} fact={fact} publicId={publicId} />
       ))}
@@ -111,14 +147,22 @@ function FactCard({ fact, publicId }: { fact: FactState; publicId: string }) {
 
   return (
     <div className="card">
-      <h2 style={{ margin: '0 0 0.35rem' }}>{fact.question}</h2>
+      <h3 style={{ margin: '0 0 0.35rem' }}>
+        {fact.question}{' '}
+        {confirmed ? (
+          <Badge tone="good" mark="✓">
+            confirmed
+          </Badge>
+        ) : (
+          <Badge tone="quiet">{originNote(fact)}</Badge>
+        )}
+      </h3>
       <p>
         {fact.value === null ? (
           <span className="note">Nothing to show yet.</span>
         ) : (
           <strong>{fact.value}</strong>
-        )}{' '}
-        <span className="note">({originNote(fact)})</span>
+        )}
       </p>
       <p className="note">{fact.why}</p>
 
@@ -187,22 +231,24 @@ function CoverageChecklist({
         ) : (
           <>
             <p className="note">These are off until the events arrive:</p>
-            <table>
-              <thead>
-                <tr>
-                  <th>What is off</th>
-                  <th>Why</th>
-                </tr>
-              </thead>
-              <tbody>
-                {result.switchedOff.map((off) => (
-                  <tr key={off.metric}>
-                    <td>{off.metric}</td>
-                    <td className="note">{off.because}</td>
+            <Scroll>
+              <table>
+                <thead>
+                  <tr>
+                    <th>What is off</th>
+                    <th>Why</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {result.switchedOff.map((off) => (
+                    <tr key={off.metric}>
+                      <td>{off.metric}</td>
+                      <td className="note">{off.because}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </Scroll>
           </>
         )}
       </div>
@@ -216,24 +262,26 @@ function CoverageChecklist({
           {tier.missing.length === 0 ? (
             <p className="note">All arriving.</p>
           ) : (
-            <table>
-              <thead>
-                <tr>
-                  <th>Not arriving</th>
-                  <th>What it is for</th>
-                </tr>
-              </thead>
-              <tbody>
-                {tier.missing.map((item) => (
-                  <tr key={item.name}>
-                    <td>
-                      <code>{item.name}</code>
-                    </td>
-                    <td className="note">{item.job}</td>
+            <Scroll>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Not arriving</th>
+                    <th>What it is for</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {tier.missing.map((item) => (
+                    <tr key={item.name}>
+                      <td>
+                        <code>{item.name}</code>
+                      </td>
+                      <td className="note">{item.job}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </Scroll>
           )}
         </div>
       ))}

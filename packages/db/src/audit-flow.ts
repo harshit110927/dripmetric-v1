@@ -109,6 +109,15 @@ export interface FirstEventState {
   firstAt: Date | null;
   /** The event names seen so far, for the "we can see X" line. */
   names: string[];
+  /**
+   * When one of this project's keys was last used, whatever came of the request.
+   *
+   * A key used with nothing stored is the one silent failure of an install: a crawler
+   * user-agent, an internal email or an opted-out visitor is filtered on purpose, and
+   * the founder would otherwise watch "waiting for your first event" for ever. Setup
+   * says so out loud instead (brief §9).
+   */
+  keyUsedAt: Date | null;
 }
 
 /**
@@ -127,6 +136,11 @@ export async function firstEventState(projectId: number, now: Date): Promise<Fir
          FROM events WHERE project_id = $1`,
       [projectId],
     );
+    const used = await db.one<{ used_at: Date | null }>(
+      `SELECT max(last_used_at) AS used_at FROM api_keys
+         WHERE project_id = $1 AND revoked_at IS NULL`,
+      [projectId],
+    );
     const names = await db.query<{ name: string }>(
       `SELECT DISTINCT coalesce(canonical, raw_name) AS name
          FROM event_names WHERE project_id = $1 ORDER BY 1 LIMIT 10`,
@@ -138,6 +152,7 @@ export async function firstEventState(projectId: number, now: Date): Promise<Fir
       events: Number(row.n),
       firstAt: row.first_at,
       names: names.map((entry) => entry.name),
+      keyUsedAt: used.used_at,
     };
   });
 }

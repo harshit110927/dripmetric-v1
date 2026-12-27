@@ -1,5 +1,8 @@
+import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { currentUser, userProjects } from '@/lib/auth';
+import { Shell } from '@/ui/shell';
+import { Card, Empty, PageHead } from '@/ui/kit';
 import { NewProjectForm } from './new-project-form';
 
 export const dynamic = 'force-dynamic';
@@ -10,28 +13,43 @@ export default async function HomePage() {
 
   const projects = await userProjects(user.id);
 
+  // One project and nothing to choose: go straight to it. A list of one is a
+  // decision nobody needs to make.
+  if (projects.length === 1) redirect(`/projects/${projects[0]!.publicId}`);
+
   return (
-    <>
-      <h1>Your projects</h1>
-      <p className="lede">Signed in as {user.email}.</p>
+    <Shell email={user.email} wide={false}>
+      <PageHead
+        title="Your projects"
+        lede="One project per product. Each has its own keys, its own map and its own messages."
+      />
 
       {projects.length === 0 ? (
-        <p>You have no projects yet. Create one below and you will get your keys straight away.</p>
+        <Card>
+          <Empty mark="◇" title="No projects yet">
+            Name your product below. You get your keys on the next screen, and the install page
+            walks you through the first event.
+          </Empty>
+        </Card>
       ) : (
-        <div className="card">
+        <div className="card flush">
           <table>
             <thead>
               <tr>
                 <th>Project</th>
-                <th>Keys</th>
+                <th className="num">Open</th>
               </tr>
             </thead>
             <tbody>
               {projects.map((p) => (
                 <tr key={p.publicId}>
-                  <td>{p.name}</td>
                   <td>
-                    <a href={`/projects/${p.publicId}`}>Open</a>
+                    <Link href={`/projects/${p.publicId}`}>
+                      <strong>{p.name}</strong>
+                    </Link>
+                  </td>
+                  <td className="num">
+                    <Link href={`/projects/${p.publicId}/journey`}>Journey</Link>
                   </td>
                 </tr>
               ))}
@@ -42,6 +60,6 @@ export default async function HomePage() {
 
       <h2>New project</h2>
       <NewProjectForm />
-    </>
+    </Shell>
   );
 }

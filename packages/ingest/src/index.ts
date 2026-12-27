@@ -100,6 +100,8 @@ export { IngestError } from './errors.js';
 export type { IngestRequest, IngestResponse, PreparedMessage } from './types.js';
 export { prepareMessage, messageHash } from './validate.js';
 export { extractKey, originAllowed, resolveKey } from './auth.js';
+export { handleSettings } from './settings.js';
+export type { ClientSettings } from './settings.js';
 export { consumeTokens } from './rate-limit.js';
 export { isBot, parseUserAgent, visitorUserAgent } from './enrich/user-agent.js';
 export {

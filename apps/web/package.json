@@ -4,8 +4,8 @@
   "private": true,
   "license": "UNLICENSED",
   "scripts": {
-    "dev": "next dev --port 3000",
-    "build": "next build",
+    "dev": "node ../../scripts/copy-sdk.mjs && next dev --port 3000",
+    "build": "node ../../scripts/copy-sdk.mjs && next build",
     "start": "next start --port 3000"
   },
   "dependencies": {

@@ -1,3 +1,5 @@
+import { Plain } from '@/ui/shell';
+import { Callout, PageHead } from '@/ui/kit';
 import { LoginForm } from './login-form';
 
 export const dynamic = 'force-dynamic';
@@ -18,11 +20,14 @@ export default async function LoginPage({
   const message = problem ? PROBLEMS[problem] : undefined;
 
   return (
-    <>
-      <h1>Sign in to Dripmetric</h1>
-      <p className="lede">No password. We email you a link that works once.</p>
-      {message ? <p className="warn">{message}</p> : null}
+    <Plain>
+      <PageHead title="Sign in" lede="No password. We email you a link that works once." />
+      {message !== undefined && (
+        <Callout tone="warn" mark="!">
+          {message}
+        </Callout>
+      )}
       <LoginForm />
-    </>
+    </Plain>
   );
 }

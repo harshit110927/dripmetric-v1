@@ -9,3 +9,6 @@ docs/screens
 # by apps/site/tools/build-markdown.mjs, so a formatter must not rewrite them.
 apps/site/content/**/*.md
 apps/site/public/**/*.md
+
+# Built by scripts/copy-sdk.mjs from packages/sdk.
+apps/web/public/dripmetric.js

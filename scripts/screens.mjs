@@ -367,6 +367,9 @@ async function main() {
       ['16-datafast', 'datafast'],
       // M17: who is on the project.
       ['17-people', 'people'],
+      // M27: the way in. It is the project's first screen until a map exists, so it
+      // carries the keys, the snippets and the first-event watcher.
+      ['18-install', 'install'],
     ]) {
       await page.goto(`${BASE}/projects/${free.publicId}/${path}`, { waitUntil: 'networkidle' });
       const html = await page.content();

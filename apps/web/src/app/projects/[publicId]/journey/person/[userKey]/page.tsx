@@ -9,6 +9,7 @@ import {
 import { formatMoney } from '@dripmetric/engine';
 import { cancelFeedbackWords } from '@/lib/cancel-feedback';
 import { withOwnedProject } from '@/lib/project-access';
+import { Callout, PageHead, Scroll } from '@/ui/kit';
 
 export const dynamic = 'force-dynamic';
 
@@ -67,20 +68,27 @@ export default async function JourneyPersonView({
 
   return (
     <>
-      <p className="note">
-        <Link href={`/projects/${publicId}/journey?at=${encodeURIComponent(row.nodeKey)}#place`}>
-          Back to the map
-        </Link>
-      </p>
-      <h1>{name}</h1>
+      <PageHead
+        title={name}
+        lede={
+          <>
+            {STATE_WORDS[row.state]}, since {when(row.since, masked)}. Came from {source}.
+          </>
+        }
+        actions={
+          <Link
+            className="button secondary"
+            href={`/projects/${publicId}/journey?at=${encodeURIComponent(row.nodeKey)}#place`}
+          >
+            Back to the map
+          </Link>
+        }
+      />
       {simulated && (
-        <p className="warn">
-          Simulated data. This person comes from the simulator, not a customer.
-        </p>
+        <Callout tone="warn" mark="!">
+          <strong>Simulated data.</strong> This person comes from the simulator, not a customer.
+        </Callout>
       )}
-      <p className="lede">
-        {STATE_WORDS[row.state]}, since {when(row.since, masked)}. Came from {source}.
-      </p>
 
       {masked ? (
         <div className="card">
@@ -118,27 +126,29 @@ export default async function JourneyPersonView({
 
       <h2>Steps</h2>
       <div className="card">
-        <table>
-          <thead>
-            <tr>
-              <th>Step</th>
-              <th>Started</th>
-              <th>Finished</th>
-            </tr>
-          </thead>
-          <tbody>
-            {steps.map((s) => (
-              <tr key={s.position}>
-                <td>
-                  {s.label}
-                  {s.optional && <span className="note"> (optional)</span>}
-                </td>
-                <td>{when(s.entered, masked)}</td>
-                <td>{when(s.completed, masked)}</td>
+        <Scroll>
+          <table>
+            <thead>
+              <tr>
+                <th>Step</th>
+                <th>Started</th>
+                <th>Finished</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {steps.map((s) => (
+                <tr key={s.position}>
+                  <td>
+                    {s.label}
+                    {s.optional && <span className="note"> (optional)</span>}
+                  </td>
+                  <td>{when(s.entered, masked)}</td>
+                  <td>{when(s.completed, masked)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </Scroll>
       </div>
 
       <h2>Payments</h2>
@@ -148,68 +158,70 @@ export default async function JourneyPersonView({
         </div>
       ) : (
         <div className="card">
-          <table>
-            <tbody>
-              <tr>
-                <td>First paid</td>
-                <td>
-                  {when(billing.firstPaid, masked)}
-                  {billing.firstAmount !== null && billing.currency !== null && (
-                    <> · {formatMoney(billing.firstAmount, billing.currency)}</>
-                  )}
-                </td>
-              </tr>
-              <tr>
-                <td>Last paid</td>
-                <td>
-                  {when(billing.lastPaid, masked)}
-                  {billing.lastAmount !== null && billing.currency !== null && (
-                    <> · {formatMoney(billing.lastAmount, billing.currency)}</>
-                  )}
-                </td>
-              </tr>
-              <tr>
-                <td>Renewals</td>
-                <td>{billing.renewals}</td>
-              </tr>
-              {billing.failedSince !== null && (
+          <Scroll>
+            <table>
+              <tbody>
                 <tr>
-                  <td>Card failed</td>
-                  <td>{when(billing.failedSince, masked)}</td>
+                  <td>First paid</td>
+                  <td>
+                    {when(billing.firstPaid, masked)}
+                    {billing.firstAmount !== null && billing.currency !== null && (
+                      <> · {formatMoney(billing.firstAmount, billing.currency)}</>
+                    )}
+                  </td>
                 </tr>
-              )}
-              {billing.cancelScheduled !== null && (
                 <tr>
-                  <td>Cancellation booked</td>
-                  <td>{when(billing.cancelScheduled, masked)}</td>
+                  <td>Last paid</td>
+                  <td>
+                    {when(billing.lastPaid, masked)}
+                    {billing.lastAmount !== null && billing.currency !== null && (
+                      <> · {formatMoney(billing.lastAmount, billing.currency)}</>
+                    )}
+                  </td>
                 </tr>
-              )}
-              {billing.cancelled !== null && (
                 <tr>
-                  <td>Cancelled</td>
-                  <td>{when(billing.cancelled, masked)}</td>
+                  <td>Renewals</td>
+                  <td>{billing.renewals}</td>
                 </tr>
-              )}
-              {cancelFeedback !== null && (
-                <tr>
-                  <td>Reason they picked in Stripe</td>
-                  <td>{cancelFeedbackWords(cancelFeedback)}</td>
-                </tr>
-              )}
-              {billing.refunded !== null && (
-                <tr>
-                  <td>Refunded</td>
-                  <td>{when(billing.refunded, masked)}</td>
-                </tr>
-              )}
-              {billing.disputed !== null && (
-                <tr>
-                  <td>Disputed</td>
-                  <td>{when(billing.disputed, masked)}</td>
-                </tr>
-              )}
-            </tbody>
-          </table>
+                {billing.failedSince !== null && (
+                  <tr>
+                    <td>Card failed</td>
+                    <td>{when(billing.failedSince, masked)}</td>
+                  </tr>
+                )}
+                {billing.cancelScheduled !== null && (
+                  <tr>
+                    <td>Cancellation booked</td>
+                    <td>{when(billing.cancelScheduled, masked)}</td>
+                  </tr>
+                )}
+                {billing.cancelled !== null && (
+                  <tr>
+                    <td>Cancelled</td>
+                    <td>{when(billing.cancelled, masked)}</td>
+                  </tr>
+                )}
+                {cancelFeedback !== null && (
+                  <tr>
+                    <td>Reason they picked in Stripe</td>
+                    <td>{cancelFeedbackWords(cancelFeedback)}</td>
+                  </tr>
+                )}
+                {billing.refunded !== null && (
+                  <tr>
+                    <td>Refunded</td>
+                    <td>{when(billing.refunded, masked)}</td>
+                  </tr>
+                )}
+                {billing.disputed !== null && (
+                  <tr>
+                    <td>Disputed</td>
+                    <td>{when(billing.disputed, masked)}</td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </Scroll>
         </div>
       )}
     </>

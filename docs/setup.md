@@ -381,13 +381,32 @@ cd "$(mktemp -d)" && npm init -y && npm install dripmetric && node -e "console.l
 ## 13. Your first real project, end to end
 
 1. Sign in at `https://app.dripmetric.com` with a magic link (proves Resend works).
-2. Create a project. Its setup page has the snippet, a prompt for AI app builders, and
-   the keys.
-3. Send one event and see it on the setup page's first-event check.
+2. Create a project. It opens on **Install**: the keys, a `curl` you can paste, the
+   script tag, a snippet for your stack, and a prompt for AI app builders.
+3. Send one event. The install page is watching, and names the events it can see. If it
+   says your key reached us but nothing was stored, the events were filtered on the way
+   in — a crawler user-agent, your own email on the internal list, or consent still
+   pending — and the reply to each `/v1/batch` call says which.
 4. Within 5 minutes the worker runs the journey engine and the map appears. The
    nightly full run at 02:37 UTC rebuilds it from scratch.
 5. Daily and weekly messages follow, by email or in Slack or Discord if connected,
    and only when something needs the founder.
+
+**The three ways a founder can send events**, in the order the install page offers them:
+
+| Way                                                       | What it needs           | What it gives                                                           |
+| --------------------------------------------------------- | ----------------------- | ----------------------------------------------------------------------- |
+| `<script src="https://app.dripmetric.com/dripmetric.js">` | a `<head>` you can edit | page views, and — on your key pages — forms, rage clicks and page speed |
+| `pnpm add dripmetric` → `dripmetric/browser`              | a build step            | the same, inside a single-page app, with your router                    |
+| `dripmetric/server` or plain `curl` with the secret key   | a server                | sign-ups, payments and anything a visitor must not be able to forge     |
+
+The script-tag build is served by the app itself, so it is always the same version as the
+app, and `https://app.dripmetric.com/v1/settings?key=<publishable key>` is what tells it
+which of your paths are key pages. Both work cross-origin.
+
+**To see the whole product full of data before any of that**, run `pnpm demo` locally: it
+loads a simulated SaaS through the real pipeline and prints a sign-in link straight to the
+map. Every screen it fills is labelled "Simulated data".
 
 ## 14. What each founder connects, in the app
 

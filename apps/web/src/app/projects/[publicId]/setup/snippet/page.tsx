@@ -9,6 +9,8 @@ import {
 import { PAID_EVENT } from '@dripmetric/engine';
 import { withOwnedProject } from '@/lib/project-access';
 import { webEnv } from '@/lib/env';
+import { PageHead } from '@/ui/kit';
+import { Snippet } from '@/ui/copy';
 
 /**
  * The AI-coder prompt generator (brief §9).
@@ -111,17 +113,16 @@ export default async function SnippetPage({
   });
 
   return (
-    <main style={{ maxWidth: 860, margin: '0 auto', padding: '32px 16px' }}>
-      <h1 style={{ margin: '0 0 4px', fontSize: 22 }}>Your tracking code</h1>
-      <p style={{ margin: '0 0 20px', color: '#6b7280', fontSize: 14 }}>
-        Pick your stack. The prompt below is written to be pasted into an AI coding agent — it
-        carries your own funnel steps and the exact event names.
-      </p>
+    <>
+      <PageHead
+        title="Your tracking code"
+        lede="Pick your stack. The prompt below is written to be pasted into an AI coding agent — it carries your own funnel steps and the exact event names."
+      />
 
-      <form style={{ display: 'flex', gap: 10, marginBottom: 20, flexWrap: 'wrap' }}>
-        <label style={{ fontSize: 13 }}>
+      <form className="row">
+        <label>
           Stack{' '}
-          <select name="stack" defaultValue={stack} style={{ padding: 4 }}>
+          <select name="stack" defaultValue={stack}>
             {SNIPPET_STACKS.map((option) => (
               <option key={option} value={option}>
                 {option}
@@ -129,9 +130,9 @@ export default async function SnippetPage({
             ))}
           </select>
         </label>
-        <label style={{ fontSize: 13 }}>
+        <label>
           Library{' '}
-          <select name="library" defaultValue={library} style={{ padding: 4 }}>
+          <select name="library" defaultValue={library}>
             {allowed.map((option) => (
               <option key={option} value={option}>
                 {option}
@@ -139,68 +140,45 @@ export default async function SnippetPage({
             ))}
           </select>
         </label>
-        <button type="submit" style={{ padding: '4px 12px' }}>
+        <button type="submit" className="secondary">
           Show
         </button>
       </form>
 
       {steps.length === 0 && (
-        <p
-          style={{
-            background: '#fff8e1',
-            padding: '10px 12px',
-            borderRadius: 8,
-            fontSize: 14,
-          }}
-        >
+        <p className="warn">
           You have not confirmed your funnel yet, so this uses the default event names. Confirm your
           steps first and this page will use your own labels.
         </p>
       )}
 
       {generated.notes.length > 0 && (
-        <ul style={{ fontSize: 13, color: '#6b7280', paddingLeft: 18 }}>
+        <ul className="plain note">
           {generated.notes.map((note) => (
-            <li key={note} style={{ marginBottom: 4 }}>
-              {note}
-            </li>
+            <li key={note}>{note}</li>
           ))}
         </ul>
       )}
 
       {generated.install !== null && (
         <>
-          <h2 style={{ fontSize: 15, marginBottom: 4 }}>Install</h2>
-          <pre style={codeStyle}>{generated.install}</pre>
+          <h2>Install</h2>
+          <Snippet code={generated.install} />
         </>
       )}
 
-      <h2 style={{ fontSize: 15, marginBottom: 4 }}>The prompt</h2>
-      <p style={{ margin: '0 0 6px', fontSize: 13, color: '#6b7280' }}>
-        Paste this whole thing into your coding agent.
-      </p>
-      <pre style={codeStyle}>{generated.prompt}</pre>
+      <h2>The prompt</h2>
+      <p className="note">Paste this whole thing into your coding agent.</p>
+      <Snippet code={generated.prompt} label="Copy prompt" />
 
-      <h2 style={{ fontSize: 15, marginBottom: 4 }}>Or the code on its own</h2>
-      <pre style={codeStyle}>{generated.code}</pre>
+      <h2>Or the code on its own</h2>
+      <Snippet code={generated.code} />
 
-      <p style={{ fontSize: 13, color: '#6b7280' }}>
+      <p className="note">
         Your secret key is shown as <code>YOUR_SECRET_KEY</code> on purpose: it was readable once,
         when the project was made. Put it in an environment variable. If you have lost it, rotate it
         in settings.
       </p>
-    </main>
+    </>
   );
 }
-
-const codeStyle = {
-  background: '#1f2430',
-  color: '#e6e8ee',
-  padding: '12px 14px',
-  borderRadius: 8,
-  fontSize: 12.5,
-  lineHeight: 1.5,
-  overflowX: 'auto' as const,
-  whiteSpace: 'pre-wrap' as const,
-  marginTop: 0,
-};

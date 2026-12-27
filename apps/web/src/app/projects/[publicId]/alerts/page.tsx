@@ -1,5 +1,6 @@
 import { alertFeed, markFeedRead, unreadAlertCount } from '@dripmetric/db';
 import { withOwnedProject } from '@/lib/project-access';
+import { Card, Empty, PageHead } from '@/ui/kit';
 import { UnreadBadge } from './badge';
 
 /**
@@ -36,71 +37,69 @@ export default async function AlertsPage({
   });
 
   return (
-    <main style={{ maxWidth: 820, margin: '0 auto', padding: '32px 16px' }}>
-      <header style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 4 }}>
-        <h1 style={{ margin: 0, fontSize: 22 }}>Alerts</h1>
-        <UnreadBadge publicId={publicId} initial={unread} />
-      </header>
-      <p style={{ margin: '0 0 20px', color: '#6b7280', fontSize: 14 }}>
-        {projectName} · every leak lands here, whether or not it reached your chat app.
-        {unread > 0 && (
+    <>
+      <PageHead
+        title={
           <>
-            {' '}
-            <a href={`/projects/${publicId}/alerts?read=1`}>Mark all read</a>
+            Alerts <UnreadBadge publicId={publicId} initial={unread} />
           </>
-        )}
-      </p>
+        }
+        lede={<>{projectName} · every leak lands here, whether or not it reached your chat app.</>}
+        actions={
+          unread > 0 ? (
+            <a className="button secondary" href={`/projects/${publicId}/alerts?read=1`}>
+              Mark all read
+            </a>
+          ) : undefined
+        }
+      />
 
-      {feed.length === 0 && (
-        <p style={{ color: '#6b7280' }}>
-          Nothing yet. Alerts appear here as soon as a leak is found.
-        </p>
+      {feed.length === 0 ? (
+        <Card>
+          <Empty mark="✓" title="Nothing yet">
+            Alerts appear here as soon as a leak is found. Slack and Discord can get them too —
+            connect one in <a href={`/projects/${publicId}/settings`}>settings</a>.
+          </Empty>
+        </Card>
+      ) : (
+        <ol className="moments">
+          {feed.map((alert) => (
+            <li key={alert.id} className={alert.read ? '' : 'u-2'}>
+              <div className="moment-top">
+                <p className="moment-head" style={{ flex: 1 }}>
+                  {alert.title}
+                </p>
+                <span className="note">{alert.when}</span>
+              </div>
+              <p className="tight">{alert.says}</p>
+
+              {alert.fields.length > 0 && (
+                <dl
+                  style={{
+                    display: 'grid',
+                    gridTemplateColumns: 'repeat(auto-fit, minmax(10rem, 1fr))',
+                    gap: '0.15rem 0.9rem',
+                    margin: '0.6rem 0 0.4rem',
+                    fontSize: '0.85rem',
+                  }}
+                >
+                  {alert.fields.map((field) => (
+                    <div key={field.label}>
+                      <dt className="note">{field.label}</dt>
+                      <dd style={{ margin: 0 }}>{field.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
+
+              <p className="note tight">
+                {deliveryLine(alert.delivery, alert.route)} {alert.because}
+              </p>
+            </li>
+          ))}
+        </ol>
       )}
-
-      <ul style={{ listStyle: 'none', margin: 0, padding: 0 }}>
-        {feed.map((alert) => (
-          <li
-            key={alert.id}
-            style={{
-              borderLeft: `3px solid ${alert.read ? '#eceef2' : '#d9433f'}`,
-              background: '#fff',
-              borderRadius: 8,
-              padding: '12px 14px',
-              marginBottom: 10,
-            }}
-          >
-            <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12 }}>
-              <strong style={{ fontSize: 15 }}>{alert.title}</strong>
-              <span style={{ color: '#6b7280', fontSize: 13, whiteSpace: 'nowrap' }}>
-                {alert.when}
-              </span>
-            </div>
-            <p style={{ margin: '6px 0 8px', fontSize: 14, lineHeight: 1.5 }}>{alert.says}</p>
-
-            <dl
-              style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))',
-                gap: '4px 12px',
-                margin: '0 0 8px',
-                fontSize: 13,
-              }}
-            >
-              {alert.fields.map((field) => (
-                <div key={field.label}>
-                  <dt style={{ color: '#6b7280' }}>{field.label}</dt>
-                  <dd style={{ margin: 0 }}>{field.value}</dd>
-                </div>
-              ))}
-            </dl>
-
-            <p style={{ margin: 0, fontSize: 12, color: '#6b7280' }}>
-              {deliveryLine(alert.delivery, alert.route)} {alert.because}
-            </p>
-          </li>
-        ))}
-      </ul>
-    </main>
+    </>
   );
 }
 

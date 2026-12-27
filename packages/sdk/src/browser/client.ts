@@ -61,6 +61,7 @@ export class Client {
   private pageViewId = '';
   private pageStartedAt = 0;
   private settings: ProjectSettings = {};
+  private publishableKey = '';
   private interactionsLoaded = false;
   private teardown: (() => void)[] = [];
 
@@ -87,6 +88,7 @@ export class Client {
       };
       this.started = true;
 
+      this.publishableKey = publishableKey;
       this.transport = new Transport({
         host: this.options.host,
         publishableKey,
@@ -385,9 +387,15 @@ export class Client {
   private async fetchSettings(): Promise<void> {
     if (!this.transport?.isSendingAllowed()) return;
     try {
-      const response = await fetch(`${this.options.host}${SETTINGS_PATH}`, {
-        credentials: 'omit',
-      });
+      /*
+       * The key goes in the query string, not a header: an `authorization` header
+       * makes this a non-simple request, and the browser would then send a CORS
+       * preflight before it. The key is publishable and already in the page source.
+       */
+      const url = `${this.options.host}${SETTINGS_PATH}?key=${encodeURIComponent(
+        this.publishableKey,
+      )}`;
+      const response = await fetch(url, { credentials: 'omit' });
       if (response.ok) {
         this.settings = (await response.json()) as ProjectSettings;
         /*

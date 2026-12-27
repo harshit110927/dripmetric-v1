@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { dataFastConnection, type DataFastConnection } from '@dripmetric/db';
 import { withOwnedProject } from '@/lib/project-access';
+import { Scroll } from '@/ui/kit';
 import { connectDataFastAction, disconnectDataFastAction } from './actions';
 
 export const dynamic = 'force-dynamic';
@@ -93,33 +94,35 @@ export default async function DataFastPage({
       {connection ? (
         <div className="card">
           <h2>Connected</h2>
-          <table>
-            <tbody>
-              <tr>
-                <th>Key</th>
-                <td>
-                  Website key ending <code>{connection.keyHint}</code>
-                </td>
-              </tr>
-              <tr>
-                <th>Last run</th>
-                <td>{when(connection.lastRunAt)}</td>
-              </tr>
-              <tr>
-                <th>Visitor ids in your events</th>
-                <td>{connection.visitorsSeen}</td>
-              </tr>
-              <tr>
-                <th>Answered by DataFast</th>
-                <td>
-                  {connection.visitorsFound}
-                  {connection.visitorsPending > 0 && (
-                    <span className="note"> ({connection.visitorsPending} still to ask)</span>
-                  )}
-                </td>
-              </tr>
-            </tbody>
-          </table>
+          <Scroll>
+            <table>
+              <tbody>
+                <tr>
+                  <th>Key</th>
+                  <td>
+                    Website key ending <code>{connection.keyHint}</code>
+                  </td>
+                </tr>
+                <tr>
+                  <th>Last run</th>
+                  <td>{when(connection.lastRunAt)}</td>
+                </tr>
+                <tr>
+                  <th>Visitor ids in your events</th>
+                  <td>{connection.visitorsSeen}</td>
+                </tr>
+                <tr>
+                  <th>Answered by DataFast</th>
+                  <td>
+                    {connection.visitorsFound}
+                    {connection.visitorsPending > 0 && (
+                      <span className="note"> ({connection.visitorsPending} still to ask)</span>
+                    )}
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </Scroll>
           {connection.lastErrorKind && (
             <p className="warn">{ERROR_KINDS[connection.lastErrorKind]}</p>
           )}

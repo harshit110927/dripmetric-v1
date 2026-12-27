@@ -43,18 +43,8 @@ export function UnreadBadge({ publicId, initial }: { publicId: string; initial: 
 
   return (
     <span
+      className="badge badge-bad"
       aria-label={`${unread} unread ${unread === 1 ? 'alert' : 'alerts'}`}
-      style={{
-        display: 'inline-block',
-        minWidth: 20,
-        padding: '1px 6px',
-        borderRadius: 10,
-        background: '#d9433f',
-        color: '#fff',
-        fontSize: 12,
-        fontWeight: 600,
-        textAlign: 'center',
-      }}
     >
       {unread > 99 ? '99+' : unread}
     </span>

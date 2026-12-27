@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { STRIPE_READ_PERMISSIONS, stripeConnection, type StripeConnection } from '@dripmetric/db';
 import { withOwnedProject } from '@/lib/project-access';
+import { Scroll } from '@/ui/kit';
 import { connectStripeAction, disconnectStripeAction } from './actions';
 
 export const dynamic = 'force-dynamic';
@@ -68,50 +69,52 @@ export default async function StripePage({
       {connection ? (
         <div className="card">
           <h2>Connected</h2>
-          <table>
-            <tbody>
-              <tr>
-                <th>Key</th>
-                <td>
-                  {connection.keyMode === 'live' ? 'Live' : 'Test'} restricted key ending{' '}
-                  <code>{connection.keyHint}</code>
-                </td>
-              </tr>
-              <tr>
-                <th>History</th>
-                <td>
-                  {connection.backfillState === 'done'
-                    ? `Imported from ${when(connection.backfillFrom)}`
-                    : connection.backfillState === 'failed'
-                      ? 'The import stopped; it retries every few minutes'
-                      : 'Importing'}
-                </td>
-              </tr>
-              <tr>
-                <th>Last read</th>
-                <td>{when(connection.lastPollAt)}</td>
-              </tr>
-              <tr>
-                <th>Objects read</th>
-                <td>{connection.objectsRead}</td>
-              </tr>
-              <tr>
-                <th>Payments not tied to a person</th>
-                <td>
-                  {connection.unlinkedMessages}
-                  {connection.unlinkedMessages > 0 && (
-                    <span className="note">
-                      {' '}
-                      — counted in totals. Pass your user id as <code>
-                        client_reference_id
-                      </code>{' '}
-                      when you create a Checkout Session, and future payments are linked.
-                    </span>
-                  )}
-                </td>
-              </tr>
-            </tbody>
-          </table>
+          <Scroll>
+            <table>
+              <tbody>
+                <tr>
+                  <th>Key</th>
+                  <td>
+                    {connection.keyMode === 'live' ? 'Live' : 'Test'} restricted key ending{' '}
+                    <code>{connection.keyHint}</code>
+                  </td>
+                </tr>
+                <tr>
+                  <th>History</th>
+                  <td>
+                    {connection.backfillState === 'done'
+                      ? `Imported from ${when(connection.backfillFrom)}`
+                      : connection.backfillState === 'failed'
+                        ? 'The import stopped; it retries every few minutes'
+                        : 'Importing'}
+                  </td>
+                </tr>
+                <tr>
+                  <th>Last read</th>
+                  <td>{when(connection.lastPollAt)}</td>
+                </tr>
+                <tr>
+                  <th>Objects read</th>
+                  <td>{connection.objectsRead}</td>
+                </tr>
+                <tr>
+                  <th>Payments not tied to a person</th>
+                  <td>
+                    {connection.unlinkedMessages}
+                    {connection.unlinkedMessages > 0 && (
+                      <span className="note">
+                        {' '}
+                        — counted in totals. Pass your user id as <code>
+                          client_reference_id
+                        </code>{' '}
+                        when you create a Checkout Session, and future payments are linked.
+                      </span>
+                    )}
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </Scroll>
           {connection.lastErrorKind && (
             <p className="warn">{ERROR_KINDS[connection.lastErrorKind]}</p>
           )}

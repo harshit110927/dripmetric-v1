@@ -52,7 +52,8 @@ describe('OpenAPI spec', () => {
 
   it('is valid OpenAPI 3.1 with the endpoints we actually serve', () => {
     expect(spec.openapi).toMatch(/^3\.1/);
-    expect(Object.keys(spec.paths).sort()).toEqual(['/v1/batch', '/v1/import']);
+    expect(Object.keys(spec.paths).sort()).toEqual(['/v1/batch', '/v1/import', '/v1/settings']);
+    expect(spec.paths['/v1/settings']?.['get']).toBeDefined();
     expect(spec.paths['/v1/batch']?.['post']).toBeDefined();
     expect(spec.paths['/v1/import']?.['post']).toBeDefined();
   });

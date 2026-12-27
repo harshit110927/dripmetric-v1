@@ -1,7 +1,8 @@
 'use server';
 
+import { redirect } from 'next/navigation';
 import { createProject, projectCreationAllowed } from '@dripmetric/db';
-import { currentUser } from '@/lib/auth';
+import { currentUser, endSession } from '@/lib/auth';
 import { liveProjectsAllowed } from '@/lib/env';
 
 /**
@@ -60,4 +61,15 @@ export async function createProjectAction(
     publicId: created.live.publicId,
     keys: created.keys.map((k) => ({ kind: k.kind, mode: k.mode, token: k.token })),
   };
+}
+
+/**
+ * Sign out.
+ *
+ * A form, not a link: Next prefetches links, and a signed-in founder hovering over
+ * their own name should not end their session.
+ */
+export async function signOutAction(): Promise<void> {
+  await endSession();
+  redirect('/login');
 }

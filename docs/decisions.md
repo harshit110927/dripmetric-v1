@@ -2813,3 +2813,81 @@ Security, FAQ) to the far right and took "Join the waitlist" out of the bar. The
 form and the waitlist section carry the action. The links now show on phones too, smaller,
 so the bar is never just a logo; below 380px Security gives way, since the footer links it
 and all three no longer fit on one line. The last link's text ends on the page edge.
+
+## 2026-12-27 · Plug it in, and read it at a glance (M27)
+
+### 2026-12-27 · `GET /v1/settings`, and why it was missing
+
+The browser SDK has asked for `/v1/settings` since M6 to learn which paths are key pages
+and which map to a meaning. No route ever answered it. On our own origin the failure was
+invisible, and the Playwright tests stub the endpoint, so nothing caught it: on any real
+install the fetch failed CORS, `keyPages` stayed empty, `isKeyPage()` was always false and
+the lazy chunk — forms, rage clicks, page speed — never loaded at all. That is most of
+the friction signal, silently absent.
+
+- **It lives in `packages/ingest`, not the route.** `handleSettings` sits beside
+  `handleBatch` and the route is six lines, so ingest can still move to its own service
+  (brief §4).
+- **The key travels in the query string.** `?key=pk_live_…`. An `authorization` header
+  makes the request non-simple and the browser would send a CORS preflight before every
+  settings fetch. The key is publishable and already in the page source, and the reply
+  holds only the founder's own URL patterns. A bearer token is still accepted, for a
+  server.
+- **Same gate as ingest.** The key is resolved the same way and the origin allow-list is
+  checked the same way, so a publishable key restricted to one origin cannot read the
+  patterns from another.
+- **Cached five minutes, privately.** Long enough that a busy site does not ask on every
+  page view, short enough that a founder who adds a rule sees it take effect.
+- Cost: the core bundle goes 5,040 B gzipped against the 5,120 B budget (was 5,018).
+
+### 2026-12-27 · A used key with nothing stored is a state, not silence
+
+Filtering is deliberate — a crawler user-agent, an internal email, a visitor who has not
+consented — but to a founder watching the install page it looks exactly like "nothing has
+happened yet", and they would wait for ever. `firstEventState` now also returns
+`keyUsedAt` (the project's keys are touched on every authenticated batch, whatever
+becomes of its messages), and the install page says so in words, with the three causes and
+where to read the per-message reply. No new table: the counter would have been a migration
+for something a `max(last_used_at)` already answers.
+
+### 2026-12-27 · The app serves its own `dripmetric.js`
+
+A founder with a `<head>` and no build step should not have to npm-install anything to
+see their first event. `scripts/copy-sdk.mjs` copies the SDK's script-tag build into
+`apps/web/public/` on dev and on build, so `/dripmetric.js` is always the same version as
+the app. The file is generated, so it is gitignored. If the SDK is not built, the copy
+warns and exits 0 rather than failing the app's build.
+
+### 2026-12-27 · `pnpm demo`: data first, explanation second
+
+An empty product cannot be judged. `pnpm demo` creates a project, runs the simulator
+through the real ingest pipeline (not fixtures), runs every engine including the Rust
+one, and prints a working sign-in link. It uses the real paths because a demo that took
+a shortcut would hide exactly the bugs this exists to find. The project carries
+`simulatedData: true`, so every screen is labelled (CLAUDE.md rule 7), and `--fresh`
+soft-deletes the old one rather than editing it, so nothing is ever half-replaced.
+
+### 2026-12-27 · Install is a screen, not a wizard
+
+Setup was a page you read; it is now a page that watches. Five steps that tick themselves
+off, the keys, a `curl` you can paste, the script tag, a snippet per stack, and the
+first-event watcher. No step blocks another and nothing is modal: a founder who already
+sends events sees four ticks and never reads the prose. The project redirects to
+`/install` until a map exists and to `/journey` after, so the front door changes by itself.
+
+### 2026-12-27 · One shell, one token set, one of each component
+
+Every project screen was its own `<main>` with its own inline styles. Now: one layout
+with the project switcher and seven tabs; one stylesheet of tokens (light and dark, one
+grey scale, one accent, the three severities, three radii); and one of each component —
+`PageHead`, `Card`, `Stats`, `Badge`, `Callout`, `Scroll`, `Checklist`, `How`, `Snippet`.
+The old class names (`card`, `note`, `lede`, `key`, `chip`, `moments`, `h-bad-1`) are
+kept, so the journey map, the screens check and the print rules did not have to move.
+
+- **Tables cap at ten rows with "show all" behind each**, and the details page gained
+  jump links over its eight sections. It was 9,000 pixels of unbroken table; it is now
+  about 5,500 with nothing removed, only folded.
+- **Map labels wrap onto two lines** instead of being truncated, and money sits on its own
+  line. Truncation on a map is the one place a founder cannot guess what was cut.
+- **Sign-out is a form, not a link.** Next prefetches links, and a prefetch of a sign-out
+  link signs you out while you read the page.

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { Dashboard } from '@/lib/dashboard';
 import type { SerializedPerson } from '@dripmetric/db';
+import { Scroll } from '@/ui/kit';
 import { revealAction } from '../actions';
 
 /**
@@ -67,8 +68,51 @@ export function Person({
   );
 }
 
+/**
+ * A module with nothing in it says why, and nothing else.
+ *
+ * No invented heading: "Nothing here yet" above "the full cohort table is part of
+ * the paid plan" is a heading that contradicts the sentence under it.
+ */
 export function Empty({ children }: { children: React.ReactNode }) {
-  return <p className="note">{children}</p>;
+  return <div className="empty note">{children}</div>;
+}
+
+/**
+ * How many rows of a list of people a module shows before it stops (M27).
+ *
+ * The dashboard used to print every row it had: on the simulated product that is
+ * ninety people in one module and three hundred on the page, and the eight modules
+ * under them were lost below a wall of names nobody scrolls. Ten rows is enough to
+ * see the shape; the rest are one link away, and the link is a plain page load so it
+ * works with no JavaScript and can be bookmarked.
+ */
+const ROWS = 10;
+
+function cap<T>(rows: T[], all: string | undefined, name: string): T[] {
+  return all === name ? rows : rows.slice(0, ROWS);
+}
+
+function More({
+  total,
+  shown,
+  name,
+  publicId,
+  what,
+}: {
+  total: number;
+  shown: number;
+  name: string;
+  publicId: string;
+  what: string;
+}) {
+  if (shown >= total) return null;
+  return (
+    <p className="note">
+      Showing {shown} of {total} {what}.{' '}
+      <Link href={`/projects/${publicId}/dashboard?all=${name}#${name}`}>Show all {total}</Link>
+    </p>
+  );
 }
 
 /** Module 1: this week's leaks, with the money and its formula (brief §9). */
@@ -76,7 +120,7 @@ export function LeakSummary({ data }: { data: Dashboard }) {
   const { leaks } = data;
 
   return (
-    <section>
+    <section id="leaks">
       <h2>Where you are losing people</h2>
       {leaks.byType.length === 0 ? (
         <div className="card">
@@ -87,41 +131,43 @@ export function LeakSummary({ data }: { data: Dashboard }) {
         </div>
       ) : (
         <div className="card">
-          <table>
-            <thead>
-              <tr>
-                <th>What</th>
-                <th>Now</th>
-                <th>This week</th>
-                <th>At your price</th>
-              </tr>
-            </thead>
-            <tbody>
-              {leaks.byType.map((entry) => (
-                <tr key={entry.type}>
-                  <td>
-                    {entry.type.replace(/-/g, ' ')}
-                    <br />
-                    <span className="note">{entry.rule}</span>
-                  </td>
-                  <td>{entry.open}</td>
-                  <td>{entry.firedThisWeek}</td>
-                  <td>
-                    {entry.potentialRevenue === null ? (
-                      <span className="note">not about people</span>
-                    ) : (
-                      <>
-                        {(entry.potentialRevenue.amountMinor / 100).toFixed(2)}{' '}
-                        {entry.potentialRevenue.currency.toUpperCase()}
-                        <br />
-                        <span className="note">{entry.potentialRevenue.formula}</span>
-                      </>
-                    )}
-                  </td>
+          <Scroll>
+            <table>
+              <thead>
+                <tr>
+                  <th>What</th>
+                  <th>Now</th>
+                  <th>This week</th>
+                  <th>At your price</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {leaks.byType.map((entry) => (
+                  <tr key={entry.type}>
+                    <td>
+                      {entry.type.replace(/-/g, ' ')}
+                      <br />
+                      <span className="note">{entry.rule}</span>
+                    </td>
+                    <td>{entry.open}</td>
+                    <td>{entry.firedThisWeek}</td>
+                    <td>
+                      {entry.potentialRevenue === null ? (
+                        <span className="note">not about people</span>
+                      ) : (
+                        <>
+                          {(entry.potentialRevenue.amountMinor / 100).toFixed(2)}{' '}
+                          {entry.potentialRevenue.currency.toUpperCase()}
+                          <br />
+                          <span className="note">{entry.potentialRevenue.formula}</span>
+                        </>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </Scroll>
           <p className="note">
             Potential revenue is leaked people × your list price. It is what the leak could be
             worth, not money you have lost.
@@ -150,7 +196,7 @@ export function FunnelModule({ data, publicId }: { data: Dashboard; publicId: st
   const { funnel, trend } = data;
 
   return (
-    <section>
+    <section id="funnel">
       <h2>Your funnel</h2>
       {funnel.steps.length === 0 ? (
         <div className="card">
@@ -161,56 +207,58 @@ export function FunnelModule({ data, publicId }: { data: Dashboard; publicId: st
         </div>
       ) : (
         <div className="card">
-          <table>
-            <thead>
-              <tr>
-                <th>Step</th>
-                <th>Reached</th>
-                <th>Finished</th>
-                <th>Dropped</th>
-                <th>Typical time</th>
-                <th>Stuck now</th>
-              </tr>
-            </thead>
-            <tbody>
-              {funnel.steps.map((step) => (
-                <tr key={step.stepId}>
-                  <td>
-                    {step.label}
-                    {step.highlight.highlighted && (
-                      <>
-                        <br />
-                        <span className="note">{step.highlight.says}</span>
-                      </>
-                    )}
-                  </td>
-                  <td>{step.entered}</td>
-                  <td>{step.completed}</td>
-                  <td>
-                    {step.droppedOff}
-                    {step.dropOffRate !== null && (
-                      <span className="note"> ({Math.round(step.dropOffRate * 100)}%)</span>
-                    )}
-                  </td>
-                  <td>
-                    {step.elapsed.median === null ? (
-                      <span className="note">{step.percentilesNote}</span>
-                    ) : (
-                      <>
-                        {minutes(step.elapsed.median)}
-                        <br />
-                        <span className="note">
-                          middle half {minutes(step.elapsed.p25!)}–{minutes(step.elapsed.p75!)},
-                          slowest tenth over {minutes(step.elapsed.p90!)}
-                        </span>
-                      </>
-                    )}
-                  </td>
-                  <td>{step.stuckNow}</td>
+          <Scroll>
+            <table>
+              <thead>
+                <tr>
+                  <th>Step</th>
+                  <th>Reached</th>
+                  <th>Finished</th>
+                  <th>Dropped</th>
+                  <th>Typical time</th>
+                  <th>Stuck now</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {funnel.steps.map((step) => (
+                  <tr key={step.stepId}>
+                    <td>
+                      {step.label}
+                      {step.highlight.highlighted && (
+                        <>
+                          <br />
+                          <span className="note">{step.highlight.says}</span>
+                        </>
+                      )}
+                    </td>
+                    <td>{step.entered}</td>
+                    <td>{step.completed}</td>
+                    <td>
+                      {step.droppedOff}
+                      {step.dropOffRate !== null && (
+                        <span className="note"> ({Math.round(step.dropOffRate * 100)}%)</span>
+                      )}
+                    </td>
+                    <td>
+                      {step.elapsed.median === null ? (
+                        <span className="note">{step.percentilesNote}</span>
+                      ) : (
+                        <>
+                          {minutes(step.elapsed.median)}
+                          <br />
+                          <span className="note">
+                            middle half {minutes(step.elapsed.p25!)}–{minutes(step.elapsed.p75!)},
+                            slowest tenth over {minutes(step.elapsed.p90!)}
+                          </span>
+                        </>
+                      )}
+                    </td>
+                    <td>{step.stuckNow}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </Scroll>
         </div>
       )}
 
@@ -232,35 +280,39 @@ export function FunnelModule({ data, publicId }: { data: Dashboard; publicId: st
       {trend.length > 0 && (
         <div className="card">
           <p className="note">Completions per week, by step, over the last 8 weeks.</p>
-          <table>
-            <thead>
-              <tr>
-                <th>Week</th>
-                {funnel.steps.map((step) => (
-                  <th key={step.stepId}>{step.label}</th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {[...new Set(trend.map((row) => row.weekStart))].sort().map((week) => (
-                <tr key={week}>
-                  <td>{week}</td>
-                  {funnel.steps.map((step) => {
-                    const row = trend.find((t) => t.weekStart === week && t.stepId === step.stepId);
-                    return (
-                      <td key={step.stepId}>
-                        {row === undefined ? (
-                          <span className="note">—</span>
-                        ) : (
-                          `${row.completed}/${row.entered}`
-                        )}
-                      </td>
-                    );
-                  })}
+          <Scroll>
+            <table>
+              <thead>
+                <tr>
+                  <th>Week</th>
+                  {funnel.steps.map((step) => (
+                    <th key={step.stepId}>{step.label}</th>
+                  ))}
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {[...new Set(trend.map((row) => row.weekStart))].sort().map((week) => (
+                  <tr key={week}>
+                    <td>{week}</td>
+                    {funnel.steps.map((step) => {
+                      const row = trend.find(
+                        (t) => t.weekStart === week && t.stepId === step.stepId,
+                      );
+                      return (
+                        <td key={step.stepId}>
+                          {row === undefined ? (
+                            <span className="note">—</span>
+                          ) : (
+                            `${row.completed}/${row.entered}`
+                          )}
+                        </td>
+                      );
+                    })}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </Scroll>
         </div>
       )}
     </section>
@@ -268,12 +320,21 @@ export function FunnelModule({ data, publicId }: { data: Dashboard; publicId: st
 }
 
 /** Module 3: intent (brief §9). */
-export function IntentModule({ data, publicId }: { data: Dashboard; publicId: string }) {
+export function IntentModule({
+  data,
+  publicId,
+  all,
+}: {
+  data: Dashboard;
+  publicId: string;
+  all?: string;
+}) {
   const { intent, highIntent, reveals } = data;
   const canReveal = !reveals.everyone && reveals.remaining > 0;
+  const shown = cap(highIntent, all, 'intent');
 
   return (
-    <section>
+    <section id="intent">
       <h2>Who looks ready to buy</h2>
       <div className="card">
         <p>
@@ -310,34 +371,43 @@ export function IntentModule({ data, publicId }: { data: Dashboard; publicId: st
           <Empty>Nobody has reached 60 yet.</Empty>
         ) : (
           <>
-            <table>
-              <thead>
-                <tr>
-                  <th>Who</th>
-                  <th>Band</th>
-                  <th>Score</th>
-                  <th>Why</th>
-                  <th>Last seen</th>
-                </tr>
-              </thead>
-              <tbody>
-                {highIntent.map((row, index) => (
-                  <tr key={index}>
-                    <td>
-                      <Person person={row.person} publicId={publicId} canReveal={canReveal} />
-                    </td>
-                    {/* Brief §9: "a masked list with tag, band, leak and a coarse time". */}
-                    <td>{row.band}</td>
-                    <td>
-                      {row.score}
-                      <span className="note"> now, {row.peakScore} at their peak</span>
-                    </td>
-                    <td className="note">{row.leak ?? `${row.signalCount} signals`}</td>
-                    <td className="note">{row.lastSeen}</td>
+            <Scroll>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Who</th>
+                    <th>Band</th>
+                    <th>Score</th>
+                    <th>Why</th>
+                    <th>Last seen</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {shown.map((row, index) => (
+                    <tr key={index}>
+                      <td>
+                        <Person person={row.person} publicId={publicId} canReveal={canReveal} />
+                      </td>
+                      {/* Brief §9: "a masked list with tag, band, leak and a coarse time". */}
+                      <td>{row.band}</td>
+                      <td>
+                        {row.score}
+                        <span className="note"> now, {row.peakScore} at their peak</span>
+                      </td>
+                      <td className="note">{row.leak ?? `${row.signalCount} signals`}</td>
+                      <td className="note">{row.lastSeen}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </Scroll>
+            <More
+              total={highIntent.length}
+              shown={shown.length}
+              name="intent"
+              publicId={publicId}
+              what="people"
+            />
             <p className="note">{reveals.note}</p>
           </>
         )}
@@ -347,12 +417,21 @@ export function IntentModule({ data, publicId }: { data: Dashboard; publicId: st
 }
 
 /** Module 4: checkout (brief §9). */
-export function CheckoutModule({ data, publicId }: { data: Dashboard; publicId: string }) {
+export function CheckoutModule({
+  data,
+  publicId,
+  all,
+}: {
+  data: Dashboard;
+  publicId: string;
+  all?: string;
+}) {
   const { checkout, drops, reveals } = data;
   const canReveal = !reveals.everyone && reveals.remaining > 0;
+  const shown = cap(drops, all, 'checkout');
 
   return (
-    <section>
+    <section id="checkout">
       <h2>Checkout</h2>
       <div className="card">
         {checkout.started === 0 ? (
@@ -378,19 +457,28 @@ export function CheckoutModule({ data, publicId }: { data: Dashboard; publicId: 
       {drops.length > 0 && (
         <div className="card">
           <p className="note">Last-moment drops still worth chasing:</p>
-          <table>
-            <tbody>
-              {drops.map((row, index) => (
-                <tr key={index}>
-                  <td>
-                    <Person person={row.person} publicId={publicId} canReveal={canReveal} />
-                  </td>
-                  <td className="note">{row.says}</td>
-                  <td className="note">{row.when}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <Scroll>
+            <table>
+              <tbody>
+                {shown.map((row, index) => (
+                  <tr key={index}>
+                    <td>
+                      <Person person={row.person} publicId={publicId} canReveal={canReveal} />
+                    </td>
+                    <td className="note">{row.says}</td>
+                    <td className="note">{row.when}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </Scroll>
+          <More
+            total={drops.length}
+            shown={shown.length}
+            name="checkout"
+            publicId={publicId}
+            what="drops"
+          />
         </div>
       )}
     </section>
@@ -403,7 +491,7 @@ export function RetentionModule({ data }: { data: Dashboard }) {
   const showTable = plan.features.cohort_table;
 
   return (
-    <section>
+    <section id="retention">
       <h2>Do they come back</h2>
       <div className="card">
         {retention.week1 === null && retention.week4 === null ? (
@@ -438,26 +526,28 @@ export function RetentionModule({ data }: { data: Dashboard }) {
 
       {showTable ? (
         <div className="card">
-          <table>
-            <thead>
-              <tr>
-                <th>Signed up in the week of</th>
-                <th>People</th>
-                <th>Week 1</th>
-                <th>Week 4</th>
-              </tr>
-            </thead>
-            <tbody>
-              {cohorts.map((cohort) => (
-                <tr key={cohort.cohortWeek}>
-                  <td>{cohort.cohortWeek}</td>
-                  <td>{cohort.users}</td>
-                  <td>{percentOrWaiting(cohort.week1Rate)}</td>
-                  <td>{percentOrWaiting(cohort.week4Rate)}</td>
+          <Scroll>
+            <table>
+              <thead>
+                <tr>
+                  <th>Signed up in the week of</th>
+                  <th>People</th>
+                  <th>Week 1</th>
+                  <th>Week 4</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {cohorts.map((cohort) => (
+                  <tr key={cohort.cohortWeek}>
+                    <td>{cohort.cohortWeek}</td>
+                    <td>{cohort.users}</td>
+                    <td>{percentOrWaiting(cohort.week1Rate)}</td>
+                    <td>{percentOrWaiting(cohort.week4Rate)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </Scroll>
         </div>
       ) : (
         <div className="card">
@@ -477,12 +567,21 @@ function percentOrWaiting(rate: number | null): React.ReactNode {
 }
 
 /** Module 6: payers going quiet (brief §9). */
-export function QuietPayersModule({ data, publicId }: { data: Dashboard; publicId: string }) {
+export function QuietPayersModule({
+  data,
+  publicId,
+  all,
+}: {
+  data: Dashboard;
+  publicId: string;
+  all?: string;
+}) {
   const { quietPayers, reveals } = data;
   const canReveal = !reveals.everyone && reveals.remaining > 0;
+  const shown = cap(quietPayers, all, 'quiet');
 
   return (
-    <section>
+    <section id="quiet">
       <h2>Paying customers going quiet</h2>
       <div className="card">
         {quietPayers.length === 0 ? (
@@ -495,19 +594,28 @@ export function QuietPayersModule({ data, publicId }: { data: Dashboard; publicI
               <strong>{quietPayers.length}</strong> of your paying customers are using it much less
               than they used to.
             </p>
-            <table>
-              <tbody>
-                {quietPayers.map((row, index) => (
-                  <tr key={index}>
-                    <td>
-                      <Person person={row.person} publicId={publicId} canReveal={canReveal} />
-                    </td>
-                    <td className="note">{row.says}</td>
-                    <td className="note">{row.when}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+            <Scroll>
+              <table>
+                <tbody>
+                  {shown.map((row, index) => (
+                    <tr key={index}>
+                      <td>
+                        <Person person={row.person} publicId={publicId} canReveal={canReveal} />
+                      </td>
+                      <td className="note">{row.says}</td>
+                      <td className="note">{row.when}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </Scroll>
+            <More
+              total={quietPayers.length}
+              shown={shown.length}
+              name="quiet"
+              publicId={publicId}
+              what="customers"
+            />
           </>
         )}
       </div>
@@ -520,7 +628,7 @@ export function TrackingHealthModule({ data, publicId }: { data: Dashboard; publ
   const { coverage: cov, sources } = data;
 
   return (
-    <section>
+    <section id="tracking">
       <h2>Is the tracking healthy</h2>
       <div className="card">
         <p>
@@ -554,17 +662,19 @@ export function TrackingHealthModule({ data, publicId }: { data: Dashboard; publ
         {sources.length === 0 ? (
           <Empty>No events in the last 7 days.</Empty>
         ) : (
-          <table>
-            <tbody>
-              {sources.map((row) => (
-                <tr key={row.source}>
-                  <td>{row.source}</td>
-                  <td>{row.events}</td>
-                  <td className="note">{Math.round(row.share * 100)}%</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <Scroll>
+            <table>
+              <tbody>
+                {sources.map((row) => (
+                  <tr key={row.source}>
+                    <td>{row.source}</td>
+                    <td>{row.events}</td>
+                    <td className="note">{Math.round(row.share * 100)}%</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </Scroll>
         )}
         <p className="note">
           A product whose signups arrive only from a browser is losing the people who block scripts.
@@ -580,7 +690,7 @@ export function ChangesModule({ data, publicId }: { data: Dashboard; publicId: s
   const { changes } = data;
 
   return (
-    <section>
+    <section id="changes">
       <h2>Did your changes work</h2>
       <div className="card">
         {changes.length === 0 ? (
@@ -590,28 +700,30 @@ export function ChangesModule({ data, publicId }: { data: Dashboard; publicId: s
             and we freeze the thresholds so the before and after are measured against the same bar.
           </Empty>
         ) : (
-          <table>
-            <thead>
-              <tr>
-                <th>What you changed</th>
-                <th>When</th>
-                <th>Result</th>
-              </tr>
-            </thead>
-            <tbody>
-              {changes.map((change) => (
-                <tr key={change.id}>
-                  <td>{change.note}</td>
-                  <td className="note">{change.happenedAt.toISOString().slice(0, 10)}</td>
-                  <td className="note">
-                    {change.result === null
-                      ? `Measuring. Thresholds for ${change.frozenSteps} steps are frozen at what they were.`
-                      : JSON.stringify(change.result)}
-                  </td>
+          <Scroll>
+            <table>
+              <thead>
+                <tr>
+                  <th>What you changed</th>
+                  <th>When</th>
+                  <th>Result</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {changes.map((change) => (
+                  <tr key={change.id}>
+                    <td>{change.note}</td>
+                    <td className="note">{change.happenedAt.toISOString().slice(0, 10)}</td>
+                    <td className="note">
+                      {change.result === null
+                        ? `Measuring. Thresholds for ${change.frozenSteps} steps are frozen at what they were.`
+                        : JSON.stringify(change.result)}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </Scroll>
         )}
       </div>
     </section>
