@@ -2867,3 +2867,42 @@ Done by hand rather than with `Intl`, because the engine takes money as minor un
 a currency code and must give the same string on every machine.
 
 **Sign out.** `endSession()` had been there since M0 with nothing calling it.
+
+## 2026-12-27 · M28 — the app's map matches the landing page's
+
+The founder looked at the M27 screenshots and asked why the journey map did not follow
+the theme of the map on the landing page. They were right, and the reason is worth
+writing down: M27 treated the map as settled product work and only restyled the chrome
+around it, so the app took the site's tokens, fonts and spacing everywhere except the
+one drawing the whole product is named after.
+
+**The site's board is the reference.** `apps/site/src/components/home/journey-sample.tsx`
+draws the sample as a circuit: one warm-grey trace left to right that narrows as people
+drop, a small round pad at each step, the step's name in mono small caps above it and
+the number above that, a short exit under each ending in a hollow via, and the one step
+that is worse routed on to what it costs. No legend, no panel, no box per step. The
+app's map now uses that language for everything it has to carry: the sources stacked on
+the left, the founder's own steps, Paid, what happens after paying, and the two exits
+(stuck, gone quiet) under every step.
+
+**Only the pads carry colour.** Sage `--sage` #5f8a72 where a place is fine, clay
+`--clay` #bb6249 where it is worse than usual, a dashed grey ring for too few to tell.
+Traces are `--trace` #d4cec3 and `--trace-2` #e2ddd4 and mean nothing on their own; their
+width is how many people pass, on the same curve the site uses, so both maps narrow at
+the same rate.
+
+**One clay, not three reds.** `--bad-1/2/3` were #b54708, #c4441f and #b42318. How much
+worse is now carried by the mark — ▲1, ▲2, ▲3 — and all three are `--clay-text` #a24e37
+(5.5:1). `--good` moves from #2f6b4f to the site's sage #4f7a63 (4.7:1), so a check in
+the step table is the colour of the pad it describes. This keeps the 10 Dec rule that
+colour is never the only signal, and it is what the site settled on when it redrew its
+own map.
+
+**Off the card.** `.bleed` has no surface, border or shadow: the map sits on the page's
+own paper, as the site's did after the founder asked for it on 11 Dec.
+
+**What did not change.** The engine still decides every column, row, number and health;
+this is the drawing only. The legend stays, unlike the site's sample — a founder has to
+be able to decode ▲2, and the sample has no severities to decode. The map still keeps
+its drawn size and scrolls inside its box rather than shrinking on a phone; the site's
+board reflows top to bottom instead, which an SVG of a branching graph cannot do.

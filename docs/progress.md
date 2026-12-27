@@ -807,3 +807,23 @@ disappeared from the UI the moment the map was drawn.
 - [x] a project id that is not a uuid reads as "there is nothing here", not a 500
 - [x] `pnpm screens` also captures the alert feed, the audit log and the tracking code,
       and scans all three for an identity on the free plan
+
+### M28 · The map in the landing page's hand — `[x]`
+
+Raised by the founder on the M27 screenshots: the site sells a board — one warm-grey
+trace, coloured pads, no panel — and the app drew a different picture, so a founder who
+clicked through met a product that did not look like the one they had just read about.
+
+- [x] the journey map is redrawn as the site's board: the step's name above its pad, the
+      number above that, a trace whose width is how many people pass, and a short exit
+      under each step ending in a hollow via
+- [x] only the pads carry colour, as on the site — sage where a place is fine, clay where
+      it is worse than usual, a dashed grey ring for too few to tell. Traces are warm
+      grey and decorative; the numbers carry the meaning
+- [x] how much worse is the mark (▲1 to ▲3), not three shades of red: `--bad-1/2/3` are
+      one clay, `--good` is the site's sage, so the checks in the step table and on a
+      place match the pads
+- [x] the map is off its card and on the page's own paper, the way the site took its
+      sample map off a panel on 11 Dec
+- [x] a source's number is no longer printed twice (on the place and again on its trace)
+- [x] `--trace`, `--trace-2`, `--sage`, `--clay`, `--clay-text` are the site's own values

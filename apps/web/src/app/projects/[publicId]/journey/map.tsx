@@ -2,25 +2,43 @@ import type { JourneyEdge, JourneyHealth, JourneyNode, JourneyView } from '@drip
 import { formatMoney } from '@dripmetric/engine';
 
 /**
- * The journey map, drawn as a circuit (M23).
+ * The journey map, drawn as a circuit (M23), in the landing page's own hand (M28).
  *
- * Left to right: sources, the founder's own steps, Paid, and what happened after
- * paying. Stuck and gone hang under each step. Traces are orthogonal, joins are pads,
- * and the layout (column and row) comes from the engine, so every screen and every
- * message draws the same map.
+ * The site draws the sample map as a board: one warm-grey trace left to right that
+ * narrows as people drop, a coloured pad at each step, the step's name above it and
+ * its number above that, and a short exit under each ending in a hollow via
+ * (`apps/site/src/components/home/journey-sample.tsx`). A founder who clicked through
+ * from that page used to meet a different drawing here — boxes with coloured borders
+ * on a white card — so the two no longer looked like one product. This is the same
+ * board, with everything the real map has to carry: the sources on the left, the
+ * founder's own steps, Paid, what happens after paying, and the two exits under every
+ * step.
  *
- * Colour is never the only signal (decisions, 2026-12-10): good is one colour with a
- * tick, bad is a range of three with a triangle and its severity number, and "too
- * few to tell" is grey, dashed, with a question mark. Every place is a link, and every
- * number has its sentence in a <title> for hover and for screen readers.
+ * Only the pads carry colour, as on the site: sage for a place that is fine, clay for
+ * one that is worse than usual. Traces are warm grey and decorative — the numbers
+ * carry the meaning — and their width is how many people pass. Colour is never the
+ * only signal (decisions, 2026-12-10): every pad also has its mark, ✓, ▲1 to ▲3 for
+ * how much worse, or ? for too few to tell, and every number has its sentence in a
+ * <title> for hover and for screen readers.
  */
 
-const PAD_W = 136;
-const PAD_H = 48;
-const LEAF_W = PAD_W - 30;
-const COL_W = PAD_W + 52;
-const ROW_H = 70;
-const MARGIN = 20;
+/* The vertical rhythm, in the order the eye meets it: name, number, then the pad the
+   trace runs through. Same idea as the site's board (label 16 · count 30 · pad). */
+const NAME_UP = 42;
+const NUM_UP = 20;
+const PAD_R = 7;
+/** The exit under a step: stub down to a hollow via, then its words. */
+const EXIT_DROP = 26;
+const EXIT_ROW = 52;
+const COL_W = 168;
+const SIDE_ROW = 54;
+/** How much room a source or after-paid place's words take, right of its pad. */
+const WORDS_W = 124;
+const MARGIN_X = 26;
+const MARGIN_TOP = 58;
+const MARGIN_BOTTOM = 26;
+/** Half the width a spine column's words may use, for centring and for the canvas. */
+const HALF = COL_W / 2 - 8;
 
 interface Point {
   x: number;
@@ -58,13 +76,26 @@ function pct(rate: number | null): string | null {
   return rate === null ? null : `${Math.round(rate * 100)}%`;
 }
 
+interface Placed extends Point {
+  /** 'spine' is drawn with its words above the pad; the rest beside or below it. */
+  shape: 'spine' | 'exit' | 'side';
+}
+
 interface Layout {
   width: number;
   height: number;
-  at: Map<string, Point & { w: number }>;
+  at: Map<string, Placed>;
   spineY: number;
+  most: number;
 }
 
+/**
+ * Where every place sits.
+ *
+ * The engine gives each node a column and a row, so this only turns those into
+ * pixels: the spine down the middle of the canvas, sources stacked to its left, what
+ * happens after paying stacked to its right, and each step's exits hanging under it.
+ */
 function layout(view: JourneyView): Layout {
   const nodes = view.nodes;
   const spine = nodes.filter((n) => n.kind === 'step' || n.kind === 'paid');
@@ -73,72 +104,76 @@ function layout(view: JourneyView): Layout {
   const after = nodes
     .filter((n) => n.kind === 'outcome' && n.col > paidCol)
     .sort((a, b) => a.row - b.row);
-  const tallest = Math.max(sources.length, after.length, 1);
-  const spineY = MARGIN + ((tallest - 1) / 2) * ROW_H + PAD_H / 2;
-  const x = (col: number) => MARGIN + col * COL_W;
+  const exits = nodes.filter((n) => n.kind === 'outcome' && n.col <= paidCol);
 
-  const at = new Map<string, Point & { w: number }>();
+  const sideRows = Math.max(sources.length, after.length, 1);
+  const spineY = MARGIN_TOP + ((sideRows - 1) / 2) * SIDE_ROW;
+  const x = (col: number) => MARGIN_X + col * COL_W;
+
+  const at = new Map<string, Placed>();
   sources.forEach((n, i) => {
-    at.set(n.key, { x: x(0), y: spineY + (i - (sources.length - 1) / 2) * ROW_H, w: PAD_W });
+    at.set(n.key, {
+      x: x(0),
+      y: spineY + (i - (sources.length - 1) / 2) * SIDE_ROW,
+      shape: 'side',
+    });
   });
-  for (const n of spine) at.set(n.key, { x: x(n.col), y: spineY, w: PAD_W });
-  for (const n of nodes.filter((n) => n.kind === 'outcome' && n.col <= paidCol)) {
-    at.set(n.key, { x: x(n.col), y: spineY + n.row * ROW_H, w: LEAF_W });
+  for (const n of spine) at.set(n.key, { x: x(n.col), y: spineY, shape: 'spine' });
+  for (const n of exits) {
+    at.set(n.key, { x: x(n.col), y: spineY + EXIT_DROP + (n.row - 1) * EXIT_ROW, shape: 'exit' });
   }
   after.forEach((n, i) => {
     at.set(n.key, {
       x: x(paidCol + 1),
-      y: spineY + (i - (after.length - 1) / 2) * ROW_H,
-      w: PAD_W,
+      y: spineY + (i - (after.length - 1) / 2) * SIDE_ROW,
+      shape: 'side',
     });
   });
 
-  let bottom = 0;
+  let bottom = spineY;
   let right = 0;
   for (const p of at.values()) {
-    bottom = Math.max(bottom, p.y + PAD_H / 2);
-    right = Math.max(right, p.x + p.w);
+    bottom = Math.max(bottom, p.y + (p.shape === 'exit' ? 30 : 16));
+    right = Math.max(right, p.x + (p.shape === 'side' ? WORDS_W + 34 : HALF));
   }
-  return { width: right + MARGIN, height: bottom + MARGIN, at, spineY };
+  const most = Math.max(1, ...view.edges.filter((e) => e.kind === 'next').map((e) => e.people));
+  return { width: right + MARGIN_X, height: bottom + MARGIN_BOTTOM, at, spineY, most };
 }
 
-/** The orthogonal path of one branch, and where its label sits. */
+/**
+ * How thick a trace is: wide where many people pass, thin where few do — the same
+ * curve the site's board uses, so the two maps narrow at the same rate.
+ */
+function traceWidth(people: number, most: number): number {
+  return Number((1.6 + 5.4 * (people / most) ** 0.4).toFixed(1));
+}
+
+/** The path of one branch, and where its label sits. */
 function trace(edge: JourneyEdge, l: Layout): { d: string; label: Point; vias: Point[] } | null {
   const from = l.at.get(edge.from);
   const to = l.at.get(edge.to);
   if (!from || !to) return null;
-  const right = from.x + from.w;
-  const top = to.y - PAD_H / 2;
   switch (edge.kind) {
     case 'next': {
-      const d = `M${right},${from.y} H${to.x}`;
-      return { d, label: { x: (right + to.x) / 2, y: from.y - 8 }, vias: [] };
+      const d = `M${from.x},${from.y} H${to.x}`;
+      return { d, label: { x: (from.x + to.x) / 2, y: from.y - 9 }, vias: [] };
     }
-    case 'stuck': {
-      const cx = from.x + 36;
-      const d = `M${cx},${from.y + PAD_H / 2} V${top}`;
-      return { d, label: { x: cx + 6, y: (from.y + PAD_H / 2 + top) / 2 + 4 }, vias: [] };
-    }
+    case 'stuck':
     case 'left': {
-      // Down the right of the stuck pad, then in to this one's right edge.
-      const cx = from.x + from.w - 14;
-      const d = `M${cx},${from.y + PAD_H / 2} V${to.y} H${to.x + to.w}`;
-      return { d, label: { x: cx + 6, y: to.y - 10 }, vias: [{ x: cx, y: to.y }] };
+      // Straight down the column to the via, as the site's exits hang under a step.
+      const d = `M${from.x},${from.y} V${to.y}`;
+      return { d, label: { x: to.x, y: to.y }, vias: [] };
     }
-    case 'source':
+    case 'source': {
+      // The stub starts clear of the source's own words, not under them.
+      const bus = from.x + COL_W - 30;
+      const d = `M${from.x + WORDS_W},${from.y} H${bus} V${to.y} H${to.x}`;
+      return { d, label: { x: from.x + WORDS_W, y: from.y - 7 }, vias: [{ x: bus, y: from.y }] };
+    }
     case 'outcome': {
-      const bus = right + (COL_W - PAD_W) / 2;
-      const d = `M${right},${from.y} H${bus} V${to.y} H${to.x}`;
-      const label =
-        edge.kind === 'source' ? { x: right + 4, y: from.y - 6 } : { x: bus + 6, y: to.y - 6 };
-      return {
-        d,
-        label,
-        vias: [
-          { x: bus, y: from.y },
-          { x: bus, y: to.y },
-        ],
-      };
+      const bus = from.x + 36;
+      const d = `M${from.x},${from.y} H${bus} V${to.y} H${to.x}`;
+      return { d, label: { x: bus + 6, y: to.y - 7 }, vias: [{ x: bus, y: to.y }] };
     }
   }
 }
@@ -147,26 +182,37 @@ function edgeText(edge: JourneyEdge): string | null {
   switch (edge.kind) {
     case 'next':
       return pct(edge.rate);
-    case 'source':
-      return edge.people > 0 ? String(edge.people) : null;
     default:
+      // A source's number is on the source itself, and an exit's on the exit: a
+      // second copy on the trace is the kind of noise the board does without.
       return null;
   }
 }
 
+/** The one line of numbers under a place's name. */
 function nodeLine(node: JourneyNode): string {
   const money = moneyPhrase(node);
   switch (node.kind) {
     case 'source':
       return node.counts.visitors > 0
-        ? `${node.counts.reached} of ${node.people} signed up`
-        : `${node.counts.reached} people`;
+        ? `${node.counts.reached} of ${node.people}`
+        : `${node.counts.reached}`;
     case 'step':
     case 'paid':
-      return `${node.counts.reached} reached`;
+      return `${node.counts.reached}`;
     default:
       return money === null ? `${node.people}` : `${node.people} · ${money}`;
   }
+}
+
+/** What the place is, said once, for the link, the tooltip and a screen reader. */
+function nodeWords(node: JourneyNode): string {
+  const money = moneyPhrase(node);
+  const reached =
+    node.kind === 'step' || node.kind === 'paid'
+      ? `${node.counts.reached} reached`
+      : `${node.people} people${money === null ? '' : `, ${money}`}`;
+  return `${node.label}: ${reached}. ${healthWords(node.health, node.severity)}. ${node.reason}`;
 }
 
 export function JourneyMap({
@@ -195,57 +241,128 @@ export function JourneyMap({
       <title id="journey-map-title">
         {`Journey map: ${steps} steps, then Paid. ${bad} ${bad === 1 ? 'place needs' : 'places need'} attention.`}
       </title>
+
       <g className="traces">
         {view.edges.map((edge) => {
           const t = trace(edge, l);
           if (!t) return null;
           const text = edgeText(edge);
-          const cls = healthClass(edge.health, edge.severity);
           const empty = edge.kind !== 'next' && edge.kind !== 'source' && edge.people === 0;
+          const width = edge.kind === 'next' ? traceWidth(edge.people, l.most) : undefined;
           return (
             <g
               key={`${edge.from}>${edge.to}`}
-              className={`trace ${cls}${empty ? ' trace-empty' : ''}`}
+              className={`trace trace-${edge.kind}${empty ? ' trace-empty' : ''}`}
             >
               <title>{`${byKey.get(edge.from)?.label ?? edge.from} → ${byKey.get(edge.to)?.label ?? edge.to}: ${edge.reason}`}</title>
-              <path d={t.d} />
+              <path d={t.d} strokeWidth={width} />
               {t.vias.map((v, i) => (
-                <circle key={i} className="via" cx={v.x} cy={v.y} r={3.5} />
+                <circle key={i} className="via" cx={v.x} cy={v.y} r={3.2} />
               ))}
               {text !== null && (
-                <text x={t.label.x} y={t.label.y} className="trace-label">
-                  {edge.health === 'bad'
-                    ? `${text} ${healthMark(edge.health, edge.severity)}`
-                    : text}
+                <text
+                  x={t.label.x}
+                  y={t.label.y}
+                  className="trace-label"
+                  textAnchor={edge.kind === 'next' ? 'middle' : 'start'}
+                >
+                  {text}
                 </text>
               )}
             </g>
           );
         })}
       </g>
+
       <g className="pads">
         {view.nodes.map((node) => {
           const p = l.at.get(node.key);
           if (!p) return null;
           const cls = healthClass(node.health, node.severity);
-          const isSelected = node.key === selected;
-          const label = `${node.label}: ${nodeLine(node)}. ${healthWords(node.health, node.severity)}. ${node.reason}`;
+          const words = nodeWords(node);
+          const classes = [
+            'pad',
+            cls,
+            `pad-${node.kind}`,
+            `pad-at-${p.shape}`,
+            node.optional ? 'pad-optional' : '',
+            node.key === selected ? 'pad-selected' : '',
+            node.kind === 'outcome' && node.people === 0 ? 'pad-empty' : '',
+          ]
+            .filter(Boolean)
+            .join(' ');
+
+          // A spine place wears its words above the pad, as the site's board does.
+          // An exit hangs under its step, and a source or an after-paid place stands
+          // beside its own pad, where there is room for a longer name.
+          const name = short(node.label, p.shape === 'spine' ? 17 : p.shape === 'side' ? 16 : 13);
+          const numbers = short(nodeLine(node), 20);
+          const mark = healthMark(node.health, node.severity);
+
           return (
-            <a key={node.key} href={hrefFor(node.key)} aria-label={label}>
-              <g
-                className={`pad ${cls} pad-${node.kind}${node.optional ? ' pad-optional' : ''}${isSelected ? ' pad-selected' : ''}${node.kind === 'outcome' && node.people === 0 ? ' pad-empty' : ''}`}
-              >
-                <title>{label}</title>
-                <rect x={p.x} y={p.y - PAD_H / 2} width={p.w} height={PAD_H} rx={6} />
-                <text x={p.x + 10} y={p.y - 4} className="pad-label">
-                  {short(node.label, p.w === PAD_W ? 15 : 11)}
-                </text>
-                <text x={p.x + 10} y={p.y + 14} className="pad-number">
-                  {short(nodeLine(node), p.w === PAD_W ? 19 : 15)}
-                </text>
-                <text x={p.x + p.w - 8} y={p.y - 4} className="pad-mark" textAnchor="end">
-                  {healthMark(node.health, node.severity)}
-                </text>
+            <a key={node.key} href={hrefFor(node.key)} aria-label={words}>
+              <g className={classes}>
+                <title>{words}</title>
+                {p.shape === 'spine' && (
+                  <>
+                    <rect
+                      className="pad-hit"
+                      x={p.x - HALF}
+                      y={p.y - NAME_UP - 12}
+                      width={HALF * 2}
+                      height={NAME_UP + 12 + PAD_R + 6}
+                      rx={8}
+                    />
+                    <text x={p.x} y={p.y - NAME_UP} className="pad-name" textAnchor="middle">
+                      {name} <tspan className="pad-mark">{mark}</tspan>
+                    </text>
+                    <text x={p.x} y={p.y - NUM_UP} className="pad-number" textAnchor="middle">
+                      {numbers}
+                    </text>
+                    <circle className="pad-ring" cx={p.x} cy={p.y} r={PAD_R + 4} />
+                    <circle className="pad-dot" cx={p.x} cy={p.y} r={PAD_R} />
+                    <circle className="pad-eye" cx={p.x} cy={p.y} r={2.1} />
+                  </>
+                )}
+                {p.shape === 'exit' && (
+                  <>
+                    <rect
+                      className="pad-hit"
+                      x={p.x - HALF}
+                      y={p.y - 9}
+                      width={HALF * 2}
+                      height={38}
+                      rx={8}
+                    />
+                    <circle className="pad-via" cx={p.x} cy={p.y} r={4} />
+                    <text x={p.x} y={p.y + 18} className="pad-exit-name" textAnchor="middle">
+                      {name} <tspan className="pad-mark">{mark}</tspan>
+                    </text>
+                    <text x={p.x} y={p.y + 30} className="pad-exit-number" textAnchor="middle">
+                      {numbers}
+                    </text>
+                  </>
+                )}
+                {p.shape === 'side' && (
+                  <>
+                    <rect
+                      className="pad-hit"
+                      x={p.x - 10}
+                      y={p.y - 19}
+                      width={WORDS_W + 22}
+                      height={38}
+                      rx={8}
+                    />
+                    <circle className="pad-dot" cx={p.x} cy={p.y} r={5} />
+                    <circle className="pad-eye" cx={p.x} cy={p.y} r={1.7} />
+                    <text x={p.x + 12} y={p.y - 2} className="pad-side-name">
+                      {name} <tspan className="pad-mark">{mark}</tspan>
+                    </text>
+                    <text x={p.x + 12} y={p.y + 12} className="pad-side-number">
+                      {numbers}
+                    </text>
+                  </>
+                )}
               </g>
             </a>
           );

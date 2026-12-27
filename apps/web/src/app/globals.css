@@ -53,10 +53,20 @@
 
   /* The journey map (M23): one good colour, a range of three for bad, grey for
      "too few to tell". Never the only signal: marks and numbers go with them. */
-  --good: #2f6b4f;
-  --bad-1: #b54708;
-  --bad-2: #c4441f;
-  --bad-3: #b42318;
+  /* The map's own colours, the same as the landing page's board: only the pads carry
+     colour, the traces are warm grey and decorative (apps/site globals.css). */
+  --trace: #d4cec3;
+  --trace-2: #e2ddd4;
+  --sage: #5f8a72;
+  --clay: #bb6249;
+  --clay-text: #a24e37;
+  /* A check and a drop, said in the map's own two colours. How much worse is carried
+     by the mark (▲1 to ▲3), not by three shades of red: colour is never the only
+     signal (decisions, 2026-12-10), and the board has one clay. */
+  --good: #4f7a63;
+  --bad-1: var(--clay-text);
+  --bad-2: var(--clay-text);
+  --bad-3: var(--clay-text);
   --unknown: #767c83;
   --trace: #d4cec3;
 
@@ -1057,20 +1067,19 @@ details.how > :not(summary) {
 /* The map is wider than the column it sits in, so it breaks out and scrolls. The
    fades at the edges are the only hint a founder gets that there is more to the
    right, so they are drawn only on the side that actually has more. */
+/* The map sits on the page's own paper, as the sample map does on the site: no
+   panel, no border, nothing competing with the drawing. */
 .bleed {
   position: relative;
   left: 50%;
   width: min(96vw, 84rem);
   transform: translateX(-50%);
-  margin: 0.5rem 0;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--r-l);
+  margin: 0.75rem 0 0.25rem;
 }
 .bleed__scroll {
   overflow-x: auto;
   overscroll-behavior-x: contain;
-  padding: 0.75rem;
+  padding: 0.25rem 0.75rem 0.75rem;
   scrollbar-color: var(--border-strong) transparent;
 }
 .journey-map {
@@ -1083,86 +1092,157 @@ details.how > :not(summary) {
   font-size: 12px;
   line-height: 1.2;
 }
+
+/* ---- the traces: warm grey, decorative; width is how many people pass ---- */
 .journey-map .trace path {
   fill: none;
-  stroke: currentColor;
-  stroke-width: 2.25;
+  stroke: var(--trace);
+  stroke-width: 1.6;
+  stroke-linecap: round;
   stroke-linejoin: round;
 }
-.journey-map .trace.h-unknown path {
-  stroke-dasharray: 5 4;
+.journey-map .trace-stuck path,
+.journey-map .trace-left path {
+  stroke: var(--trace-2);
+}
+.journey-map .trace-empty {
+  opacity: 0.55;
 }
 .journey-map .via {
-  fill: var(--surface);
-  stroke: currentColor;
-  stroke-width: 2;
+  fill: var(--bg);
+  stroke: var(--trace);
+  stroke-width: 1.4;
 }
 .journey-map .trace-label {
-  fill: currentColor;
-  font-weight: 600;
+  fill: var(--text-3);
+  font-size: 11px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
   paint-order: stroke;
-  stroke: var(--surface);
+  stroke: var(--bg);
   stroke-width: 4px;
 }
-.journey-map .pad rect {
-  fill: var(--surface);
-  stroke: currentColor;
-  stroke-width: 1.75;
+
+/* ---- the pads: a sage dot where a place is fine, clay where it is worse ---- */
+.journey-map .pad {
+  --pad: var(--sage);
+  --pad-text: var(--text);
 }
-.journey-map .pad.h-unknown rect {
-  stroke-dasharray: 5 4;
+.journey-map .h-bad-1,
+.journey-map .h-bad-2,
+.journey-map .h-bad-3 {
+  --pad: var(--clay);
+  --pad-text: var(--clay-text);
 }
-.journey-map .pad-paid rect {
-  stroke-width: 3.25;
+.journey-map .h-unknown {
+  --pad: var(--few);
+  --pad-text: var(--text-3);
 }
-.journey-map .pad-optional rect {
-  stroke-dasharray: 2 3;
+.journey-map .pad-dot {
+  fill: var(--pad);
+  stroke: var(--bg);
+  stroke-width: 3;
 }
-.journey-map .pad-selected rect {
-  stroke-width: 3.5;
-  fill: var(--surface-2);
+.journey-map .pad-eye {
+  fill: var(--bg);
 }
+.journey-map .h-unknown .pad-dot {
+  fill: var(--bg);
+  stroke: var(--few);
+  stroke-width: 2;
+  stroke-dasharray: 3 2.6;
+}
+.journey-map .h-unknown .pad-eye {
+  fill: none;
+}
+.journey-map .pad-optional .pad-dot {
+  stroke-dasharray: 2.5 2.5;
+}
+/* A ring marks the worse places, the way the sample map marks its one bad step. */
+.journey-map .pad-ring {
+  fill: none;
+  stroke: none;
+}
+.journey-map .h-bad-1 .pad-ring,
+.journey-map .h-bad-2 .pad-ring,
+.journey-map .h-bad-3 .pad-ring {
+  stroke: color-mix(in srgb, var(--clay) 34%, transparent);
+  stroke-width: 1.5;
+}
+.journey-map .h-bad-3 .pad-ring {
+  stroke: color-mix(in srgb, var(--clay) 60%, transparent);
+  stroke-width: 2.5;
+}
+.journey-map .pad-via {
+  fill: var(--bg);
+  stroke: var(--pad);
+  stroke-width: 1.8;
+}
+.journey-map .pad-paid .pad-dot {
+  stroke-width: 3;
+  r: 8;
+}
+
+/* ---- the words: name above the pad, number above that, as on the board ---- */
+.journey-map .pad-name,
+.journey-map .pad-side-name,
+.journey-map .pad-exit-name {
+  fill: var(--pad-text);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.journey-map .pad-exit-name {
+  font-size: 9.5px;
+  fill: var(--text-3);
+}
+.journey-map .pad-number {
+  fill: var(--pad-text);
+  font-size: 19px;
+  font-weight: 450;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.journey-map .pad-side-number,
+.journey-map .pad-exit-number {
+  fill: var(--text-2);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.journey-map .pad-mark {
+  fill: var(--pad);
+  font-weight: 700;
+}
+.journey-map .h-unknown .pad-mark {
+  fill: var(--text-3);
+}
+.journey-map .pad-empty {
+  opacity: 0.5;
+}
+
+/* ---- picking a place ---- */
 .journey-map a {
   text-decoration: none;
 }
-.journey-map a:hover rect {
-  fill: var(--surface-2);
+.journey-map .pad-hit {
+  fill: transparent;
 }
-.journey-map a:focus-visible rect {
+.journey-map a:hover .pad-hit {
+  fill: color-mix(in srgb, var(--text) 5%, transparent);
+}
+.journey-map .pad-selected .pad-hit {
+  fill: color-mix(in srgb, var(--text) 7%, transparent);
+  stroke: var(--border-strong);
+  stroke-width: 1;
+}
+.journey-map a:focus-visible .pad-hit {
   outline: none;
   stroke: var(--focus);
-  stroke-width: 3.5;
+  stroke-width: 2;
 }
-.journey-map .pad-empty,
-.journey-map .trace-empty {
-  opacity: 0.45;
-}
-.journey-map .pad-label {
-  fill: var(--text);
-  font-weight: 600;
-}
-.journey-map .pad-number {
-  fill: var(--text-3);
-}
-.journey-map .pad-mark {
-  fill: currentColor;
-  font-weight: 700;
-}
-.h-good {
-  color: var(--good);
-}
-.h-bad-1 {
-  color: var(--bad-1);
-}
-.h-bad-2 {
-  color: var(--bad-2);
-}
-.h-bad-3 {
-  color: var(--bad-3);
-}
-.h-unknown {
-  color: var(--unknown);
-}
+
 .legend {
   display: flex;
   flex-wrap: wrap;
